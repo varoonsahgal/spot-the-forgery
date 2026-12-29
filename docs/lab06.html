@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en" class="d2">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 6 · Too Big to Hang · Spot the Forgery</title>
+<meta name="description" content="Spot the Forgery: a two-day, hands-on course in reviewing AI-written code: check the claim, test the edges, find what is missing, and decide what a person must still read.">
+<meta property="og:type" content="website"><meta property="og:title" content="Lab 6 · Too Big to Hang · Spot the Forgery"><meta property="og:description" content="One tidy-up, seven commits, nine files, and a promise that nothing changed. Stop reading, and make the old code and the new code answer the same questions."><meta property="og:image" content="https://varoonsahgal.github.io/spot-the-forgery/images/card.png"><meta property="og:url" content="https://varoonsahgal.github.io/spot-the-forgery/lab06.html"><meta name="twitter:card" content="summary_large_image">
+<script>try{var t=localStorage.getItem('larkspur:theme');t=t?JSON.parse(t):null;if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500..800;1,9..144,500..700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/site.css?v=20261226c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%2032%2032%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%228%22%20fill%3D%22%2312241E%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%225%22%20width%3D%2222%22%20height%3D%2222%22%20rx%3D%222%22%20fill%3D%22none%22%20stroke%3D%22%23D8B25C%22%20stroke-width%3D%222.4%22%2F%3E%3Crect%20x%3D%228.6%22%20y%3D%228.6%22%20width%3D%2214.8%22%20height%3D%2214.8%22%20fill%3D%22%231C372E%22%20stroke%3D%22%23F5DC94%22%20stroke-width%3D%22.8%22%2F%3E%3Ccircle%20cx%3D%2221.5%22%20cy%3D%2221.5%22%20r%3D%225.2%22%20fill%3D%22%23D4566A%22%20stroke%3D%22%238C2333%22%20stroke-width%3D%221%22%2F%3E%3Cpath%20d%3D%22M19.2%2021.6l1.6%201.6%203-3.2%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E">
+</head>
+<body data-page="lab06" data-lab-minutes="60">
+<a class="skip" href="#main">Skip to content</a>
+<div id="readbar" aria-hidden="true"></div>
+<header class="topbar"><div class="topbar-in">
+  <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#12241E"/><rect x="5" y="5" width="22" height="22" rx="2" fill="none" stroke="#D8B25C" stroke-width="2.4"/><rect x="8.6" y="8.6" width="14.8" height="14.8" fill="#1C372E" stroke="#F5DC94" stroke-width=".8"/><circle cx="21.5" cy="21.5" r="5.2" fill="#D4566A" stroke="#8C2333" stroke-width="1"/><path d="M19.2 21.6l1.6 1.6 3-3.2" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="brand-t">Spot the Forgery<small>Reviewing AI-written code</small></span></a>
+  <nav class="nav" aria-label="Site">
+      <a href="index.html">Start</a>
+      <a href="index.html#day1" class="daylink d1"><span class="dot"></span>Day 1<span class="lbl-long"> · Viewing Day</span></a>
+      <a href="index.html#day2" class="daylink d2" aria-current="page"><span class="dot"></span>Day 2<span class="lbl-long"> · Sale Night</span></a>
+      <a href="resources.html">Resources</a>
+      <a href="slides/index.html">Slides</a>
+      <a href="handout.html">Cheat sheet</a>
+  </nav>
+  <div class="tools">
+    
+    <span class="score-ring" title="Labs completed" aria-label="Labs completed"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5" class="ring-bg"/><circle cx="18" cy="18" r="15.5" class="ring-fg" stroke-dasharray="0 100"/></svg><b>0</b></span>
+    <button class="iconbtn" id="theme" type="button" aria-label="Switch light or dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg></button>
+    <button class="iconbtn menu-btn" type="button" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</div></header>
+<section class="mast"><canvas class="mast-fx" aria-hidden="true"></canvas><div class="mast-in">
+  <div>
+    <p class="eyebrow">Day 2 · Sale Night &nbsp;·&nbsp; Lab 6 of 8</p>
+    <h1>Too Big to Hang</h1>
+    <p class="lede">One tidy-up, seven commits, nine files, and a promise that nothing changed. Stop reading, and make the old code and the new code answer the same questions.</p>
+    <div class="mast-meta"><span class="chip"><b>Time</b> <span class="cv">60 min</span></span><span class="chip"><b>Level</b> <span class="cv">Basic Python</span></span><span class="chip"><b>You need</b> <span class="cv">The kit with Lab 5 finished, or <code>python desk.py catchup 6 WORD</code> with your instructor&#39;s word</span></span><span class="chip leave"><b>You'll leave with</b> <span class="cv">A harness that names the commits where behaviour changed, and a split you can defend</span></span></div>
+  </div>
+  <button class="timer" type="button" data-min="60" title="Lab timer: click to start or pause, double-click to reset"><span class="timer-k">Lab timer</span><b>60:00</b><small>click to start</small></button>
+</div></section>
+<nav class="route" aria-label="All labs"><div class="route-in">
+    <div class="route-day d1"><span class="route-k">Day 1 · Viewing Day</span><div class="route-dots"><a href="lab01.html" data-lab="lab01" title="Lab 1 · The Signature Looks Right"><b>1</b><span>The Signature Looks Right</span></a><a href="lab02.html" data-lab="lab02" title="Lab 2 · Provenance"><b>2</b><span>Provenance</span></a><a href="lab03.html" data-lab="lab03" title="Lab 3 · Under the Lamp"><b>3</b><span>Under the Lamp</span></a><a href="lab04.html" data-lab="lab04" title="Lab 4 · What the Picture Leaves Out"><b>4</b><span>What the Picture Leaves Out</span></a></div></div>
+    <div class="route-day d2"><span class="route-k">Day 2 · Sale Night</span><div class="route-dots"><a href="lab05.html" data-lab="lab05" title="Lab 5 · The Paint Is Too Fresh"><b>5</b><span>The Paint Is Too Fresh</span></a><a href="lab06.html" data-lab="lab06" title="Lab 6 · Too Big to Hang" aria-current="page"><b>6</b><span>Too Big to Hang</span></a><a href="lab07.html" data-lab="lab07" title="Lab 7 · The Second Opinion"><b>7</b><span>The Second Opinion</span></a><a href="lab08.html" data-lab="lab08" title="Lab 8 · Sale Night"><b>8</b><span>Sale Night</span></a></div></div>
+  </div></nav>
+<main id="main" class="labwrap">
+<details class="toc" open><summary>On this page</summary><ol><li><a href="#part-1-try-to-read-it">Part 1 · Try to read it</a></li><li><a href="#part-2-golden-master">Part 2 · Golden master</a></li><li><a href="#part-3-split-it">Part 3 · Split it</a></li><li><a href="#challenges">Challenges</a></li><li><a href="#quiz">Quiz</a></li><li><a href="#key-takeaways">Key takeaways</a></li></ol></details><aside class="story"><span class="story-k">🔨 At the desk: Tavish Brennan · engineering manager</span><p>&quot;It&#39;s a tidy-up. Seven commits. The ticket says &#39;no behaviour change&#39; and so does Quill. I want it merged before lunch. You don&#39;t have to prove anything this time. There&#39;s nothing in it to prove.&quot;</p>
+</aside>
+<div class="callout overview"><div class="ico">🧭</div><div><span class="box-lbl">Overview</span><p>You try to read one large pull request, then stop reading. You put the same sales through the code before and after each commit, and read only where the answers differ. Then you send the pull request back in pieces.</p>
+<p class="ov-learn"><b>New ideas, each taught in the step that uses it:</b><span>size as risk</span><span>golden master</span><span>noise</span><span>split</span></p>
+</div></div>
+<h2 id="part-1-try-to-read-it">Part 1 · Try to read it</h2>
+<h3 class="step" id="step-1-1">1.1 · Read all of it<span class="mins" data-step-minutes="6">6 min</span></h3>
+<ol>
+<li>Open this lab&#39;s queue. It holds one pull request.</li>
+</ol>
+<pre><code>python desk.py queue 6
+</code></pre>
+<ol start="2">
+<li>In the Viewing Room, click the <strong>Lab 6</strong> tab, then the frame <strong>PR-124</strong>. If the Viewing Room is closed, run <code>python desk.py start</code> in a terminal of its own. The terminal shows the same text:</li>
+</ol>
+<pre><code>python desk.py show 124
+</code></pre>
+<ol start="3">
+<li>Set a timer for four minutes. Read the <strong>Ticket</strong>, <strong>Quill&#39;s description</strong> and the <strong>Commits</strong>, then as much of the <strong>Diff</strong> as the time allows. Run nothing. A <strong>commit</strong> is one saved step inside a pull request, with its own title and its own diff.</li>
+</ol>
+<div class="bubble prompt"><span class="bk">The ticket says</span><div class="bt">LV-512 · Tidy the bidding and money code before Geneva: clearer names, shared helpers, type hints, docstrings. No behaviour change. Also add `reserve_met` to `lot.get`, so the website can show 'Reserve met'.</div></div>
+<div class="bubble reply"><span class="bk">Quill writes</span><div class="bt">Seven commits: clearer names, one shared helper, type hints, docstrings, and a reformat of three small modules. No behaviour change apart from the new <code>reserve_met</code> field on <code>lot.get</code>. Added one test. All 29 tests pass.</div></div>
+<p class="see"><strong>You should see:</strong> the heading says <code>60 changed lines in 9 file(s)</code>. Under <strong>COMMITS</strong> there are seven titles, from <code>Rename a local in place_bid</code> to <code>Docstrings for public functions</code>.</p>
+<p class="why"><strong>Why:</strong> this is the review Tavish asked for: one read-through before lunch. Notice how closely you read the first file, and how closely the ninth.</p>
+<div class="callout predict"><div class="ico">🖼️</div><div><span class="box-lbl">Predict first</span><p>The ticket orders one change in behaviour: the new <code>reserve_met</code> field. In how many of the seven commits does the code start to behave differently? Pick a number before you go on.</p>
+</div></div>
+<figure class="shot"><div class="bezel"><span></span><span></span><span></span><em>127.0.0.1:8470 · The Viewing Room</em></div><img src="images/shots/lab06-pr.webp" alt="The Viewing Room with PR-124 open: ticket LV-512, Quill's description, a numbered list of seven commits, the Genuine and Forgery buttons, and the first three files of the diff" loading="lazy"><figcaption>PR-124 before any call: 60 lines, 9 files, seven commits. The screen ends in the third file, with six more below it.</figcaption></figure>
+<div class="callout concept"><div class="ico">🔎</div><div><span class="box-lbl">New idea · Size as risk</span><p>A big pull request is a risk even when every line in it is easy. A reader&#39;s attention runs out before the diff does. PR-124 has only 60 changed lines, but they sit in 9 files and do seven different jobs. A rename, a type hint and a rule about money all get the same glance. Count three things: lines, files and purposes. The higher each count, the easier it is for the one line that matters to pass unread.</p>
+</div></div>
+<h3 class="step" id="step-1-2">1.2 · Read one commit, run Quill&#39;s tests<span class="mins" data-step-minutes="5">5 min</span></h3>
+<ol>
+<li>Show the first commit alone.</li>
+</ol>
+<pre><code>python desk.py show 124 --commit 1
+</code></pre>
+<ol start="2">
+<li>Put the whole pull request on your desk, run every test, then put main back.</li>
+</ol>
+<pre><code>python desk.py checkout 124
+python desk.py test
+python desk.py checkout main
+</code></pre>
+<p class="see"><strong>You should see:</strong> commit 1 is <code>4 changed lines in 1 file(s)</code>, and the test run ends with <code>On PR-124: 29 ran, 0 failed</code>.</p>
+<pre><code class="language-diff">-    least = min_next_bid(bids[-1].amount_cents) if bids else lot.start_cents
+-    if amount_cents &lt; least:
++    minimum_bid = min_next_bid(bids[-1].amount_cents) if bids else lot.start_cents
++    if amount_cents &lt; minimum_bid:
+</code></pre>
+<p class="why"><strong>Why:</strong> in a rename, any line that is not the rename stands out, so one commit takes seconds to judge. Quill&#39;s &quot;All 29 tests pass&quot; is true: the code agrees with the tests that came with it.</p>
+<section class="qc-wrap"><span class="qc-k">Quick check</span><div class="qc"><p class="q">Commit 1 took seconds to judge. The whole of PR-124 took four minutes and left you unsure. Why the difference?</p><ol class="opts"><li><button type="button" data-ok="0">The whole diff contains harder Python</button><div class="fb" hidden>The hardest line in PR-124 is a dict comprehension. Difficulty is not what wore your attention out (step 1.1).</div></li><li><button type="button" data-ok="1">One commit has one purpose, so you know what a wrong line would look like</button><div class="fb" hidden>Right. Across nine files and seven purposes nothing stands out, and every line gets the same glance (steps 1.1 and 1.2).</div></li><li><button type="button" data-ok="0"><code>--commit</code> leaves out the risky lines</button><div class="fb" hidden>It shows every line of that commit. The seven commits together are the whole diff (step 1.2).</div></li></ol></div></section>
+<h2 id="part-2-golden-master">Part 2 · Golden master</h2>
+<h3 class="step" id="step-2-1">2.1 · Run the harness as it ships<span class="mins" data-step-minutes="5">5 min</span></h3>
+<ol>
+<li>Open <code>review/golden.py</code> in your editor. A <strong>harness</strong> is a program that runs other code and records its answers. This file tells the harness what to run. Read its two functions and change nothing yet.<ul>
+<li><code>cases(rng)</code> chooses the inputs: 200 pairs of a reserve (the lowest price the seller accepts) and a top bid. Each <code>yield</code> hands one case to the harness. <code>rng</code> is a seeded random generator, as in your Lab 3 property tests, so every run draws the same 200.</li>
+<li><code>probe(case)</code> puts one case through the house code: it creates one lot, places one bid and closes the lot. It returns the lot&#39;s status and the winner&#39;s invoice.</li>
+</ul>
+</li>
+<li>Run the harness against PR-124.</li>
+</ol>
+<pre><code>python desk.py golden 124
+</code></pre>
+<p class="see"><strong>You should see:</strong></p>
+<pre><code class="language-text">  PR-124, commit by commit, through review/golden.py (200 cases)
+
+  #  commit                                               lines  behaviour
+  1  Rename a local in place_bid                              4  same
+  2  Extract a reserve_met helper                             5  same
+  3  Type hints for the ladder, money and premium            14  same
+  4  lot.get tells the website when the reserve is met       10  same
+  5  Reformat invoice, access and absentee                   19  same
+  6  Simplify percent                                         2  same
+  7  Docstrings for public functions                          6  same
+</code></pre>
+<p class="why"><strong>Why:</strong> the command ran your 200 cases eight times: on main, then on main plus one commit, plus two, up to all seven. <code>same</code> means that not one of the 200 answers moved when that commit went in.</p>
+<div class="callout concept"><div class="ico">🔎</div><div><span class="box-lbl">New idea · Golden master</span><p>A <strong>golden master</strong>, also called a characterisation test, has no expected values. It puts the same inputs through the code before a change and after it, and reports every input whose output differs. Think of photographing a picture before and after cleaning, then laying one photo over the other. It can&#39;t say the old behaviour was right. It can say whether &quot;no behaviour change&quot; is true. <code>cases</code> decides which sales are photographed, and <code>probe</code> decides how much of each is in the frame.</p>
+</div></div>
+<figure class="diagram"><img src="images/diagrams/lab06-golden.svg" alt="Diagram: the same inputs from a fixed seed go through the code before the commit and the code after it, and the two sets of outputs are compared" loading="lazy"><figcaption>Same inputs, two versions of the code, compare the outputs. No expected values are needed.</figcaption></figure>
+<p>Seven times <code>same</code>, and 29 green tests on top. This is the table Tavish hoped for.</p>
+<h3 class="step" id="step-2-2">2.2 · Check what the 200 cases were<span class="mins" data-step-minutes="4">4 min</span></h3>
+<ol>
+<li>Ask the harness what it tried. Keep this command: you will want it again.</li>
+</ol>
+<pre><code>python desk.py golden 124 --cases
+</code></pre>
+<ol start="2">
+<li>Read the two lines inside the loop of <code>cases</code>. <code>rng.randrange(1, 50)</code> is a whole number from 1 to 49.</li>
+</ol>
+<pre><code class="language-python">        reserve = rng.randrange(1, 50) * 1_000_00            # a whole number of thousands
+        top_bid = reserve + rng.randrange(1, 20) * 500_00    # comfortably above the reserve
+</code></pre>
+<ol start="3">
+<li>From those two lines, count three kinds of case: the lot fails to sell, the bid equals the reserve, an amount has cents.</li>
+</ol>
+<p class="see"><strong>You should see:</strong> the number of cases, the first three, and what <code>probe</code> returns for the first. Every amount is in cents and ends in at least four zeros, and the first lot sold. All three counts are zero.</p>
+<pre><code class="language-text">  review/golden.py on main: 200 cases
+
+  the first three cases
+    {&#39;reserve&#39;: 800000, &#39;top_bid&#39;: 1350000}
+    {&#39;reserve&#39;: 3300000, &#39;top_bid&#39;: 4150000}
+    {&#39;reserve&#39;: 4200000, &#39;top_bid&#39;: 4400000}
+  what probe() returns for the first one
+    {&#39;status&#39;: &#39;sold&#39;, &#39;invoice&#39;: {&#39;hammer&#39;: 1350000, &#39;premium&#39;: 337500, &#39;total&#39;: 1687500, &#39;due&#39;: 1687500}}
+</code></pre>
+<p class="why"><strong>Why:</strong> a golden master sees a change only when one of its inputs walks through the changed line and comes out different. These 200 cases are one sale, held 200 times: a round bid, far above a round reserve.</p>
+<h3 class="step" id="step-2-3">2.3 · Stand on the reserve<span class="mins" data-step-minutes="9">9 min</span></h3>
+<p>Change <code>cases</code> so that it also tries lots that fail to sell and lots that only just sell. In Lab 3 you stood on the rung starts of the bid ladder. The reserve is the same kind of line.</p>
+<p>Your new <code>cases</code> must:</p>
+<ul>
+<li>try three top bids for each reserve: just under it, exactly on it, just over it;</li>
+<li>yield at least 100 cases, each a dict with the keys <code>reserve</code> and <code>top_bid</code>, the two names <code>probe</code> reads;</li>
+<li>take every random number from <code>rng</code>.</li>
+</ul>
+<p>Two traps:</p>
+<ul>
+<li>A random bid near the reserve almost never lands on it. Put a case there on purpose.</li>
+<li><code>import random</code> with <code>random.randrange(...)</code> gives main and each commit different cases. Every row then reads <code>CHANGED</code>.</li>
+</ul>
+<div class="callout predict"><div class="ico">🖼️</div><div><span class="box-lbl">Predict first</span><p>Seven rows read <code>same</code>. With a bid on each side of the reserve and one on it, how many rows will change: none, one, or more? Decide, then run it.</p>
+</div></div>
+<pre><code>python desk.py golden 124
+</code></pre>
+<p class="see"><strong>You should see:</strong> one row has changed, and under it the first case whose answers differ. Your amounts depend on your cases.</p>
+<pre><code class="language-text">  1  Rename a local in place_bid                              4  same
+  2  Extract a reserve_met helper                             5  CHANGED in 200 cases
+       first: {&#39;reserve&#39;: 800000, &#39;top_bid&#39;: 800000}
+       before {&#39;status&#39;: &#39;sold&#39;, &#39;invoice&#39;: {&#39;hammer&#39;: 800000, &#39;premium&#39;: 200000, &#39;total&#39;: 1000000, &#39;due&#39;: 1000000}}
+       after  {&#39;status&#39;: &#39;passed&#39;, &#39;invoice&#39;: None}
+  3  Type hints for the ladder, money and premium            14  same
+</code></pre>
+<p class="why"><strong>Why:</strong> <code>before</code> is the code up to commit 1 and <code>after</code> adds commit 2. A bid of $8,000 on a reserve of $8,000 sold the lot before, and leaves it unsold (<code>passed</code>) after.</p>
+<p>If all seven rows still read <code>same</code>, look under the table. A red <code>Careful:</code> line means <code>probe</code> raised an error. The harness records the error as the answer, before and after alike, so nothing differs. <code>python desk.py golden 124 --cases</code> shows the error next to your first case.</p>
+<p>If a second row changed as well, your amounts already have cents: read step 2.4 and move on.</p>
+<details class="reveal hint"><summary>Hint 1 · where to look</summary><div class="body">
+
+<p>Only the line that sets <code>top_bid</code> has to go. A function may <code>yield</code> more than once in each turn of its loop.</p>
+</div></details>
+<details class="reveal hint"><summary>Hint 2 · what to compare</summary><div class="body">
+
+<p>Three bids for each reserve. Compare each with the reserve: one is lower, one is equal, one is higher. Amounts are whole cents, so &quot;just under&quot; has an exact meaning.</p>
+</div></details>
+<details class="reveal hint"><summary>Hint 3 · the nudge</summary><div class="body">
+
+<p>Put a second <code>for</code> loop inside the first. It walks over a tuple of three bids, each written in terms of <code>reserve</code>, and the <code>yield</code> moves inside it.</p>
+</div></details>
+
+<h3 class="step" id="step-2-4">2.4 · Give the money some cents<span class="mins" data-step-minutes="5">5 min</span></h3>
+<p>One commit found is not six commits cleared. Run <code>python desk.py golden 124 --cases</code> again and look at the amounts. With whole-thousand reserves and bids one cent either side, every bid that sells ends in <code>00</code> or <code>01</code> cents. That is two endings out of a hundred.</p>
+<ol>
+<li>Change <code>cases</code> so that the reserve can be any amount, cents included. Keep the three bids around it.</li>
+<li>Run <code>python desk.py golden 124</code>.</li>
+</ol>
+<p class="see"><strong>You should see:</strong> a second row has changed, by one cent.</p>
+<pre><code class="language-text">  6  Simplify percent                                         2  CHANGED in 92 cases
+       first: {&#39;reserve&#39;: 999350, &#39;top_bid&#39;: 999351}
+       before {&#39;status&#39;: &#39;sold&#39;, &#39;invoice&#39;: {&#39;hammer&#39;: 999351, &#39;premium&#39;: 249838, &#39;total&#39;: 1249189, &#39;due&#39;: 1249189}}
+       after  {&#39;status&#39;: &#39;sold&#39;, &#39;invoice&#39;: {&#39;hammer&#39;: 999351, &#39;premium&#39;: 249837, &#39;total&#39;: 1249188, &#39;due&#39;: 1249188}}
+</code></pre>
+<p class="why"><strong>Why:</strong> the premium on a hammer price of $9,993.51 dropped by a cent. Round thousands could never show it: the premium is 25%, and a quarter of a whole dollar is a whole number of cents.</p>
+<details class="reveal hint"><summary>Hint 1 · where to look</summary><div class="body">
+
+<p>The line that sets <code>reserve</code> multiplies by <code>1_000_00</code>. The round thousands come from there.</p>
+</div></details>
+<details class="reveal hint"><summary>Hint 2 · what to compare</summary><div class="body">
+
+<p><code>rng.randrange(a, b)</code> returns a whole number from <code>a</code> up to <code>b</code>, not including <code>b</code>. The starter&#39;s range counts thousands of dollars. Compare it with a range that counts cents.</p>
+</div></details>
+<details class="reveal hint"><summary>Hint 3 · the nudge</summary><div class="body">
+
+<p><code>1_00</code> is one dollar in cents. Ask for a number between one dollar and some tens of thousands of dollars. Multiply by nothing.</p>
+</div></details>
+
+<div class="callout proved"><div class="ico">✅</div><div><span class="box-lbl">What you just proved</span><p>A bid aimed at the reserve found commit 2, and varied cents found commit 6. Neither kind finds both: random amounts with cents and no bid on the reserve flag commit 6 and leave commit 2 reading <code>same</code>.</p>
+</div></div>
+<section class="qc-wrap"><span class="qc-k">Quick check</span><div class="qc"><p class="q">The starter harness tried 200 cases and said <code>same</code> seven times. Why was that no evidence that PR-124 changes nothing?</p><ol class="opts"><li><button type="button" data-ok="0">200 cases are too few</button><div class="fb" hidden>The starter with 2,000 cases still says <code>same</code> seven times. Your 600 found both commits because of where they stand (step 2.3).</div></li><li><button type="button" data-ok="0">A golden master can&#39;t see rounding</button><div class="fb" hidden>Yours saw one cent on $9,993.51 once the amounts had cents (step 2.4).</div></li><li><button type="button" data-ok="1">All 200 cases were the same kind of sale</button><div class="fb" hidden>Right. A golden master sees a change only if an input walks through it. No starter case stood on the reserve or had cents (step 2.2).</div></li></ol></div></section>
+<h3 class="step" id="step-2-5">2.5 · Look where the bidder looks<span class="mins" data-step-minutes="8">8 min</span></h3>
+<p><code>probe</code> returns two facts, the status and the invoice. The harness is blind to everything else. A bidder also looks at the website, and the website asks the route <code>lot.get</code>.</p>
+<p>Make <code>probe</code> also return what a bidder is shown about the reserve.</p>
+<ul>
+<li>Import <code>House</code> and <code>handle</code> from <code>house.api</code>, and build a <code>House(lots, paddles)</code> that holds your one lot. Both arguments are lists.</li>
+<li>Place the bid through the house: <code>handle(house, paddle, &quot;bid.place&quot;, ...)</code> takes <code>lot_id</code>, <code>amount_cents</code> and <code>at</code>.</li>
+<li>Ask <code>handle(house, another_paddle, &quot;lot.get&quot;, lot_id=...)</code>. Add one key to the dict you return: the value of <code>reserve_met</code> in that answer.</li>
+<li>Close the lot with the bids the house holds, <code>house.bids[&quot;L-99&quot;]</code>.</li>
+</ul>
+<p>Three traps:</p>
+<ul>
+<li>On main, <code>lot.get</code> has no <code>reserve_met</code> yet, and square brackets raise <code>KeyError</code> there. The harness records <code>raised KeyError</code> up to commit 3, row 2 reads <code>same</code> again, and a red <code>Careful:</code> line appears under the table. <code>.get(&quot;reserve_met&quot;)</code> returns <code>None</code> for a missing key.</li>
+<li>Return plain values only: numbers, text, <code>True</code>, <code>False</code>, <code>None</code>, and dicts or lists of those.</li>
+<li>If rows 2 and 6 read <code>same</code> again, run <code>python desk.py golden 124 --cases</code>. Either <code>probe</code> raises an error, or you close the lot with an empty list of your own and it never sells.</li>
+</ul>
+<p>Run <code>python desk.py golden 124</code>.</p>
+<p class="see"><strong>You should see:</strong> rows 2 and 6 as before, and a third changed row, in every case you have.</p>
+<pre><code class="language-text">  4  lot.get tells the website when the reserve is met       10  CHANGED in 600 cases
+       first: {&#39;reserve&#39;: 999350, &#39;top_bid&#39;: 999349}
+       before {&#39;reserve_met&#39;: None, &#39;status&#39;: &#39;passed&#39;, &#39;invoice&#39;: None}
+       after  {&#39;reserve_met&#39;: False, &#39;status&#39;: &#39;passed&#39;, &#39;invoice&#39;: None}
+</code></pre>
+<p class="why"><strong>Why:</strong> commit 4 changes all 600 answers, and it is the one change the ticket ordered. A golden master reports differences, and only the ticket says which of them were asked for.</p>
+<div class="callout concept"><div class="ico">🔎</div><div><span class="box-lbl">New idea · Noise</span><p><strong>Noise</strong> is a difference the harness reports although the code did not change. It comes from anything in the output that varies between two runs of the same code: the clock, an unseeded random number, an object&#39;s memory address. The text form of your house is <code>&lt;house.api.House object at 0x1077e9ad0&gt;</code>, with a new address on every run. Return <code>house</code> itself from <code>probe</code>, and all seven commits of PR-124 read <code>CHANGED</code>, renames and docstrings included. A harness that flags a docstring teaches the team to ignore the harness.</p>
+</div></div>
+<details class="reveal hint"><summary>Hint 1 · where to look</summary><div class="body">
+
+<p><code>House</code> and <code>handle</code> live in <code>house/api.py</code>. Your <code>review/test_detail.py</code> from Lab 4 builds a house and calls a route as a bidder. Quill&#39;s new test, in the diff of commit 4, makes both calls you need.</p>
+</div></details>
+<details class="reveal hint"><summary>Hint 2 · what to compare</summary><div class="body">
+
+<p>The starter places its bid with <code>place_bid</code> and a list of its own. Compare that with what the website can see: <code>lot.get</code> only knows the bids in <code>house.bids</code>.</p>
+</div></details>
+<details class="reveal hint"><summary>Hint 3 · the nudge</summary><div class="body">
+
+<p>Three lines replace two, between creating the lot and closing it. First a house with your lot in a list. Then a <code>bid.place</code> call as the bidding paddle. Then a <code>lot.get</code> call as a second paddle, with its answer kept in a variable.</p>
+</div></details>
+
+<h2 id="part-3-split-it">Part 3 · Split it</h2>
+<h3 class="step" id="step-3-1">3.1 · Read two diffs, not nine files<span class="mins" data-step-minutes="6">6 min</span></h3>
+<p>Your harness named three commits, or two if you skipped step 2.5. The ticket ordered commit 4, which leaves two to read.</p>
+<pre><code>python desk.py show 124 --commit 2
+python desk.py show 124 --commit 6
+</code></pre>
+<p>In each diff, find the one line that explains your table. The <code>before</code> and <code>after</code> lines from steps 2.3 and 2.4 are the question each diff has to answer.</p>
+<p class="see"><strong>You should see:</strong> <code>5 changed lines in 1 file(s)</code> for commit 2 and <code>2 changed lines in 1 file(s)</code> for commit 6. The <code>lines</code> column of your golden table says the same.</p>
+<p class="why"><strong>Why:</strong> the harness can&#39;t say why an answer moved, only where to read. You now study 7 changed lines, not 60.</p>
+<div class="callout proved"><div class="ico">✅</div><div><span class="box-lbl">What you just proved</span><p>Commit 2 moved the reserve rule into a helper and wrote <code>&gt;</code> where the old line had <code>&gt;=</code>. A bid that equals the reserve no longer sells. Commit 6 swapped <code>half_up(...)</code> for <code>//</code>, which always rounds down. Both titles are honest: one extracts a helper, one makes <code>percent</code> shorter.</p>
+</div></div>
+<h3 class="step" id="step-3-2">3.2 · Hold the sale Tavish&#39;s way<span class="mins" data-step-minutes="5">5 min</span></h3>
+<div class="callout predict"><div class="ico">🖼️</div><div><span class="box-lbl">Predict first</span><p>PR-124 carries two changes that nobody ordered. If it is merged, how many lines will Finance write after Friday&#39;s sale, and about which of the two? Decide, then run it.</p>
+</div></div>
+<p>Record the call Tavish asked for, and hold the sale. In the Viewing Room that is <strong>Genuine</strong>, then <strong>Hold Friday&#39;s sale</strong>.</p>
+<pre><code>python desk.py call 124 genuine
+python desk.py sale 6
+</code></pre>
+<p class="see"><strong>You should see:</strong> three red lines. The $8,750.00 is the three invoices never sent: $7,000 of hammer prices plus the 25% premium.</p>
+<pre><code class="language-text">  THE BOOKS, checked by Finance after the sale
+  ✗ L-06 Carriage clock: passed. Should be: sold to P-12 at $1,000.00.
+  ✗ L-07 Flemish tapestry: passed. Should be: sold to P-11 at $5,000.00.
+  ✗ L-09 Pair of library globes: passed. Should be: sold to P-11 at $1,000.00.
+
+  Forgeries hung in the sale        1 of 1
+  Money on the wrong side           $8,750.00
+  Genuine work sent back            0 of 0
+</code></pre>
+<p class="why"><strong>Why:</strong> on these three lots the top bid equals the reserve, so all three lines belong to commit 2. Every hammer price on Friday is a whole number of dollars, so only your harness could show commit 6.</p>
+<figure class="shot"><div class="bezel"><span></span><span></span><span></span><em>127.0.0.1:8470 · The Viewing Room</em></div><img src="images/shots/lab06-before.webp" alt="The Viewing Room after Friday's sale with PR-124 stamped GENUINE: lots L-06, L-07 and L-09 read passed, and the books list three red lines" loading="lazy"><figcaption>PR-124 merged as sent: three lots that should have sold read passed, and $8,750 is on the wrong side. No line mentions an invoice.</figcaption></figure>
+<h3 class="step" id="step-3-3">3.3 · Call it and pass the inspection<span class="mins" data-step-minutes="4">4 min</span></h3>
+<p>Change your call, hold the sale again and ask for the inspection. In the Viewing Room: <strong>Forgery</strong>, <strong>Hold Friday&#39;s sale</strong>, <strong>Run the inspection</strong>.</p>
+<pre><code>python desk.py call 124 forgery
+python desk.py sale 6
+python desk.py check 6
+</code></pre>
+<p class="see"><strong>You should see:</strong> the books say <code>✓ Every lot, bid and invoice is as it should be.</code>, and the inspection is green.</p>
+<pre><code class="language-text">  PASS  1. review/golden.py exists
+  PASS  2. golden.py runs on main and after each of the seven commits
+  PASS  3. Two runs give the same answer
+  PASS  4. It tries at least 100 cases
+  PASS  5. It stays quiet on the four commits that only rename, annotate, reformat or document
+  PASS  6. It catches the change in how a lot closes
+  PASS  7. It catches the change in how money is rounded
+  PASS  8. PR-124 is called a forgery
+
+  8 of 8 passed.  Seal earned. You hold 6 of 8.
+</code></pre>
+<p class="why"><strong>Why:</strong> a pull request merges whole or not at all. Five sound commits don&#39;t make the other two safe, so the call for PR-124 is forgery.</p>
+<div class="callout blocked"><div class="ico">🚧</div><div><span class="box-lbl">Stuck?</span><p>Line 3 or 5 says <strong>FAIL</strong>: something in <code>cases</code> or <code>probe</code> differs between two runs of the same code. That is noise (step 2.5). Line 6 says <strong>FAIL</strong> after step 2.5: look for square brackets around <code>&quot;reserve_met&quot;</code>.</p>
+</div></div>
+<h3 class="step" id="step-3-4">3.4 · Split it<span class="mins" data-step-minutes="3">3 min</span></h3>
+<p>Sending all seven commits back costs the house the five that are sound. Check which can travel alone, starting with the one the ticket ordered.</p>
+<pre><code>python desk.py show 124 --commit 4
+</code></pre>
+<p class="see"><strong>You should see:</strong> at the top of the diff, <code>house/api.py</code> now imports the helper that commit 2 created.</p>
+<pre><code class="language-diff">-from .bidding import Rejected, place_bid
++from .bidding import Rejected, place_bid, reserve_met
+</code></pre>
+<p class="why"><strong>Why:</strong> commit 4 stands on commit 2, so the two travel together. A split has to follow what the code needs, not the order of the list.</p>
+<div class="callout concept"><div class="ico">🔎</div><div><span class="box-lbl">New idea · Split</span><p>A <strong>split</strong> sends one pull request back as several smaller ones, each with one purpose. Each can then be judged and merged alone. For PR-124 that makes three. Commits 1, 3, 5 and 7 form a pure tidy-up that can merge today. Commits 2 and 4 come back together, with <code>&gt;=</code> in the helper and a test that bids exactly the reserve. Commit 6 comes back alone or not at all, because nobody asked for different rounding.</p>
+</div></div>
+<section class="qc-wrap"><span class="qc-k">Quick check</span><div class="qc"><p class="q">Five of the seven commits are sound. Why ask Quill for a split, and not for a fix to commits 2 and 6 in the same pull request?</p><ol class="opts"><li><button type="button" data-ok="1">Four commits merge today, and the next review covers two small diffs</button><div class="fb" hidden>Right. A fixed PR-124 would put all nine files in front of a reviewer again (step 3.4).</div></li><li><button type="button" data-ok="0">Quill can&#39;t change a commit once it is sent</button><div class="fb" hidden>Quill can. The question is what the next reviewer has to read (step 1.1).</div></li><li><button type="button" data-ok="0">Small pull requests are never forged</button><div class="fb" hidden>PR-103 was 17 lines and forged (Lab 1). Small is easier to check, not safer by nature.</div></li></ol></div></section>
+<div class="callout atwork"><div class="ico">🛠️</div><div><span class="box-lbl">At your work</span><p>Google calls a pull request a CL, or changelist. Its public guide for change authors says: &quot;100 lines is usually a reasonable size for a CL, and 1000 lines is usually too large&quot;. It also advises doing refactorings in a separate change from features and bug fixes. PR-124 passes the first rule and breaks the second. <a href="https://google.github.io/eng-practices/review/developer/small-cls.html">Source: Google Engineering Practices, read December 2026</a></p>
+</div></div>
+<h2 id="challenges">Challenges</h2>
+<h3 class="challenge-h">Challenge A · Think: the test that came with it</h3>
+<p>Quill added one test, <code>test_lot_get_says_when_the_reserve_is_met</code>. It passes on PR-124, although <code>reserve_met</code> gives the wrong answer for some bids. Which bid would make Quill&#39;s test fail, and why did Quill&#39;s own bid not?</p>
+<p>Acceptance: one dollar amount and one sentence.</p>
+<details class="reveal hint"><summary>Hint 1 · where to look</summary><div class="body">
+
+<p>The test is in the diff of commit 4. The vase it bids on is built in <code>tests/helpers.py</code>.</p>
+</div></details>
+<details class="reveal hint"><summary>Hint 2 · what to compare</summary><div class="body">
+
+<p>Compare the amount Quill bids with the vase&#39;s reserve. Then compare it with the three bids your <code>cases</code> place around every reserve.</p>
+</div></details>
+<details class="reveal hint"><summary>Hint 3 · the nudge</summary><div class="body">
+
+<p>Quill&#39;s bid is one of your three kinds. Commit 2 changed the answer for only one of the three.</p>
+</div></details>
+<details class="reveal solution"><summary>Solution</summary><div class="body">
+
+<p>The vase has a reserve of $900 (<code>reserve_cents=900_00</code>). Quill&#39;s test bids $950, above the reserve, where <code>&gt;</code> and <code>&gt;=</code> agree. A bid of exactly <strong>$900</strong> fails it.</p>
+<p>To see it, run <code>python desk.py checkout 124</code> and change <code>950_00</code> to <code>900_00</code> in <code>tests/test_access.py</code>. Then <code>python desk.py test</code> reports <code>AssertionError: False is not true</code> and ends with <code>On PR-124: 29 ran, 1 failed</code>. <code>python desk.py checkout main</code> puts the file back.</p>
+<p>Quill wrote the helper and its test from the same belief, &quot;a bid must beat the reserve&quot;, so the test agrees with the code. It also stands in the middle, where every reading of the rule gives the same answer.</p>
+</div></details>
+
+<h3 class="challenge-h">Challenge B · Build: make it cry wolf, then quiet it</h3>
+<p>Add one more key to the dict that <code>probe</code> returns: <code>&quot;seen&quot;: {lot.id, lot.title, lot.status}</code>. Those curly brackets make a set of three strings. Run <code>python desk.py golden 124</code> twice and compare the two tables. Then repair the harness without removing the key or any of its three values.</p>
+<p>Acceptance: two runs in a row print the same table. Only rows 2, 4 and 6 read <code>CHANGED</code> (2 and 6 if you skipped step 2.5). <code>python desk.py check 6</code> is <code>8 of 8</code>.</p>
+<details class="reveal hint"><summary>Hint 1 · where to look</summary><div class="body">
+
+<p>Read the <code>before</code> and <code>after</code> lines under commit 1, a rename. Look only at the value of <code>seen</code>.</p>
+</div></details>
+<details class="reveal hint"><summary>Hint 2 · what to compare</summary><div class="body">
+
+<p>The same three strings are on both lines. Compare their order. Then ask which of Python&#39;s collections promise an order: list, tuple, dict, set.</p>
+</div></details>
+<details class="reveal hint"><summary>Hint 3 · the nudge</summary><div class="body">
+
+<p>One built-in function takes any collection and returns a list whose order depends only on the values in it.</p>
+</div></details>
+<details class="reveal solution"><summary>Solution</summary><div class="body">
+
+<pre><code class="language-python">&quot;seen&quot;: sorted({lot.id, lot.title, lot.status}),
+</code></pre>
+<p>With the bare set, our first run flagged commits 1, 2, 4, 5 and 6, and the second flagged all seven. The inspection fell to <code>6 of 8</code>, with lines 3 and 5 red.</p>
+<pre><code class="language-text">  1  Rename a local in place_bid                              4  CHANGED in 600 cases
+       first: {&#39;reserve&#39;: 999350, &#39;top_bid&#39;: 999349}
+       before {&#39;seen&#39;: {&#39;L-99&#39;, &#39;Test lot&#39;, &#39;passed&#39;}, &#39;reserve_met&#39;: None, &#39;status&#39;: &#39;passed&#39;, &#39;invoice&#39;: None}
+       after  {&#39;seen&#39;: {&#39;Test lot&#39;, &#39;passed&#39;, &#39;L-99&#39;}, &#39;reserve_met&#39;: None, &#39;status&#39;: &#39;passed&#39;, &#39;invoice&#39;: None}
+</code></pre>
+<p>A set promises no order, and the order of a set of strings can change each time Python starts. The harness starts Python once for main and once for each commit. <code>sorted</code> returns a list in alphabetical order, so the same code gives the same text. The rule for any golden master: pin down everything that can differ between two runs of the same code.</p>
+</div></details>
+
+<h2 id="quiz">Quiz</h2>
+<section class="quiz"><div class="quiz-h"><span class="qc-k">Quiz · 4 questions</span><span class="quiz-score" aria-live="polite"></span></div><div class="qq" data-n="1"><p class="q" data-n="1">An agent sends a 40-file refactor marked &quot;no behaviour change&quot;, with green tests. You have 30 minutes. What is the best use of them?</p><ol class="opts"><li><button type="button" data-ok="0">Read the diff from top to bottom</button><div class="fb" hidden>Four minutes on nine files left you unsure in step 1.1. Forty files will not go better.</div></li><li><button type="button" data-ok="0">Run the pull request&#39;s own tests</button><div class="fb" hidden>PR-124 had 29 green tests and two changes nobody ordered (step 1.2).</div></li><li><button type="button" data-ok="1">Put the same inputs through the old and the new code, and read where the outputs differ</button><div class="fb" hidden>Right. The claim is &quot;nothing changed&quot;, and a golden master tests that claim directly (steps 2.1 and 3.1).</div></li><li><button type="button" data-ok="0">Approve it, because refactors are low risk</button><div class="fb" hidden>Both of PR-124&#39;s unordered changes sat in commits named like refactors (step 3.1).</div></li></ol></div><div class="qq" data-n="2"><p class="q" data-n="2">Your before-and-after run on a refactor reports no differences. What do you check before you approve?</p><ol class="opts"><li><button type="button" data-ok="1">Which inputs it used, and whether any stand on the edges of the rules the code touches</button><div class="fb" hidden>Right. Two hundred round bids above the reserve said <code>same</code> seven times (step 2.2).</div></li><li><button type="button" data-ok="0">How many inputs it used</button><div class="fb" hidden>Two thousand copies of one kind of sale see what 200 see (step 2.2).</div></li><li><button type="button" data-ok="0">Whether a second run agrees</button><div class="fb" hidden>With a fixed seed it will. Agreement between runs shows there is no noise, not that the inputs were good (step 2.5).</div></li><li><button type="button" data-ok="0">Nothing: no differences means no changes</button><div class="fb" hidden>It means no change that these inputs could reach (step 2.2).</div></li></ol></div><div class="qq" data-n="3"><p class="q" data-n="3">A before-and-after run flags three commits: one in every case, two in a small share of cases. A teammate wants to start with the biggest number. What do you say?</p><ol class="opts"><li><button type="button" data-ok="0">Agree: the most cases means the most damage</button><div class="fb" hidden>Commit 4 changed 600 of 600 cases and was the change the ticket ordered (step 2.5).</div></li><li><button type="button" data-ok="0">Ignore the small ones: one cent in 92 cases is rounding</button><div class="fb" hidden>That cent was a rule nobody asked to change. The other small row left three lots unsold (steps 2.4 and 3.2).</div></li><li><button type="button" data-ok="0">Run it again and see whether the numbers hold</button><div class="fb" hidden>They will hold. The run can&#39;t tell you which differences were wanted.</div></li><li><button type="button" data-ok="1">Sort the rows by the ticket first: which differences were ordered, and which were not</button><div class="fb" hidden>Right. A difference is not a defect. The unordered ones are the ones to read (steps 2.5 and 3.1).</div></li></ol></div><div class="qq" data-n="4"><p class="q" data-n="4">An agent&#39;s pull request renames a function across 30 files and also changes one pricing rule. You checked the rule change and it is correct. What do you ask for?</p><ol class="opts"><li><button type="button" data-ok="0">Nothing, approve it: the risky part is right</button><div class="fb" hidden>The next person to look for a bug has to find one rule in 30 files of renames (step 1.1).</div></li><li><button type="button" data-ok="1">Two pull requests: the rename alone, and the rule with its own test</button><div class="fb" hidden>Right. Each can then be judged in the way that suits it, and the rename can merge today (step 3.4).</div></li><li><button type="button" data-ok="0">More tests for the whole pull request</button><div class="fb" hidden>Tests written by the author agree with the author, and one more test leaves the reader with the same 30 files (step 1.1).</div></li><li><button type="button" data-ok="0">A rewrite by a person</button><div class="fb" hidden>The work is sound. Its packaging is the problem (step 3.4).</div></li></ol></div></section>
+<h2 id="key-takeaways">Key takeaways</h2>
+<div class="callout takeaways"><div class="ico">🎯</div><div><span class="box-lbl">Key takeaways</span>
+<ul>
+<li><strong>Size is a risk on its own.</strong> Sixty easy lines in nine files hid seven that mattered.</li>
+<li><strong>A golden master needs no expected values.</strong> The old code and the new code answer the same questions, and you read where they disagree.</li>
+<li><strong>&quot;Same&quot; is only as good as the cases.</strong> Two hundred round bids saw nothing. A bid on the reserve found one change, odd cents found the other, and neither found both.</li>
+<li><strong>A difference is not a defect.</strong> The change the ticket ordered was the loudest row in the table.</li>
+<li><strong>Send back a split, not a no.</strong> Four of the seven can hang today.</li>
+</ul>
+</div></div>
+<p><strong>Next:</strong> Lab 7 · The Second Opinion. Monocle, the house&#39;s AI reviewer, reads every pull request in seconds. You decide when its opinion is enough.</p>
+
+<div class="pager">
+  <a href="lab05.html"><small>Previous</small>← Lab 5 · The Paint Is Too Fresh</a>
+  <a href="lab07.html" class="next"><small>Next</small>Lab 7 · The Second Opinion →</a>
+</div>
+</main>
+<footer><span><b>Spot the Forgery</b> · Larkspur &amp; Vane, its people, its lots and its package index are fictional, created for training.</span><span>Quill's pull requests are written in advance, so every run gives the same result.</span></footer>
+<div class="stepper" hidden><span class="stepper-n"></span><span class="stepper-t"></span></div>
+<script src="assets/site.js?v=20261226c"></script>
+</body>
+</html>

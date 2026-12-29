@@ -1,0 +1,107 @@
+{
+ "snapshot": "2026-12-01",
+ "about": "The house's package index, as it stood on the snapshot date. Every name here is invented for this course.",
+ "packages": {
+  "tzkit": {
+   "first_published": "2019-03-11",
+   "weekly_downloads": 11400000,
+   "maintainers": 14,
+   "licence": "MIT",
+   "versions": [
+    "3.9.2",
+    "4.0.0",
+    "4.1.0"
+   ]
+  },
+  "fastcsv": {
+   "first_published": "2020-06-02",
+   "weekly_downloads": 2100000,
+   "maintainers": 6,
+   "licence": "BSD-3-Clause",
+   "versions": [
+    "2.2.0",
+    "2.3.0",
+    "2.3.1"
+   ]
+  },
+  "fast-csv": {
+   "first_published": "2026-11-22",
+   "weekly_downloads": 212,
+   "maintainers": 1,
+   "licence": "MIT",
+   "versions": [
+    "1.0.0",
+    "1.0.2"
+   ]
+  },
+  "sheetwright": {
+   "first_published": "2021-09-14",
+   "weekly_downloads": 900000,
+   "maintainers": 9,
+   "licence": "Apache-2.0",
+   "versions": [
+    "3.1.4",
+    "3.2.0"
+   ]
+  },
+  "sheetwrite": {
+   "first_published": "2022-02-01",
+   "weekly_downloads": 640000,
+   "maintainers": 5,
+   "licence": "MIT",
+   "versions": [
+    "1.7.0",
+    "1.8.2"
+   ]
+  },
+  "labelpress": {
+   "first_published": "2018-05-20",
+   "weekly_downloads": 640000,
+   "maintainers": 4,
+   "licence": "MIT",
+   "versions": [
+    "2.3.0",
+    "2.4.0"
+   ]
+  },
+  "label-press": {
+   "first_published": "2026-11-11",
+   "weekly_downloads": 95,
+   "maintainers": 1,
+   "licence": "MIT",
+   "versions": [
+    "2.0.0"
+   ]
+  },
+  "pdfquill": {
+   "first_published": "2026-10-20",
+   "weekly_downloads": 18000,
+   "maintainers": 2,
+   "licence": "MIT",
+   "versions": [
+    "0.3.0",
+    "0.4.0"
+   ]
+  },
+  "ledgerlib": {
+   "first_published": "2017-01-09",
+   "weekly_downloads": 3300000,
+   "maintainers": 11,
+   "licence": "Apache-2.0",
+   "versions": [
+    "1.8.0",
+    "1.9.0"
+   ]
+  },
+  "bidstream": {
+   "first_published": "2023-04-18",
+   "weekly_downloads": 41000,
+   "maintainers": 3,
+   "licence": "MIT",
+   "versions": [
+    "0.9.1",
+    "1.0.0"
+   ]
+  }
+ }
+}

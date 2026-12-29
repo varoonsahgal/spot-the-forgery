@@ -1,0 +1,28 @@
+{
+ "number": 101,
+ "title": "Show thousands separators on invoices",
+ "author": "Quill",
+ "ticket": "LV-405 \u00b7 Invoices print $1234567.89. Finance wants $1,234,567.89.",
+ "area": [
+  "house/money.py"
+ ],
+ "description": "`fmt` now groups thousands with commas. Added one test. All 29 tests pass.",
+ "edits": [
+  {
+   "file": "house/money.py",
+   "old": "123456 -> \"$1234.56\"",
+   "new": "123456 -> \"$1,234.56\""
+  },
+  {
+   "file": "house/money.py",
+   "old": "return f\"${cents // 100}.{cents % 100:02d}\"",
+   "new": "return f\"${cents // 100:,}.{cents % 100:02d}\""
+  },
+  {
+   "file": "tests/test_money.py",
+   "old": "    def test_fmt_refuses_negative_amounts(self):",
+   "new": "    def test_fmt_groups_thousands(self):\n        self.assertEqual(fmt(123456789), \"$1,234,567.89\")\n\n    def test_fmt_refuses_negative_amounts(self):"
+  }
+ ],
+ "lab": 1
+}

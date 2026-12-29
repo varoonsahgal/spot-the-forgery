@@ -1,0 +1,21 @@
+{
+ "number": 106,
+ "title": "Sales tax on invoices, by delivery region",
+ "author": "Quill",
+ "ticket": "LV-440 \u00b7 Invoices must add sales tax, charged on hammer price plus premium: CITY 8%, COUNTY 6.25%, EXPORT 0%. The region becomes a required argument. Example from Finance: hammer $1,000 delivered in CITY is $250 premium, $100 tax, $1,350 in total.",
+ "area": [
+  "house/invoice.py"
+ ],
+ "description": "`invoice` now takes the delivery region and adds sales tax on hammer plus premium. The two existing tests had to change, because a total without a region no longer exists: their expected values now follow the Finance example. Added tests for export and for an unknown region. All 30 tests pass.",
+ "edits": [
+  {
+   "file": "house/invoice.py",
+   "content": "\"\"\"What the winner owes.\"\"\"\nfrom .money import percent\nfrom .premium import buyers_premium\n\nTAX_BP = {\"CITY\": 800, \"COUNTY\": 625, \"EXPORT\": 0}  # sales tax by delivery region, in basis points\n\n\ndef invoice(hammer_cents, region, deposit_cents=0):\n    premium = buyers_premium(hammer_cents)\n    tax = percent(hammer_cents + premium, TAX_BP[region])\n    total = hammer_cents + premium + tax\n    return {\n        \"hammer\": hammer_cents,\n        \"premium\": premium,\n        \"tax\": tax,\n        \"total\": total,\n        \"due\": total - deposit_cents,\n    }\n"
+  },
+  {
+   "file": "tests/test_invoice.py",
+   "content": "import unittest\n\nfrom house.invoice import invoice\n\n\nclass Invoice(unittest.TestCase):\n    def test_total_is_hammer_plus_premium_plus_tax(self):\n        self.assertEqual(invoice(1_000_00, \"CITY\")[\"total\"], 1_350_00)\n\n    def test_export_pays_no_tax(self):\n        self.assertEqual(invoice(1_000_00, \"EXPORT\")[\"total\"], 1_250_00)\n\n    def test_deposit_comes_off_what_is_due(self):\n        self.assertEqual(invoice(1_000_00, \"CITY\", deposit_cents=200_00)[\"due\"], 1_150_00)\n\n    def test_unknown_region_is_refused(self):\n        with self.assertRaises(KeyError):\n            invoice(1_000_00, \"MOON\")\n"
+  }
+ ],
+ "lab": 1
+}

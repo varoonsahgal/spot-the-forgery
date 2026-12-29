@@ -1,0 +1,23 @@
+{
+ "number": 113,
+ "title": "Binary search for the bid ladder",
+ "author": "Quill",
+ "ticket": "LV-474 \u00b7 The Geneva saleroom will load a ladder with 40 rungs. `step_at` walks the whole list on every bid. Make the lookup a binary search. Behaviour must not change.",
+ "area": [
+  "house/increments.py"
+ ],
+ "description": "`step_at` now uses `bisect` on a list of rung starts worked out once at import: O(log n) in place of O(n). No behaviour change: the four ladder tests pass untouched. All 28 tests pass.",
+ "edits": [
+  {
+   "file": "house/increments.py",
+   "old": "\"\"\"The bid ladder: how far the next bid must rise above the current one.\"\"\"\n",
+   "new": "\"\"\"The bid ladder: how far the next bid must rise above the current one.\"\"\"\nimport bisect\n"
+  },
+  {
+   "file": "house/increments.py",
+   "old": "def step_at(current_cents):\n    \"\"\"The step for a lot standing at `current_cents`. At $1,000 exactly, the $100 step applies.\"\"\"\n    step = LADDER[0][1]\n    for start, size in LADDER:\n        if current_cents >= start:\n            step = size\n    return step",
+   "new": "STARTS = [start for start, _ in LADDER]\n\n\ndef step_at(current_cents):\n    \"\"\"The step for a lot standing at `current_cents`.\"\"\"\n    rung = max(bisect.bisect_left(STARTS, current_cents) - 1, 0)\n    return LADDER[rung][1]"
+  }
+ ],
+ "lab": 3
+}

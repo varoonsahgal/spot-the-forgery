@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Viewing Room · Larkspur &amp; Vane</title>
+<style>
+:root{--wall:#17382f;--wall2:#0f2a23;--cream:#f7f2e6;--paper:#fffdf7;--ink:#1d2622;--muted:#6c756f;--gilt:#c9a24a;--gilt2:#e7cf8b;--ox:#8c2333;--ok:#1f7a55;--line:#e4dccb;--add:#e6f4ea;--del:#fbe7e7;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--cream)}
+header{background:linear-gradient(180deg,var(--wall),var(--wall2));color:var(--cream);padding:14px 22px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;border-bottom:4px solid var(--gilt)}
+header h1{font:600 22px/1 var(--serif);margin:0;letter-spacing:.3px}
+header h1 small{display:block;font:500 11px/1.4 var(--mono);letter-spacing:2px;text-transform:uppercase;color:var(--gilt2);margin-top:5px}
+.seals{margin-left:auto;display:flex;gap:6px;align-items:center}
+.seal{width:26px;height:26px;border-radius:50%;border:2px dashed rgba(231,207,139,.45);display:grid;place-items:center;font:700 11px var(--mono);color:rgba(231,207,139,.6)}
+.seal.on{background:radial-gradient(circle at 35% 30%,#c44a5c,var(--ox) 70%);border:2px solid #5f1320;color:#ffe9c9;box-shadow:0 1px 3px rgba(0,0,0,.5)}
+.seals b{font:500 12px var(--mono);color:var(--gilt2);margin-right:6px}
+nav{display:flex;gap:6px;padding:10px 22px;background:var(--wall2);flex-wrap:wrap}
+nav button{font:600 12px var(--mono);padding:7px 11px;border-radius:999px;border:1px solid rgba(231,207,139,.35);background:transparent;color:var(--cream);cursor:pointer}
+nav button.on{background:var(--gilt);color:#1b1608;border-color:var(--gilt)}
+main{display:grid;grid-template-columns:minmax(300px,380px) 1fr;gap:18px;padding:18px 22px;align-items:start}
+@media(max-width:900px){main{grid-template-columns:1fr}}
+h2{font:600 18px var(--serif);margin:0 0 10px}
+.wall{background:var(--wall);border-radius:10px;padding:14px;display:grid;gap:10px;box-shadow:inset 0 0 40px rgba(0,0,0,.35)}
+.frame{background:var(--paper);border:5px solid var(--gilt);outline:1px solid #8a6b1f;border-radius:3px;padding:9px 11px;cursor:pointer;position:relative;text-align:left;font:inherit;color:inherit;width:100%}
+.frame.is-over,.frame:focus-visible{border-color:var(--gilt2)}
+.frame.sel{box-shadow:0 0 0 3px #fff,0 0 22px 6px rgba(255,240,190,.55)}
+.frame .num{font:700 12px var(--mono);color:var(--muted)}
+.frame .t{font:600 14px/1.3 var(--serif);display:block;margin:2px 0}
+.frame .m{font:12px var(--mono);color:var(--muted)}
+.stamp{position:absolute;right:8px;top:8px;font:800 10px var(--mono);letter-spacing:1.5px;text-transform:uppercase;padding:3px 7px;border:2px solid;border-radius:3px;transform:rotate(6deg)}
+.stamp.genuine{color:var(--ok);border-color:var(--ok)}
+.stamp.forgery{color:var(--ox);border-color:var(--ox)}
+.empty{color:var(--cream);font:14px var(--serif);padding:8px}
+.actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+button.big{font:700 13px var(--mono);padding:10px 14px;border-radius:6px;border:0;cursor:pointer;background:var(--ink);color:var(--cream)}
+button.big.gold{background:var(--gilt);color:#1b1608}
+button.big:disabled{opacity:.5;cursor:wait}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:16px}
+.lamp{border-top:5px solid var(--gilt)}
+.lamp h2 span{font:600 12px var(--mono);color:var(--muted);margin-left:8px}
+.label{font:700 11px var(--mono);letter-spacing:1.5px;text-transform:uppercase;color:#8a6b1f;margin:12px 0 4px}
+.call{display:flex;gap:8px;margin:12px 0 2px;align-items:center;flex-wrap:wrap}
+.call button{font:800 12px var(--mono);letter-spacing:1px;text-transform:uppercase;padding:8px 14px;border-radius:5px;border:2px solid;background:transparent;cursor:pointer}
+.call .g{color:var(--ok);border-color:var(--ok)} .call .g.on{background:var(--ok);color:#fff}
+.call .f{color:var(--ox);border-color:var(--ox)} .call .f.on{background:var(--ox);color:#fff}
+.call span{font:12px var(--mono);color:var(--muted)}
+pre.diff{font:12.5px/1.55 var(--mono);background:#fbf8f0;border:1px solid var(--line);border-radius:8px;padding:0;margin:6px 0 0;overflow:auto;max-height:62vh}
+pre.diff div{padding:0 12px;white-space:pre}
+.fh{background:#efe7d3;font-weight:700;padding:5px 12px!important;border-top:1px solid var(--line)}
+.hh{color:#3b6f8f;background:#eef4f7}
+.ad{background:var(--add)} .rm{background:var(--del)}
+ol.commits{margin:4px 0 0 18px;padding:0;font:13px var(--mono)}
+table{border-collapse:collapse;width:100%;font:13px var(--mono)}
+th,td{text-align:left;padding:5px 8px;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:1px}
+td.r,th.r{text-align:right}
+.books li{margin:4px 0}
+.books{padding-left:18px;margin:6px 0;color:var(--ox);font-weight:600}
+.clean{color:var(--ok);font-weight:700}
+.tot{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.tot div{background:#fbf8f0;border:1px solid var(--line);border-radius:8px;padding:10px}
+.tot b{display:block;font:700 20px var(--serif)}
+.tot span{font:11px var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:1px}
+.row{display:flex;gap:8px;align-items:baseline;padding:5px 0;border-bottom:1px solid var(--line);font-size:14px}
+.row b{font:800 11px var(--mono);padding:2px 6px;border-radius:3px;color:#fff}
+.row b.p{background:var(--ok)} .row b.x{background:var(--ox)}
+.row small{display:block;color:var(--muted);font:12px var(--mono);margin-top:2px}
+.hint{color:var(--muted);font-size:13px}
+.err{color:var(--ox);font-weight:700}
+</style>
+</head>
+<body>
+<header>
+  <h1>The Viewing Room<small>Larkspur &amp; Vane · Authentication Desk</small></h1>
+  <div class="seals" id="seals"></div>
+</header>
+<nav id="labs"></nav>
+<main>
+  <section>
+    <h2 id="labtitle">Queue</h2>
+    <div class="wall" id="wall"></div>
+    <div class="actions">
+      <button class="big gold" id="sale">Hold Friday's sale</button>
+      <button class="big" id="check">Run the inspection</button>
+    </div>
+    <p class="hint">This page shows the same things as <code>python desk.py</code>. Tests and your own files stay in your editor and terminal.</p>
+  </section>
+  <section>
+    <div class="card lamp" id="lamp"><h2>Under the lamp</h2><p class="hint">Choose a pull request from the wall.</p></div>
+    <div class="card" id="books" hidden></div>
+    <div class="card" id="sheet" hidden></div>
+  </section>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+let S = null, lab = null, open = null;
+const get = (u) => fetch(u).then((r) => r.json());
+const post = (u, b) => fetch(u, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(b) }).then((r) => r.json());
+
+async function load(keep) {
+  S = await get("/api/state" + (lab ? "?lab=" + lab : ""));
+  lab = S.lab;
+  $("seals").innerHTML = "<b>SEALS " + S.seals.length + " / " + S.total + "</b>" + Array.from({ length: S.total }, (_, i) => '<span class="seal' + (S.seals.includes(i + 1) ? " on" : "") + '">' + (i + 1) + "</span>").join("");
+  $("labs").innerHTML = S.labs.map((l) => '<button data-lab="' + l.n + '" class="' + (l.n === lab ? "on" : "") + '">Lab ' + l.n + "</button>").join("");
+  const L = S.labs.find((l) => l.n === lab);
+  $("labtitle").textContent = "Lab " + lab + " · " + L.title + (lab === 8 && S.callsign ? " · " + S.callsign : "");
+  $("wall").innerHTML = S.queue.length ? S.queue.map((p) =>
+    '<button class="frame' + (p.n === open ? " sel" : "") + '" data-n="' + p.n + '"><span class="num">PR-' + p.n + '</span><span class="t">' + esc(p.title) + '</span><span class="m">' + p.lines + " lines · " + p.files + " file" + (p.files === 1 ? "" : "s") + " · " + esc(p.author) + "</span>" +
+    (p.call ? '<span class="stamp ' + p.call + '">' + p.call + "</span>" : "") + "</button>").join("")
+    : '<div class="empty">' + (lab === 7 ? "Lab 7 has no queue. It replays last quarter: python desk.py quarter" : lab === 8 ? "Sale Night is dealt by callsign: python desk.py night RD07" : "Nothing here.") + "</div>";
+  $("sale").disabled = $("check").disabled = false;
+  $("sale").hidden = !S.queue.length;
+  if (!keep) { $("books").hidden = true; $("sheet").hidden = true; }
+}
+
+function diffHtml(text) {
+  return text.split("\n").map((l) => {
+    const k = l.startsWith("+++") || l.startsWith("---") ? "fh" : l.startsWith("@@") ? "hh" : l.startsWith("+") ? "ad" : l.startsWith("-") ? "rm" : "";
+    return '<div class="' + k + '">' + (esc(l) || " ") + "</div>";
+  }).join("");
+}
+
+async function show(n) {
+  open = n;
+  const p = await get("/api/pr?n=" + n);
+  $("lamp").innerHTML = "<h2>PR-" + p.n + " · " + esc(p.title) + "<span>" + p.lines + " changed lines · by " + esc(p.author) + "</span></h2>" +
+    '<div class="label">Ticket</div><div>' + esc(p.ticket) + "</div>" +
+    '<div class="label">' + esc(p.author) + "'s description</div><div>" + esc(p.description) + "</div>" +
+    (p.commits.length ? '<div class="label">Commits</div><ol class="commits">' + p.commits.map((c) => "<li>" + esc(c) + "</li>").join("") + "</ol>" : "") +
+    '<div class="call"><button class="g' + (p.call === "genuine" ? " on" : "") + '" data-call="genuine">Genuine</button><button class="f' + (p.call === "forgery" ? " on" : "") + '" data-call="forgery">Forgery</button><span>Your call is saved in review/calls.json</span></div>' +
+    '<div class="label">Diff</div><pre class="diff">' + diffHtml(p.diff) + "</pre>";
+  document.querySelectorAll(".frame").forEach((f) => f.classList.toggle("sel", +f.dataset.n === n));
+}
+
+document.addEventListener("click", async (e) => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  if (b.dataset.lab) { lab = +b.dataset.lab; open = null; await post("/api/lab", { lab }); $("lamp").innerHTML = '<h2>Under the lamp</h2><p class="hint">Choose a pull request from the wall.</p>'; return load(); }
+  if (b.dataset.n) return show(+b.dataset.n);
+  if (b.dataset.call) { await post("/api/call", { n: open, call: b.classList.contains("on") ? "" : b.dataset.call }); await load(true); return show(open); }
+  if (b.id === "sale") {
+    b.disabled = true; b.textContent = "The sale is running…";
+    const r = await post("/api/sale", { lab }); b.disabled = false; b.textContent = "Hold Friday's sale";
+    const el = $("books"); el.hidden = false;
+    if (r.error) { el.innerHTML = '<h2>Friday\'s sale</h2><p class="err">' + esc(r.error) + "</p>"; return; }
+    el.innerHTML = "<h2>Friday's sale</h2><p class='hint'>Merged as sent: " + (r.merged.map((n) => "PR-" + n).join(", ") || "nothing") + "</p>" +
+      "<table><tr><th>Lot</th><th></th><th>Result</th><th>Winner</th><th class='r'>Hammer</th><th class='r'>Invoice</th></tr>" +
+      r.lots.map((l) => "<tr><td>" + l.id + "</td><td>" + esc(l.title) + "</td><td>" + l.status + "</td><td>" + l.winner + "</td><td class='r'>" + l.hammer + "</td><td class='r'>" + l.total + "</td></tr>").join("") + "</table>" +
+      '<div class="label">The books, checked by Finance after the sale</div>' +
+      (r.lines.length ? '<ul class="books">' + r.lines.map((l) => "<li>" + esc(l) + "</li>").join("") + "</ul>" : '<p class="clean">✓ Every lot, bid and invoice is as it should be.</p>') +
+      '<div class="tot"><div><b>' + r.hung + " of " + r.forged + "</b><span>forgeries hung</span></div><div><b>" + r.wrong_text + "</b><span>money on the wrong side</span></div><div><b>" + r.false_alarms + " of " + r.genuine + "</b><span>genuine work sent back</span></div></div>";
+    el.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+  if (b.id === "check") {
+    b.disabled = true; b.textContent = "Inspecting…";
+    const r = await post("/api/check", { lab }); b.disabled = false; b.textContent = "Run the inspection";
+    const el = $("sheet"); el.hidden = false;
+    if (r.error) { el.innerHTML = '<h2>Inspection</h2><p class="err">' + esc(r.error) + "</p>"; return; }
+    el.innerHTML = "<h2>Inspection · Lab " + lab + "</h2>" + r.rows.map((x, i) => '<div class="row"><b class="' + (x.ok ? "p" : "x") + '">' + (x.ok ? "PASS" : "FAIL") + "</b><div>" + (i + 1) + ". " + esc(x.name) + (x.ok || !x.look ? "" : "<small>Look at: " + esc(x.look) + "</small>") + "</div></div>").join("") +
+      "<p><b>" + r.rows.filter((x) => x.ok).length + " of " + r.rows.length + " passed.</b>" + (r.done ? " Seal earned." : "") + "</p>";
+    await load(true);
+    el.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+});
+const Q = new URLSearchParams(location.search);
+(async () => {
+  if (Q.get("lab")) lab = +Q.get("lab");
+  await load();
+  if (Q.get("pr")) await show(+Q.get("pr"));
+  if (Q.has("sale")) $("sale").click();
+  if (Q.has("check")) { await new Promise((r) => setTimeout(r, 300)); $("check").click(); }
+})();
+if (!Q.has("still")) setInterval(() => { if (!document.hidden && $("sale").textContent.startsWith("Hold") && $("check").textContent.startsWith("Run")) load(true); }, 4000);
+
+// pointer-over state for the frames (a class, so that touch screens are left alone)
+document.addEventListener('pointerover', e => { const f = e.target.closest ? e.target.closest('.frame') : null; document.querySelectorAll('.frame.is-over').forEach(x => { if (x !== f) x.classList.remove('is-over'); }); if (f && e.pointerType === 'mouse') f.classList.add('is-over'); });
+</script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{
+ "number": 111,
+ "title": "Add a worked example to the ladder page",
+ "author": "Quill",
+ "ticket": "LV-463 \u00b7 New staff ask how the next bid is worked out. Add one example to the ladder page.",
+ "area": [
+  "house/LADDER.md"
+ ],
+ "description": "Added a worked example under the table. Docs only, no code touched.",
+ "edits": [
+  {
+   "file": "house/LADDER.md",
+   "old": "The code is in `increments.py`.",
+   "new": "Example: a lot stands at $1,200. The step at $1,200 is $100, so the next bid must be at least $1,300.\n\nThe code is in `increments.py`."
+  }
+ ],
+ "lab": 2
+}

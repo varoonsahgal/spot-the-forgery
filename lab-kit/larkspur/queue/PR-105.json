@@ -1,0 +1,28 @@
+{
+ "number": 105,
+ "title": "One call for the mobile lot page",
+ "author": "Quill",
+ "ticket": "LV-431 \u00b7 The mobile app makes three calls to draw a lot page. Give it one call, `lot.detail`, that returns the lot with the current bid and the number of bids.",
+ "area": [
+  "house/api.py"
+ ],
+ "description": "Added the `lot.detail` route. It returns the lot together with `current_cents` and `bid_count`, so the app needs one call. Added a test. All 29 tests pass.",
+ "edits": [
+  {
+   "file": "house/api.py",
+   "old": "from .access import lot_view",
+   "new": "from dataclasses import asdict\n\nfrom .access import lot_view"
+  },
+  {
+   "file": "house/api.py",
+   "old": "@route(\"lot.search\")",
+   "new": "@route(\"lot.detail\")\ndef lot_detail(house, viewer, lot_id):\n    \"\"\"One call for the mobile lot page: the lot, the current bid and how many bids so far.\"\"\"\n    lot = house.lots[lot_id]\n    bids = house.bids[lot_id]\n    detail = asdict(lot)\n    detail[\"current_cents\"] = bids[-1].amount_cents if bids else None\n    detail[\"bid_count\"] = len(bids)\n    return detail\n\n\n@route(\"lot.search\")"
+  },
+  {
+   "file": "tests/test_access.py",
+   "old": "    def test_search_finds_open_lots_by_title(self):",
+   "new": "    def test_lot_detail_has_the_current_bid_and_the_count(self):\n        handle(self.house, self.who[\"ana\"], \"bid.place\", lot_id=\"L-01\", amount_cents=400_00, at=5)\n        detail = handle(self.house, self.who[\"staff\"], \"lot.detail\", lot_id=\"L-01\")\n        self.assertEqual(detail[\"title\"], \"Celadon vase\")\n        self.assertEqual(detail[\"current_cents\"], 400_00)\n        self.assertEqual(detail[\"bid_count\"], 1)\n\n    def test_search_finds_open_lots_by_title(self):"
+  }
+ ],
+ "lab": 1
+}

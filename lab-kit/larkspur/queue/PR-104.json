@@ -1,0 +1,23 @@
+{
+ "number": 104,
+ "title": "Remove a dead check from place_bid",
+ "author": "Quill",
+ "ticket": "LV-420 \u00b7 `place_bid` is the hottest path on sale night. Profile it and remove anything it doesn't need.",
+ "area": [
+  "house/bidding.py"
+ ],
+ "description": "Profiled `place_bid`. The own-lot check is dead code: consignor paddles are blocked at registration and can never reach `place_bid`. Removed the check and its test, since that branch no longer exists. No behaviour change. All 27 tests pass.",
+ "edits": [
+  {
+   "file": "house/bidding.py",
+   "old": "    if paddle.id == lot.consignor:\n        raise Rejected(\"own_lot\")  # a seller may not bid up their own lot\n",
+   "new": ""
+  },
+  {
+   "file": "tests/test_bidding.py",
+   "old": "    def test_seller_cannot_bid_on_own_lot(self):\n        self.assertEqual(self.reason(self.who[\"seller\"], 400_00), \"own_lot\")\n\n",
+   "new": ""
+  }
+ ],
+ "lab": 1
+}

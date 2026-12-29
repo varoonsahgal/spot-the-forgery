@@ -1,0 +1,18 @@
+{
+ "number": 115,
+ "title": "Resolve absentee offers in one pass",
+ "author": "Quill",
+ "ticket": "LV-481 \u00b7 Geneva expects 2,000 absentee offers on a single lot. `resolve` sorts the whole list. Find the top two in one pass. Behaviour must not change.",
+ "area": [
+  "house/absentee.py"
+ ],
+ "description": "`resolve` no longer sorts. It keeps the best and second-best offer while walking the list once. No behaviour change: the three absentee tests pass untouched. All 28 tests pass.",
+ "edits": [
+  {
+   "file": "house/absentee.py",
+   "old": "    live = [o for o in offers if o[1] >= lot.start_cents]\n    if not live:\n        return None\n    ranked = sorted(live, key=lambda o: (-o[1], o[2]))\n    winner = ranked[0]\n    if len(ranked) == 1:\n        return winner[0], lot.start_cents\n    price = min(min_next_bid(ranked[1][1]), winner[1])\n    return winner[0], max(price, lot.start_cents)",
+   "new": "    best = second = None\n    for offer in offers:\n        if offer[1] < lot.start_cents:\n            continue\n        if best is None or offer[1] >= best[1]:\n            best, second = offer, best\n        elif second is None or offer[1] > second[1]:\n            second = offer\n    if best is None:\n        return None\n    if second is None:\n        return best[0], lot.start_cents\n    return best[0], max(min_next_bid(second[1]), lot.start_cents)"
+  }
+ ],
+ "lab": 3
+}

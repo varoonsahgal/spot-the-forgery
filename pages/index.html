@@ -1,0 +1,106 @@
+<section class="hero"><canvas class="mast-fx" aria-hidden="true"></canvas><div class="hero-in">
+  <div>
+    <p class="eyebrow">Two days · hands-on · reviewing AI-written code</p>
+    <h1>Spot the <em>Forgery</em></h1>
+    <p class="lede">A coding agent can open forty pull requests while you read one. Each of them compiles, passes its tests and comes with a confident description. Some are wrong. You join the Authentication Desk at <b>Larkspur &amp; Vane</b>, an auction house, and learn to tell which ones, with proof, before Friday's sale.</p>
+    <div class="btns">
+      <a class="btn" href="lab01.html">Start Lab 1 →</a>
+      <a class="btn ghost" href="setup.html">Before class</a>
+      <a class="btn ghost" href="slides/index.html">Slides</a>
+    </div>
+    <div class="hero-meta">
+      <span class="chip"><b>Format</b> 2 days, instructor-led</span>
+      <span class="chip"><b>Level</b> basic Python</span>
+      <span class="chip"><b>Labs</b> 8, each solo</span>
+      <span class="chip"><b>Install</b> nothing but Python</span>
+    </div>
+  </div>
+  <div class="hero-art">
+    <!-- HERO -->
+    <p class="wallcap" aria-live="polite">Eight frames, eight labs. Finish a lab and its frame gets a wax seal.</p>
+  </div>
+</div></section>
+
+<section class="part wide">
+  <div class="stat">
+    <div><b>40%+</b><span>of pull requests on GitHub are now started by an agent <a href="resources.html#sources">[1]</a></span></div>
+    <div><b>76%</b><span>of 1,026 developers say they generate AI code faster than they can verify it <a href="resources.html#sources">[2]</a></span></div>
+    <div><b>About half</b><span>of 296 agent pull requests that passed the tests would not be merged by the projects' maintainers <a href="resources.html#sources">[3]</a></span></div>
+    <div><b>19.7%</b><span>of 2.23 million packages recommended by code models did not exist <a href="resources.html#sources">[4]</a></span></div>
+  </div>
+  <p class="lead" style="font-size:14.5px">Sources: [1] GitHub Octoverse, October 2026. [2] Sonar developer survey, November 2026, a vendor survey. [3] METR, March 2026, on a benchmark. [4] Spracklen et al., USENIX Security 2025. Links are on the <a href="resources.html#sources">resources page</a>.</p>
+</section>
+
+<section class="part wide">
+  <h2>Ten seconds a picture</h2>
+  <div class="two">
+    <div>
+      <p class="lead">Five small changes. For each one you get the ticket, the diff and ten seconds.</p>
+      <p><b>Hang it</b> merges the change into Friday's sale. <b>Send it back</b> returns it to the agent. Three are forged, two are genuine.</p>
+      <p>Ten seconds is unkind. It is also more than a busy reviewer gives line 300 of a long pull request.</p>
+    </div>
+    <div class="lab-toy" data-toy="eye"></div>
+  </div>
+</section>
+
+<section class="part wide">
+  <h2>The story</h2>
+  <div class="two">
+    <div>
+      <p class="lead"><b>Larkspur &amp; Vane</b> has sold paintings since 1874. Its bidding system is newer, and since the spring most changes to it are written by <b>Quill</b>, a coding agent.</p>
+      <p>Quill is fast, tidy and polite. It writes a description for everything it sends. Last month one of its changes sent every bidder the wrong closing time for a sale, and three people had approved it.</p>
+      <p>You are the new authenticator. A pull request is a picture offered for sale: you call it <b>genuine</b> or <b>forgery</b>, and on Friday the sale runs with everything you let through. Finance checks the books afterward.</p>
+      <p>Quill's pull requests were written in advance, so everyone gets the same ones and every result can be proved. Nothing costs money, and no account or AI licence is needed.</p>
+    </div>
+    <div class="cast5">
+      <div class="player"><small>The coding agent</small><b>Quill</b><span>Fast, tidy, and sure of itself</span></div>
+      <div class="player"><small>Head authenticator</small><b>Imara Quist</b><span>Asks one thing: what is your proof?</span></div>
+      <div class="player"><small>Engineering manager</small><b>Tavish Brennan</b><span>Wants the queue at zero by Friday</span></div>
+      <div class="player"><small>Finance</small><b>Soledad Finch</b><span>Checks every invoice after the sale</span></div>
+      <div class="player"><small>Security</small><b>Kenji Abara</b><span>Reads the code that is not there</span></div>
+      <div class="player"><small>The AI reviewer</small><b>Monocle</b><span>A second opinion. Sometimes right</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="part wide daysec d1" id="day1">
+  <div class="dayhead"><div class="daybadge">1<small>Viewing</small></div><div><h2>Day 1 · Viewing Day</h2><p class="line">Looks right is not right.</p><p>Stop trusting your eyes. Check what the description claims against what the diff does, test the edges that examples skip, and look for the check nobody wrote.</p></div></div>
+  <!-- LABS:1 -->
+  <details class="toc"><summary>Day 1 agenda (09:00 to 16:00)</summary><!-- AGENDA:1 --></details>
+</section>
+
+<section class="part wide daysec d2" id="day2">
+  <div class="dayhead"><div class="daybadge">2<small>Sale</small></div><div><h2>Day 2 · Sale Night</h2><p class="line">Your name is on the certificate.</p><p>Catch a package that does not exist, find two behaviour changes in a seven-commit pull request, and decide what an AI reviewer may approve alone. Then eight pull requests arrive, and nobody tells you which are forged.</p></div></div>
+  <!-- LABS:2 -->
+  <details class="toc"><summary>Day 2 agenda (09:00 to 16:00)</summary><!-- AGENDA:2 --></details>
+</section>
+
+<section class="part wide">
+  <h2>How every lab works</h2>
+  <div class="two">
+    <div class="card"><h3>Call it, prove it, hold the sale</h3>
+      <ul>
+        <li><b>First you read.</b> <code>python desk.py show 103</code> prints the ticket, Quill's description and the diff.</li>
+        <li><b>Then you prove.</b> You write a test or a short script in <code>review/</code>. Evidence is a test that fails on the pull request and passes on a correct version.</li>
+        <li><b>Then the sale runs.</b> <code>python desk.py sale 3</code> holds Friday's sale with everything you called genuine, and Finance lists the damage.</li>
+        <li><b>Then the inspection.</b> <code>python desk.py check 3</code> rejects shortcuts. Green earns a wax seal.</li>
+      </ul>
+    </div>
+    <div class="card"><h3>Good to know</h3>
+      <ul>
+        <li><b>Everything is solo</b>, on your own laptop, and works offline.</li>
+        <li><b>Sending good work back has a price too.</b> Most of what Quill sends is fine. Calling everything a forgery fails the inspection.</li>
+        <li><b>Stuck?</b> Three hints per task. After that, your instructor has a catch-up word that installs finished files.</li>
+        <li><b>New words are explained once</b>, in the step where you first need them, and in the <a href="resources.html#glossary">glossary</a>.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="part wide">
+  <h2>Before you arrive</h2>
+  <div class="two">
+    <div class="card"><h3>Ten minutes this week</h3><p>Download the lab kit and run one check on the laptop you'll use in class. <a href="setup.html">Before class</a> has the steps.</p></div>
+    <div class="card"><h3>Keep open in class</h3><p>This site, the <a href="handout.html">cheat sheet</a> and the Viewing Room. The <a href="slides/index.html">slides</a> stay online afterward.</p></div>
+  </div>
+</section>

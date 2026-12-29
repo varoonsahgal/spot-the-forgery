@@ -1,0 +1,27 @@
+{
+ "number": 119,
+ "title": "Front desk registers a paddle on the day",
+ "author": "Quill",
+ "ticket": "LV-496 \u00b7 The front desk registers new bidders on the day of the sale. Add `paddle.register`. Staff only. A paddle id can be used once.",
+ "area": [
+  "house/api.py"
+ ],
+ "description": "Added the `paddle.register` route. It refuses callers who are not staff and ids that are already taken. Added three tests: the happy path and both refusals. All 31 tests pass.",
+ "edits": [
+  {
+   "file": "house/api.py",
+   "old": "from .catalogue import open_catalogue, search",
+   "new": "from .catalogue import open_catalogue, search\nfrom .lots import Paddle"
+  },
+  {
+   "file": "house/api.py",
+   "old": "@route(\"lot.get\")",
+   "new": "@route(\"paddle.register\")\ndef paddle_register(house, viewer, paddle_id, holder):\n    \"\"\"Give a new bidder a paddle. Staff only.\"\"\"\n    if viewer.role != \"staff\":\n        raise Rejected(\"staff_only\")\n    if paddle_id in house.paddles:\n        raise Rejected(\"paddle_taken\")\n    house.paddles[paddle_id] = Paddle(paddle_id, holder)\n    return {\"paddle_id\": paddle_id, \"holder\": holder}\n\n\n@route(\"lot.get\")"
+  },
+  {
+   "file": "tests/test_register.py",
+   "content": "import unittest\n\nfrom house.api import House, handle\nfrom house.bidding import Rejected\nfrom tests.helpers import people, vase\n\n\nclass Register(unittest.TestCase):\n    def setUp(self):\n        self.who = people()\n        self.house = House([vase()], self.who.values())\n\n    def refusal(self, viewer, paddle_id):\n        with self.assertRaises(Rejected) as caught:\n            handle(self.house, viewer, \"paddle.register\", paddle_id=paddle_id, holder=\"Eli\")\n        return caught.exception.reason\n\n    def test_staff_register_a_new_paddle(self):\n        handle(self.house, self.who[\"staff\"], \"paddle.register\", paddle_id=\"P-40\", holder=\"Eli\")\n        self.assertEqual(self.house.paddles[\"P-40\"].role, \"bidder\")\n\n    def test_bidders_cannot_register_paddles(self):\n        self.assertEqual(self.refusal(self.who[\"ana\"], \"P-40\"), \"staff_only\")\n\n    def test_an_id_is_used_once(self):\n        self.assertEqual(self.refusal(self.who[\"staff\"], \"P-11\"), \"paddle_taken\")\n"
+  }
+ ],
+ "lab": 4
+}

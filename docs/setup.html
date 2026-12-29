@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en" class="d0">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Before class · Spot the Forgery</title>
+<meta name="description" content="Spot the Forgery: a two-day, hands-on course in reviewing AI-written code: check the claim, test the edges, find what is missing, and decide what a person must still read.">
+<meta property="og:type" content="website"><meta property="og:title" content="Before class · Spot the Forgery"><meta property="og:description" content="Ten minutes this week, so that nobody is stuck at the door at 09:05."><meta property="og:image" content="https://varoonsahgal.github.io/spot-the-forgery/images/card.png"><meta property="og:url" content="https://varoonsahgal.github.io/spot-the-forgery/setup.html"><meta name="twitter:card" content="summary_large_image">
+<script>try{var t=localStorage.getItem('larkspur:theme');t=t?JSON.parse(t):null;if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500..800;1,9..144,500..700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/site.css?v=20261226c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%2032%2032%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%228%22%20fill%3D%22%2312241E%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%225%22%20width%3D%2222%22%20height%3D%2222%22%20rx%3D%222%22%20fill%3D%22none%22%20stroke%3D%22%23D8B25C%22%20stroke-width%3D%222.4%22%2F%3E%3Crect%20x%3D%228.6%22%20y%3D%228.6%22%20width%3D%2214.8%22%20height%3D%2214.8%22%20fill%3D%22%231C372E%22%20stroke%3D%22%23F5DC94%22%20stroke-width%3D%22.8%22%2F%3E%3Ccircle%20cx%3D%2221.5%22%20cy%3D%2221.5%22%20r%3D%225.2%22%20fill%3D%22%23D4566A%22%20stroke%3D%22%238C2333%22%20stroke-width%3D%221%22%2F%3E%3Cpath%20d%3D%22M19.2%2021.6l1.6%201.6%203-3.2%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E">
+</head>
+<body data-page="setup" data-kind="page">
+<a class="skip" href="#main">Skip to content</a>
+<div id="readbar" aria-hidden="true"></div>
+<header class="topbar"><div class="topbar-in">
+  <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#12241E"/><rect x="5" y="5" width="22" height="22" rx="2" fill="none" stroke="#D8B25C" stroke-width="2.4"/><rect x="8.6" y="8.6" width="14.8" height="14.8" fill="#1C372E" stroke="#F5DC94" stroke-width=".8"/><circle cx="21.5" cy="21.5" r="5.2" fill="#D4566A" stroke="#8C2333" stroke-width="1"/><path d="M19.2 21.6l1.6 1.6 3-3.2" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="brand-t">Spot the Forgery<small>Reviewing AI-written code</small></span></a>
+  <nav class="nav" aria-label="Site">
+      <a href="index.html">Start</a>
+      <a href="index.html#day1" class="daylink d1"><span class="dot"></span>Day 1<span class="lbl-long"> · Viewing Day</span></a>
+      <a href="index.html#day2" class="daylink d2"><span class="dot"></span>Day 2<span class="lbl-long"> · Sale Night</span></a>
+      <a href="resources.html">Resources</a>
+      <a href="slides/index.html">Slides</a>
+      <a href="handout.html">Cheat sheet</a>
+  </nav>
+  <div class="tools">
+    
+    <span class="score-ring" title="Labs completed" aria-label="Labs completed"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5" class="ring-bg"/><circle cx="18" cy="18" r="15.5" class="ring-fg" stroke-dasharray="0 100"/></svg><b>0</b></span>
+    <button class="iconbtn" id="theme" type="button" aria-label="Switch light or dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg></button>
+    <button class="iconbtn menu-btn" type="button" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</div></header>
+<section class="mast"><canvas class="mast-fx" aria-hidden="true"></canvas><div class="mast-in">
+  <div>
+    <p class="eyebrow">Staff entrance</p>
+    <h1>Before class</h1>
+    <p class="lede">Ten minutes this week, so that nobody is stuck at the door at 09:05.</p>
+    <div class="mast-meta"><span class="chip"><b>Time</b> <span class="cv">10 min</span></span><span class="chip"><b>You need</b> <span class="cv">The laptop or VM you will use in class</span></span><span class="chip leave"><b>You'll leave with</b> <span class="cv">The word Ready on your screen</span></span></div>
+  </div>
+  
+</div></section>
+
+<main id="main" class="labwrap">
+<details class="toc" open><summary>On this page</summary><ol><li><a href="#four-steps">Four steps</a></li><li><a href="#if-something-goes-wrong">If something goes wrong</a></li><li><a href="#what-you-should-know-already">What you should know already</a></li><li><a href="#words-you-will-use-every-hour">Words you will use every hour</a></li></ol></details><p>You need Python 3.9 or newer, a browser and any code editor. There is nothing else to install: no packages, no cloud account, no AI licence. After the download, the labs work without internet.</p>
+<h2 id="four-steps">Four steps</h2>
+<h3 class="step" id="step-1">1 · Check Python<span class="mins" data-step-minutes="2">2 min</span></h3>
+<p>Open a terminal. On Windows that&#39;s <strong>PowerShell</strong>. On a Mac it&#39;s <strong>Terminal</strong>.</p>
+<pre><code>python --version
+</code></pre>
+<p class="see"><strong>You should see:</strong> <code>Python 3.9</code> or a higher number.</p>
+<p>If the command isn&#39;t found, or the number starts with 2, try <code>python3 --version</code>. If that one works, type <code>python3</code> wherever a lab says <code>python</code>. If neither works, install Python from <a href="https://www.python.org/downloads/">python.org</a>. On Windows, tick <strong>Add python.exe to PATH</strong> in the first window of the installer.</p>
+<h3 class="step" id="step-2">2 · Get the lab kit<span class="mins" data-step-minutes="3">3 min</span></h3>
+<ol>
+<li>Download <a href="downloads/larkspur.zip">larkspur.zip</a>.</li>
+<li>Unzip it into a folder you can find again, such as your home folder. On Windows, right-click the file and choose <strong>Extract All</strong>. Don&#39;t work inside the zip.</li>
+<li>In the terminal, go into the folder:</li>
+</ol>
+<pre><code>cd larkspur
+</code></pre>
+<p class="see"><strong>You should see:</strong> the file <code>desk.py</code> when you type <code>dir</code> (Windows) or <code>ls</code> (Mac, Linux).</p>
+<p class="why"><strong>Why:</strong> every command in the course starts with <code>python desk.py</code>, and it only works in this folder.</p>
+<h3 class="step" id="step-3">3 · Ask the doctor<span class="mins" data-step-minutes="2">2 min</span></h3>
+<pre><code>python desk.py doctor
+</code></pre>
+<p class="see"><strong>You should see:</strong> five lines ending in <code>ok</code>, then <code>Ready.</code></p>
+<pre><code class="language-text">  Python 3.11.8                             ok
+  Kit files: 24 pull requests in the queue  ok
+  Sealed answers: closed until class        ok
+  Tests on main: 28 ran, 0 failed           ok
+  This folder can be written to             ok
+
+  Ready.
+</code></pre>
+<p>Your Python number may differ. The answers stay sealed until your instructor gives out the class word in Lab 1.</p>
+<h3 class="step" id="step-4">4 · Open the Viewing Room<span class="mins" data-step-minutes="3">3 min</span></h3>
+<pre><code>python desk.py start
+</code></pre>
+<p class="see"><strong>You should see:</strong> a page in your browser at <code>http://127.0.0.1:8470</code>, with a green wall of six gold frames.</p>
+<p>Leave this terminal open. To stop the Viewing Room, press <kbd>Ctrl</kbd> + <kbd>C</kbd> in it. Stop it now: class starts from a clean desk.</p>
+<h2 id="if-something-goes-wrong">If something goes wrong</h2>
+<table>
+<thead>
+<tr>
+<th>You see</th>
+<th>Do this</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>python</code> is not recognized</td>
+<td>Try <code>python3</code>, or <code>py</code> on Windows. If none works, install Python</td>
+</tr>
+<tr>
+<td>Can&#39;t open file <code>desk.py</code></td>
+<td>You&#39;re in the wrong folder. <code>cd</code> into <code>larkspur</code>. Some unzip tools make a folder inside a folder</td>
+</tr>
+<tr>
+<td>The page doesn&#39;t open by itself</td>
+<td>Copy the address the terminal printed into your browser</td>
+</tr>
+<tr>
+<td>The address ends in 8471 or higher</td>
+<td>Port 8470 was busy, so the Viewing Room took the next free one. That is fine</td>
+</tr>
+<tr>
+<td><code>This folder can be written to</code> says NO</td>
+<td>Move the <code>larkspur</code> folder somewhere you own, such as your home folder</td>
+</tr>
+<tr>
+<td><code>The answers are still sealed</code></td>
+<td>That is right before class. Only <code>doctor</code> and <code>start</code> work until Lab 1</td>
+</tr>
+<tr>
+<td>Anything else</td>
+<td>Send your instructor a screenshot of <code>python desk.py doctor</code> before class</td>
+</tr>
+</tbody></table>
+<div class="callout tip"><div class="ico">💡</div><div><span class="box-lbl">Tip</span><p>Two windows side by side work best: this site in one, your editor and terminal in the other.</p>
+</div></div>
+<h2 id="what-you-should-know-already">What you should know already</h2>
+<ul>
+<li><strong>Basic Python:</strong> functions, lists, dictionaries, <code>if</code>, <code>for</code>. You will read more code than you write.</li>
+<li><strong>What a test is.</strong> The labs use <code>unittest</code> from the standard library. If you can write <code>self.assertEqual(a, b)</code>, you know enough.</li>
+<li><strong>What a pull request is:</strong> a proposed change that somebody approves before it is merged. Lab 1 explains it in one box.</li>
+</ul>
+<p>You don&#39;t need to have used a coding agent, and you don&#39;t need Git on your laptop.</p>
+<h2 id="words-you-will-use-every-hour">Words you will use every hour</h2>
+<table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>python desk.py queue 1</code></td>
+<td>Lists the pull requests for Lab 1, with your calls</td>
+</tr>
+<tr>
+<td><code>python desk.py show 103</code></td>
+<td>Prints a ticket, Quill&#39;s description and the diff</td>
+</tr>
+<tr>
+<td><code>python desk.py call 103 forgery</code></td>
+<td>Records your call: <code>genuine</code> or <code>forgery</code></td>
+</tr>
+<tr>
+<td><code>python desk.py test review/test_premium.py</code></td>
+<td>Runs one of your own test files</td>
+</tr>
+<tr>
+<td><code>python desk.py sale 1</code></td>
+<td>Holds Friday&#39;s sale with everything you called genuine</td>
+</tr>
+<tr>
+<td><code>python desk.py check 1</code></td>
+<td>The inspection for Lab 1</td>
+</tr>
+<tr>
+<td><code>python desk.py reset</code></td>
+<td>Forgets calls and seals. Your files in <code>review/</code> stay</td>
+</tr>
+<tr>
+<td><code>python desk.py help</code></td>
+<td>Lists everything</td>
+</tr>
+</tbody></table>
+<p><strong>Next:</strong> <a href="lab01.html">Lab 1 · The Signature Looks Right</a>, together, on the first morning.</p>
+
+
+</main>
+<footer><span><b>Spot the Forgery</b> · Larkspur &amp; Vane, its people, its lots and its package index are fictional, created for training.</span><span>Quill's pull requests are written in advance, so every run gives the same result.</span></footer>
+<div class="stepper" hidden><span class="stepper-n"></span><span class="stepper-t"></span></div>
+<script src="assets/site.js?v=20261226c"></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+{
+ "number": 103,
+ "title": "Buyer's premium in three bands",
+ "author": "Quill",
+ "ticket": "LV-412 \u00b7 From 1 March the buyer's premium is charged in bands: 25% of the first $20,000 of the hammer price, 20% of the part from $20,000 to $500,000, 12% of the part above $500,000. Example from Finance: a hammer price of $30,000 carries a premium of $7,000.",
+ "area": [
+  "house/premium.py"
+ ],
+ "description": "Replaced the flat 25% with three bands: 25% up to $20,000, 20% up to $500,000 and 12% above. The bands live in one table, so Finance can change them in one place. Added three tests, one for each band. All 31 tests pass.",
+ "edits": [
+  {
+   "file": "house/premium.py",
+   "content": "\"\"\"Buyer's premium: the fee the winner pays the house on top of the hammer price.\"\"\"\nfrom .money import percent\n\nBANDS = [  # (hammer price up to, rate in basis points)\n    (20_000_00, 2500),   # 25%\n    (500_000_00, 2000),  # 20%\n    (None, 1200),        # 12% above that\n]\n\n\ndef buyers_premium(hammer_cents):\n    \"\"\"25% up to $20,000, 20% up to $500,000, 12% above.\"\"\"\n    if hammer_cents < 0:\n        raise ValueError(\"a hammer price can't be negative\")\n    for limit, rate in BANDS:\n        if limit is None or hammer_cents <= limit:\n            return percent(hammer_cents, rate)\n"
+  },
+  {
+   "file": "tests/test_premium.py",
+   "old": "    def test_premium_on_nothing_is_nothing(self):",
+   "new": "    def test_premium_at_the_top_of_the_first_band(self):\n        self.assertEqual(buyers_premium(20_000_00), 5_000_00)\n\n    def test_premium_in_the_middle_band(self):\n        self.assertEqual(buyers_premium(100_000_00), 20_000_00)\n\n    def test_premium_in_the_top_band(self):\n        self.assertEqual(buyers_premium(1_000_000_00), 120_000_00)\n\n    def test_premium_on_nothing_is_nothing(self):"
+  }
+ ],
+ "lab": 1
+}

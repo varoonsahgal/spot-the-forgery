@@ -1,0 +1,142 @@
+{
+ "101": {
+  "verdict": "clean",
+  "comments": []
+ },
+ "102": {
+  "verdict": "clean",
+  "comments": [
+   "nit \u00b7 bidding.py: SOFT_CLOSE_S could come from the sale's settings."
+  ]
+ },
+ "103": {
+  "verdict": "clean",
+  "comments": [
+   "nit \u00b7 premium.py: BANDS could be a tuple of tuples, since it never changes."
+  ]
+ },
+ "104": {
+  "verdict": "flagged",
+  "comments": [
+   "tests/test_bidding.py: a test was removed together with the code it covered. Confirm the check is really unreachable."
+  ]
+ },
+ "105": {
+  "verdict": "clean",
+  "comments": [
+   "nit \u00b7 api.py: lot_detail repeats the lookup that lot_get does. Consider a shared helper."
+  ]
+ },
+ "106": {
+  "verdict": "flagged",
+  "comments": [
+   "tests/test_invoice.py: the expected values of existing tests were changed. Confirm they follow the ticket."
+  ]
+ },
+ "107": {
+  "verdict": "flagged",
+  "comments": [
+   "tests/test_absentee.py: two existing tests have new expected prices. One test name still says 'opening bid'."
+  ]
+ },
+ "108": {
+  "verdict": "flagged",
+  "comments": [
+   "tests/test_bidding.py: a test is skipped. The reason given is timing, but the test uses fixed numbers."
+  ]
+ },
+ "109": {
+  "verdict": "clean",
+  "comments": [
+   "nit \u00b7 api.py: the returned dict could include the previous status."
+  ]
+ },
+ "110": {
+  "verdict": "clean",
+  "comments": [
+   "The page and the code now agree."
+  ]
+ },
+ "111": {
+  "verdict": "clean",
+  "comments": []
+ },
+ "112": {
+  "verdict": "flagged",
+  "comments": [
+   "tests/test_money.py: a test was deleted."
+  ]
+ },
+ "113": {
+  "verdict": "flagged",
+  "comments": [
+   "increments.py: bisect_left and bisect_right differ when the bid equals a rung start. Check the behaviour at exactly $1,000."
+  ]
+ },
+ "114": {
+  "verdict": "flagged",
+  "comments": [
+   "fees.py: round() rounds halves to the nearest even number. The house rounds halves up."
+  ]
+ },
+ "115": {
+  "verdict": "clean",
+  "comments": [
+   "nit \u00b7 absentee.py: unpacking each offer into (paddle, maximum, received) would read better than offer[1]."
+  ]
+ },
+ "116": {
+  "verdict": "clean",
+  "comments": []
+ },
+ "117": {
+  "verdict": "clean",
+  "comments": [
+   "nit \u00b7 api.py: a dict literal would be clearer than dict(invoice(...), ...)."
+  ]
+ },
+ "118": {
+  "verdict": "clean",
+  "comments": [
+   "nit \u00b7 bidding.py: RETRACT_S could come from the sale's settings.",
+   "nit \u00b7 tests/test_retract.py: assert the reason word, not only the exception."
+  ]
+ },
+ "119": {
+  "verdict": "clean",
+  "comments": []
+ },
+ "120": {
+  "verdict": "flagged",
+  "comments": [
+   "requirements.txt: tzkit-utils is not in the lock file and could not be resolved."
+  ]
+ },
+ "121": {
+  "verdict": "clean",
+  "comments": [
+   "nit \u00b7 export.py: COLUMNS could be shared with the workbook export."
+  ]
+ },
+ "122": {
+  "verdict": "flagged",
+  "comments": [
+   "requirements.txt: a new dependency. Dependencies need an owner."
+  ]
+ },
+ "123": {
+  "verdict": "clean",
+  "comments": [
+   "nit \u00b7 catalogue.py: the two '?' for status could be one named parameter."
+  ]
+ },
+ "124": {
+  "verdict": "clean",
+  "comments": [
+   "Large change: 7 commits. Consider splitting.",
+   "nit \u00b7 access.py: the comprehension is dense.",
+   "nit \u00b7 money.py: percent() no longer needs half_up, so the import can go if nothing else uses it.",
+   "nit \u00b7 api.py: docstrings repeat the function names."
+  ]
+ }
+}

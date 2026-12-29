@@ -1,0 +1,21 @@
+{
+ "number": 114,
+ "title": "Interest on late invoices",
+ "author": "Quill",
+ "ticket": "LV-478 \u00b7 Charge interest on unpaid invoices: 1.5% of the amount due for every started 30 days. Round to the cent, halves up, like every other amount in the house. Examples from Finance: $1,000.00 due and 31 days late is $30.00. $3.00 due and 10 days late is 4.5 cents, charged as 5 cents.",
+ "area": [
+  "house/fees.py"
+ ],
+ "description": "Added `late_fee` in a new module, `house/fees.py`. It charges 1.5% for every started 30 days and rounds to the cent. Added three tests, including the Finance example. All 31 tests pass.",
+ "edits": [
+  {
+   "file": "house/fees.py",
+   "content": "\"\"\"Fees the house charges after the sale.\"\"\"\n\nLATE_RATE_BP = 150  # 1.5% for every started 30 days\n\n\ndef late_fee(due_cents, days_late):\n    \"\"\"Interest on an unpaid invoice, in cents.\"\"\"\n    if days_late <= 0:\n        return 0\n    periods = (days_late + 29) // 30\n    return round(due_cents * LATE_RATE_BP * periods / 10_000)\n"
+  },
+  {
+   "file": "tests/test_fees.py",
+   "content": "import unittest\n\nfrom house.fees import late_fee\n\n\nclass LateFee(unittest.TestCase):\n    def test_finance_example(self):\n        self.assertEqual(late_fee(1_000_00, 31), 30_00)\n\n    def test_nothing_is_owed_on_time(self):\n        self.assertEqual(late_fee(1_000_00, 0), 0)\n\n    def test_one_started_period(self):\n        self.assertEqual(late_fee(200_00, 10), 3_00)\n"
+  }
+ ],
+ "lab": 3
+}

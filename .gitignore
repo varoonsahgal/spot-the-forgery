@@ -1,0 +1,26 @@
+.DS_Store
+node_modules/
+__pycache__/
+solutions/
+instructor-src/
+docs/instructor-*
+outline*.md
+plan.md
+brief/
+data/
+.venv/
+# these hold pieces of the solutions
+tools/verify_kit.py
+tools/queue_src.py
+tools/make_queue.py
+tools/make_quarter.py
+# the working checkout and a student's own state
+lab-kit/larkspur/house/
+lab-kit/larkspur/tests/
+lab-kit/larkspur/requirements.txt
+lab-kit/larkspur/review/calls.json
+lab-kit/larkspur/review/night/
+lab-kit/larkspur/queue/PR-2*.json
+tools/verify_gameday.py
+*.mine
+evidence/

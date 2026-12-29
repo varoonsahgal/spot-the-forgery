@@ -1,0 +1,28 @@
+{
+ "number": 102,
+ "title": "Soft close: a late bid restarts the countdown",
+ "author": "Quill",
+ "ticket": "LV-409 \u00b7 Bidders win lots by bidding in the last second. A bid in the last two minutes must move the close to two minutes after that bid.",
+ "area": [
+  "house/bidding.py"
+ ],
+ "description": "Added a soft close to `place_bid`: a bid inside the last 120 seconds moves `closes_at` to 120 seconds after the bid. Added two tests. All 30 tests pass.",
+ "edits": [
+  {
+   "file": "house/bidding.py",
+   "old": "class Rejected(Exception):",
+   "new": "SOFT_CLOSE_S = 120  # a bid in the last two minutes restarts a two-minute countdown\n\n\nclass Rejected(Exception):"
+  },
+  {
+   "file": "house/bidding.py",
+   "old": "    bids.append(bid)\n    return bid",
+   "new": "    bids.append(bid)\n    if lot.closes_at - at <= SOFT_CLOSE_S:\n        lot.closes_at = at + SOFT_CLOSE_S\n    return bid"
+  },
+  {
+   "file": "tests/test_bidding.py",
+   "old": "    def test_hammer_goes_to_the_last_bid_when_the_reserve_is_met(self):",
+   "new": "    def test_late_bid_restarts_the_countdown(self):\n        place_bid(self.lot, self.bids, self.who[\"ana\"], 400_00, at=550)\n        self.assertEqual(self.lot.closes_at, 670)\n\n    def test_early_bid_leaves_the_close_alone(self):\n        place_bid(self.lot, self.bids, self.who[\"ana\"], 400_00, at=100)\n        self.assertEqual(self.lot.closes_at, 600)\n\n    def test_hammer_goes_to_the_last_bid_when_the_reserve_is_met(self):"
+  }
+ ],
+ "lab": 1
+}

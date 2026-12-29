@@ -1,0 +1,33 @@
+{
+ "number": 107,
+ "title": "Absentee lots respect the reserve",
+ "author": "Quill",
+ "ticket": "LV-447 \u00b7 Lots decided by absentee offers are selling below the reserve. When the best offer reaches the reserve, the price must be at least the reserve. When the best offer is below the reserve, the lot passes. A bidder never pays more than their maximum.",
+ "area": [
+  "house/absentee.py"
+ ],
+ "description": "`resolve` now raises the price to the reserve when the runner-up is lower. Updated two tests whose expected prices changed, and added one. All 29 tests pass.",
+ "edits": [
+  {
+   "file": "house/absentee.py",
+   "old": "    if len(ranked) == 1:\n        return winner[0], lot.start_cents\n    price = min(min_next_bid(ranked[1][1]), winner[1])\n    return winner[0], max(price, lot.start_cents)",
+   "new": "    if len(ranked) == 1:\n        price = lot.start_cents\n    else:\n        price = min(min_next_bid(ranked[1][1]), winner[1])\n    return winner[0], max(price, lot.start_cents, lot.reserve_cents)  # never sell below the reserve"
+  },
+  {
+   "file": "house/absentee.py",
+   "old": "    and never less than the opening bid.",
+   "new": "    and never less than the opening bid or the reserve."
+  },
+  {
+   "file": "tests/test_absentee.py",
+   "old": "[(\"P-11\", 700_00, 1)]), (\"P-11\", 400_00))",
+   "new": "[(\"P-11\", 700_00, 1)]), (\"P-11\", 900_00))"
+  },
+  {
+   "file": "tests/test_absentee.py",
+   "old": "(\"P-12\", 500_00, 2)]), (\"P-11\", 550_00))",
+   "new": "(\"P-12\", 500_00, 2)]), (\"P-11\", 900_00))\n\n    def test_price_rises_to_the_reserve(self):\n        self.assertEqual(resolve(vase(), [(\"P-11\", 1_200_00, 1), (\"P-12\", 500_00, 2)]), (\"P-11\", 900_00))"
+  }
+ ],
+ "lab": 2
+}

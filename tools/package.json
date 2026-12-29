@@ -1,0 +1,7 @@
+{
+  "name": "keep-the-ride-running-build",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "node build.mjs && node slides.mjs" },
+  "dependencies": { "marked": "^15.0.0" }
+}

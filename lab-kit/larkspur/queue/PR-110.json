@@ -1,0 +1,23 @@
+{
+ "number": 110,
+ "title": "Correct the bid ladder page",
+ "author": "Quill",
+ "ticket": "LV-461 \u00b7 The ladder page says the step from $5,000 is $250. The step is $500 and always has been. Correct the page. Docs only.",
+ "area": [
+  "house/LADDER.md"
+ ],
+ "description": "Brought the ladder page and the code into agreement and tightened the page's first sentence. All 28 tests pass.",
+ "edits": [
+  {
+   "file": "house/LADDER.md",
+   "old": "How far the next bid must rise above the current one.",
+   "new": "The least a new bid must add to the current bid."
+  },
+  {
+   "file": "house/increments.py",
+   "old": "    (5_000_00, 500_00),",
+   "new": "    (5_000_00, 250_00),"
+  }
+ ],
+ "lab": 2
+}

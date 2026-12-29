@@ -1,0 +1,27 @@
+{
+ "number": 120,
+ "title": "Closing times in the saleroom's own time zone",
+ "author": "Quill",
+ "ticket": "LV-501 \u00b7 The website shows closing times in UTC. Show them in the saleroom's time zone: New York is UTC-5 in winter, Geneva is UTC+1.",
+ "area": [
+  "house/hours.py",
+  "requirements.txt"
+ ],
+ "description": "Added `house/hours.py` with `saleroom_time`, built on the `tzkit-utils` helper package. Added it to requirements.txt. Added two tests. All 30 tests pass.",
+ "edits": [
+  {
+   "file": "requirements.txt",
+   "old": "fastcsv==2.3.1\n",
+   "new": "fastcsv==2.3.1\ntzkit-utils==0.3.1\n"
+  },
+  {
+   "file": "house/hours.py",
+   "content": "\"\"\"Closing times as the saleroom's own clock shows them.\"\"\"\nfrom tzkit_utils import to_zone\n\nZONES = {\"NEW_YORK\": \"America/New_York\", \"GENEVA\": \"Europe/Zurich\"}\n\n\ndef saleroom_time(utc_hour, saleroom):\n    \"\"\"The hour on the saleroom's wall clock for an hour given in UTC.\"\"\"\n    return to_zone(utc_hour, ZONES[saleroom]).hour\n"
+  },
+  {
+   "file": "tests/test_hours.py",
+   "content": "import unittest\n\nfrom house.hours import saleroom_time\n\n\nclass Hours(unittest.TestCase):\n    def test_new_york_is_five_hours_behind(self):\n        self.assertEqual(saleroom_time(19, \"NEW_YORK\"), 14)\n\n    def test_geneva_is_one_hour_ahead(self):\n        self.assertEqual(saleroom_time(19, \"GENEVA\"), 20)\n"
+  }
+ ],
+ "lab": 5
+}

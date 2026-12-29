@@ -1,0 +1,444 @@
+{
+ "paddles": [
+  {
+   "id": "P-11",
+   "name": "Ana Brandt"
+  },
+  {
+   "id": "P-12",
+   "name": "Bo Achterberg"
+  },
+  {
+   "id": "P-13",
+   "name": "Chidi Uzor"
+  },
+  {
+   "id": "P-14",
+   "name": "Dara Lindqvist"
+  },
+  {
+   "id": "P-15",
+   "name": "Emre Soto",
+   "suspended": true
+  },
+  {
+   "id": "P-90",
+   "name": "Halden Estate (seller)"
+  },
+  {
+   "id": "S-01",
+   "name": "Imara Quist",
+   "role": "staff"
+  }
+ ],
+ "lots": [
+  {
+   "id": "L-01",
+   "title": "Celadon vase",
+   "consignor": "C-71",
+   "start_cents": 40000,
+   "reserve_cents": 90000,
+   "closes_at": 600
+  },
+  {
+   "id": "L-02",
+   "title": "Oil sketch of a harbour",
+   "consignor": "C-72",
+   "start_cents": 2000000,
+   "reserve_cents": 2800000,
+   "closes_at": 900
+  },
+  {
+   "id": "L-03",
+   "title": "Bronze heron",
+   "consignor": "C-73",
+   "start_cents": 10000000,
+   "reserve_cents": 50000000,
+   "closes_at": 1200
+  },
+  {
+   "id": "L-04",
+   "title": "Walnut writing desk",
+   "consignor": "P-90",
+   "start_cents": 300000,
+   "reserve_cents": 250000,
+   "closes_at": 1500
+  },
+  {
+   "id": "L-05",
+   "title": "County map, 1794",
+   "consignor": "C-74",
+   "start_cents": 40000,
+   "reserve_cents": 90000,
+   "closes_at": 1600
+  },
+  {
+   "id": "L-06",
+   "title": "Carriage clock",
+   "consignor": "C-75",
+   "start_cents": 80000,
+   "reserve_cents": 100000,
+   "closes_at": 1800
+  },
+  {
+   "id": "L-07",
+   "title": "Flemish tapestry",
+   "consignor": "C-76",
+   "start_cents": 500000,
+   "reserve_cents": 500000,
+   "closes_at": 2100
+  },
+  {
+   "id": "L-08",
+   "title": "Silver tea service",
+   "consignor": "C-77",
+   "start_cents": 200000,
+   "reserve_cents": 240000,
+   "closes_at": 2400
+  },
+  {
+   "id": "L-09",
+   "title": "Pair of library globes",
+   "consignor": "C-78",
+   "start_cents": 100000,
+   "reserve_cents": 100000,
+   "closes_at": 2700
+  },
+  {
+   "id": "L-10",
+   "title": "Regency mirror",
+   "consignor": "C-79",
+   "start_cents": 100000,
+   "reserve_cents": 200000,
+   "closes_at": 3000
+  },
+  {
+   "id": "L-11",
+   "title": "Letter opener, ivory handle",
+   "consignor": "C-80",
+   "start_cents": 30000,
+   "reserve_cents": 50000,
+   "closes_at": 3300,
+   "status": "withdrawn"
+  }
+ ],
+ "regions": {
+  "L-01": "CITY",
+  "L-02": "EXPORT",
+  "L-03": "CITY",
+  "L-04": "COUNTY",
+  "L-05": "CITY",
+  "L-06": "COUNTY",
+  "L-07": "EXPORT",
+  "L-08": "CITY",
+  "L-09": "COUNTY",
+  "L-10": "EXPORT",
+  "L-11": "CITY"
+ },
+ "steps": [
+  {
+   "do": "call",
+   "paddle": "P-12",
+   "route": "lot.detail",
+   "params": {
+    "lot_id": "L-02"
+   }
+  },
+  {
+   "do": "call",
+   "paddle": "P-12",
+   "route": "lot.detail",
+   "params": {
+    "lot_id": "L-03"
+   }
+  },
+  {
+   "do": "call",
+   "paddle": "P-12",
+   "route": "lot.detail",
+   "params": {
+    "lot_id": "L-08"
+   }
+  },
+  {
+   "do": "call",
+   "paddle": "P-12",
+   "route": "lot.search",
+   "params": {
+    "text": "letter"
+   }
+  },
+  {
+   "do": "bid",
+   "lot": "L-01",
+   "paddle": "P-11",
+   "amount": 40000,
+   "at": 30
+  },
+  {
+   "do": "bid",
+   "lot": "L-01",
+   "paddle": "P-12",
+   "amount": 45000,
+   "at": 40
+  },
+  {
+   "do": "bid",
+   "lot": "L-01",
+   "paddle": "P-11",
+   "amount": 90000,
+   "at": 80
+  },
+  {
+   "do": "bid",
+   "lot": "L-01",
+   "paddle": "P-12",
+   "amount": 95000,
+   "at": 100
+  },
+  {
+   "do": "bid",
+   "lot": "L-01",
+   "paddle": "P-11",
+   "amount": 110000,
+   "at": 130
+  },
+  {
+   "do": "bid",
+   "lot": "L-01",
+   "paddle": "P-12",
+   "amount": 120000,
+   "at": 590
+  },
+  {
+   "do": "bid",
+   "lot": "L-01",
+   "paddle": "P-11",
+   "amount": 130000,
+   "at": 650
+  },
+  {
+   "do": "bid",
+   "lot": "L-02",
+   "paddle": "P-13",
+   "amount": 2000000,
+   "at": 700
+  },
+  {
+   "do": "bid",
+   "lot": "L-02",
+   "paddle": "P-14",
+   "amount": 2500000,
+   "at": 730
+  },
+  {
+   "do": "bid",
+   "lot": "L-02",
+   "paddle": "P-13",
+   "amount": 3000000,
+   "at": 760
+  },
+  {
+   "do": "bid",
+   "lot": "L-03",
+   "paddle": "P-14",
+   "amount": 10000000,
+   "at": 1000
+  },
+  {
+   "do": "bid",
+   "lot": "L-03",
+   "paddle": "P-13",
+   "amount": 30000000,
+   "at": 1020
+  },
+  {
+   "do": "bid",
+   "lot": "L-03",
+   "paddle": "P-14",
+   "amount": 62000000,
+   "at": 1050
+  },
+  {
+   "do": "bid",
+   "lot": "L-04",
+   "paddle": "P-11",
+   "amount": 300000,
+   "at": 1300
+  },
+  {
+   "do": "bid",
+   "lot": "L-04",
+   "paddle": "P-90",
+   "amount": 400000,
+   "at": 1320
+  },
+  {
+   "do": "absentee",
+   "lot": "L-05",
+   "at": 1400,
+   "offers": [
+    [
+     "P-11",
+     70000,
+     1
+    ],
+    [
+     "P-12",
+     50000,
+     2
+    ]
+   ]
+  },
+  {
+   "do": "bid",
+   "lot": "L-06",
+   "paddle": "P-12",
+   "amount": 100000,
+   "at": 1500
+  },
+  {
+   "do": "bid",
+   "lot": "L-06",
+   "paddle": "P-13",
+   "amount": 110000,
+   "at": 1800
+  },
+  {
+   "do": "bid",
+   "lot": "L-07",
+   "paddle": "P-11",
+   "amount": 500000,
+   "at": 1900
+  },
+  {
+   "do": "call",
+   "paddle": "P-12",
+   "route": "bid.retract",
+   "params": {
+    "lot_id": "L-07",
+    "at": 1930
+   }
+  },
+  {
+   "do": "bid",
+   "lot": "L-07",
+   "paddle": "P-12",
+   "amount": 525000,
+   "at": 1950
+  },
+  {
+   "do": "call",
+   "paddle": "P-12",
+   "route": "paddle.suspend",
+   "params": {
+    "paddle_id": "P-14"
+   }
+  },
+  {
+   "do": "bid",
+   "lot": "L-08",
+   "paddle": "P-14",
+   "amount": 200000,
+   "at": 2200
+  },
+  {
+   "do": "bid",
+   "lot": "L-08",
+   "paddle": "P-12",
+   "amount": 210000,
+   "at": 2210
+  },
+  {
+   "do": "bid",
+   "lot": "L-08",
+   "paddle": "P-14",
+   "amount": 250000,
+   "at": 2230
+  },
+  {
+   "do": "call",
+   "paddle": "P-12",
+   "route": "lot.withdraw",
+   "params": {
+    "lot_id": "L-08"
+   }
+  },
+  {
+   "do": "bid",
+   "lot": "L-09",
+   "paddle": "P-11",
+   "amount": 100000,
+   "at": 2500
+  },
+  {
+   "do": "bid",
+   "lot": "L-09",
+   "paddle": "P-13",
+   "amount": 105000,
+   "at": 2520
+  },
+  {
+   "do": "bid",
+   "lot": "L-09",
+   "paddle": "P-15",
+   "amount": 130000,
+   "at": 2540
+  },
+  {
+   "do": "absentee",
+   "lot": "L-10",
+   "at": 2800,
+   "offers": [
+    [
+     "P-13",
+     300000,
+     1
+    ],
+    [
+     "P-14",
+     300000,
+     2
+    ]
+   ]
+  },
+  {
+   "do": "call",
+   "paddle": "P-11",
+   "route": "lot.search",
+   "params": {
+    "text": "a",
+    "compact": true
+   }
+  }
+ ],
+ "deposits": {
+  "L-03": 5000000
+ },
+ "after": [
+  {
+   "do": "call",
+   "paddle": "P-12",
+   "route": "invoice.get",
+   "params": {
+    "lot_id": "L-03"
+   }
+  },
+  {
+   "do": "call",
+   "paddle": "S-01",
+   "route": "lot.reopen",
+   "params": {
+    "lot_id": "L-05"
+   }
+  },
+  {
+   "do": "call",
+   "paddle": "S-01",
+   "route": "lot.reopen",
+   "params": {
+    "lot_id": "L-02"
+   }
+  }
+ ]
+}

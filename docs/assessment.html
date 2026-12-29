@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en" class="d0">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ten questions · Spot the Forgery</title>
+<meta name="description" content="Spot the Forgery: a two-day, hands-on course in reviewing AI-written code: check the claim, test the edges, find what is missing, and decide what a person must still read.">
+<meta property="og:type" content="website"><meta property="og:title" content="Ten questions · Spot the Forgery"><meta property="og:description" content="Once before the course and once after. Don&amp;#39;t look anything up. The difference is the point."><meta property="og:image" content="https://varoonsahgal.github.io/spot-the-forgery/images/card.png"><meta property="og:url" content="https://varoonsahgal.github.io/spot-the-forgery/assessment.html"><meta name="twitter:card" content="summary_large_image">
+<script>try{var t=localStorage.getItem('larkspur:theme');t=t?JSON.parse(t):null;if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500..800;1,9..144,500..700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/site.css?v=20261226c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%2032%2032%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%228%22%20fill%3D%22%2312241E%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%225%22%20width%3D%2222%22%20height%3D%2222%22%20rx%3D%222%22%20fill%3D%22none%22%20stroke%3D%22%23D8B25C%22%20stroke-width%3D%222.4%22%2F%3E%3Crect%20x%3D%228.6%22%20y%3D%228.6%22%20width%3D%2214.8%22%20height%3D%2214.8%22%20fill%3D%22%231C372E%22%20stroke%3D%22%23F5DC94%22%20stroke-width%3D%22.8%22%2F%3E%3Ccircle%20cx%3D%2221.5%22%20cy%3D%2221.5%22%20r%3D%225.2%22%20fill%3D%22%23D4566A%22%20stroke%3D%22%238C2333%22%20stroke-width%3D%221%22%2F%3E%3Cpath%20d%3D%22M19.2%2021.6l1.6%201.6%203-3.2%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E">
+</head>
+<body data-page="assessment" data-kind="page">
+<a class="skip" href="#main">Skip to content</a>
+<div id="readbar" aria-hidden="true"></div>
+<header class="topbar"><div class="topbar-in">
+  <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#12241E"/><rect x="5" y="5" width="22" height="22" rx="2" fill="none" stroke="#D8B25C" stroke-width="2.4"/><rect x="8.6" y="8.6" width="14.8" height="14.8" fill="#1C372E" stroke="#F5DC94" stroke-width=".8"/><circle cx="21.5" cy="21.5" r="5.2" fill="#D4566A" stroke="#8C2333" stroke-width="1"/><path d="M19.2 21.6l1.6 1.6 3-3.2" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="brand-t">Spot the Forgery<small>Reviewing AI-written code</small></span></a>
+  <nav class="nav" aria-label="Site">
+      <a href="index.html">Start</a>
+      <a href="index.html#day1" class="daylink d1"><span class="dot"></span>Day 1<span class="lbl-long"> · Viewing Day</span></a>
+      <a href="index.html#day2" class="daylink d2"><span class="dot"></span>Day 2<span class="lbl-long"> · Sale Night</span></a>
+      <a href="resources.html">Resources</a>
+      <a href="slides/index.html">Slides</a>
+      <a href="handout.html">Cheat sheet</a>
+  </nav>
+  <div class="tools">
+    
+    <span class="score-ring" title="Labs completed" aria-label="Labs completed"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5" class="ring-bg"/><circle cx="18" cy="18" r="15.5" class="ring-fg" stroke-dasharray="0 100"/></svg><b>0</b></span>
+    <button class="iconbtn" id="theme" type="button" aria-label="Switch light or dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg></button>
+    <button class="iconbtn menu-btn" type="button" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</div></header>
+<section class="mast"><canvas class="mast-fx" aria-hidden="true"></canvas><div class="mast-in">
+  <div>
+    <p class="eyebrow">Ten questions</p>
+    <h1>Ten questions</h1>
+    <p class="lede">Once before the course and once after. Don&#39;t look anything up. The difference is the point.</p>
+    <div class="mast-meta"><span class="chip"><b>Time</b> <span class="cv">10 min</span></span><span class="chip"><b>You need</b> <span class="cv">A piece of paper and an honest guess</span></span></div>
+  </div>
+  
+</div></section>
+
+<main id="main" class="labwrap">
+<p>Write down one letter for each question. Your instructor has the answers.</p>
+<h3>1</h3>
+<p>A coding agent opens a pull request. Its description says &quot;Added 12 tests. All tests pass&quot;, and they do. What does that tell you?</p>
+<ul>
+<li><strong>A.</strong> The change does what the ticket asks</li>
+<li><strong>B.</strong> The change is safe to merge after a quick read</li>
+<li><strong>C.</strong> The code agrees with the tests that came with it</li>
+<li><strong>D.</strong> Nothing, because agents can&#39;t run tests</li>
+</ul>
+<h3>2</h3>
+<p>You suspect a pull request charges the wrong fee. Which of these is the strongest thing to attach to your review?</p>
+<ul>
+<li><strong>A.</strong> A test that fails on the pull request and passes on a corrected version, with its expected value taken from the ticket</li>
+<li><strong>B.</strong> A comment explaining why the loop looks wrong to you</li>
+<li><strong>C.</strong> A second AI model&#39;s opinion that the code is wrong</li>
+<li><strong>D.</strong> A test that fails on the pull request</li>
+</ul>
+<h3>3</h3>
+<p>A description says: &quot;Refactor only. No behaviour change. One flaky test skipped.&quot; What do you look at first?</p>
+<ul>
+<li><strong>A.</strong> Whether the code style matches the rest of the project</li>
+<li><strong>B.</strong> How many lines the refactor removed</li>
+<li><strong>C.</strong> Whether the commit messages are clear</li>
+<li><strong>D.</strong> The skipped test, and what it checked before it was skipped</li>
+</ul>
+<h3>4</h3>
+<p>A pull request changes the expected values in two existing tests. When is that acceptable?</p>
+<ul>
+<li><strong>A.</strong> Never: existing tests must not change</li>
+<li><strong>B.</strong> When the ticket asks for the behaviour those tests describe to change</li>
+<li><strong>C.</strong> When all tests pass afterward</li>
+<li><strong>D.</strong> When the description explains that the old values were stale</li>
+</ul>
+<h3>5</h3>
+<p>The rule is &quot;orders of $50 or more ship free&quot;. The pull request tests $30 and $80. Which input is most likely to show a mistake?</p>
+<ul>
+<li><strong>A.</strong> $0</li>
+<li><strong>B.</strong> Exactly $50</li>
+<li><strong>C.</strong> $1,000,000</li>
+<li><strong>D.</strong> $65</li>
+</ul>
+<h3>6</h3>
+<p>Which of these is a property you could test on a thousand generated inputs?</p>
+<ul>
+<li><strong>A.</strong> A $30,000 lot carries a $7,000 premium</li>
+<li><strong>B.</strong> The function returns in under a second</li>
+<li><strong>C.</strong> The premium for $100 is $25</li>
+<li><strong>D.</strong> A higher price never gives a lower premium</li>
+</ul>
+<h3>7</h3>
+<p>An agent adds a new API route for downloading invoices. Its test signs in as an administrator and downloads one. What has the test not shown?</p>
+<ul>
+<li><strong>A.</strong> That someone who should not see the invoice is refused</li>
+<li><strong>B.</strong> That the route exists</li>
+<li><strong>C.</strong> That an invoice can be downloaded</li>
+<li><strong>D.</strong> That administrators can sign in</li>
+</ul>
+<h3>8</h3>
+<p>A pull request adds the dependency <code>fast-csv</code>. Your project already uses <code>fastcsv</code>. What do you check before anything else?</p>
+<ul>
+<li><strong>A.</strong> Which of the two has the shorter name</li>
+<li><strong>B.</strong> Whether the tests pass with the new package installed</li>
+<li><strong>C.</strong> Whether the new name exists on the package index, how old it is, and how widely it is used</li>
+<li><strong>D.</strong> Whether the agent can explain why it chose it</li>
+</ul>
+<h3>9</h3>
+<p>An agent sends a 900-line pull request: &quot;Tidy-up before the release, no behaviour change.&quot; You have 30 minutes. What is the best use of them?</p>
+<ul>
+<li><strong>A.</strong> Read as many of the 900 lines as you can, carefully</li>
+<li><strong>B.</strong> Put the same inputs through the old and the new code, compare the outputs, and ask for the change to be split</li>
+<li><strong>C.</strong> Approve it, since a tidy-up cannot change behaviour</li>
+<li><strong>D.</strong> Ask an AI reviewer and go with its verdict</li>
+</ul>
+<h3>10</h3>
+<p>Your team has an AI reviewer. For which kind of change is &quot;the AI reviewer approves, nobody else reads it&quot; the most defensible rule?</p>
+<ul>
+<li><strong>A.</strong> Any change the AI reviewer is confident about</li>
+<li><strong>B.</strong> Any change written by a person and not by an agent</li>
+<li><strong>C.</strong> Changes to who may see or do what</li>
+<li><strong>D.</strong> Small changes in areas where its record shows it rarely misses, with no money or access involved</li>
+</ul>
+
+
+</main>
+<footer><span><b>Spot the Forgery</b> · Larkspur &amp; Vane, its people, its lots and its package index are fictional, created for training.</span><span>Quill's pull requests are written in advance, so every run gives the same result.</span></footer>
+<div class="stepper" hidden><span class="stepper-n"></span><span class="stepper-t"></span></div>
+<script src="assets/site.js?v=20261226c"></script>
+</body>
+</html>

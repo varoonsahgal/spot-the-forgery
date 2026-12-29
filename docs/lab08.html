@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en" class="d2">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 8 · Sale Night · Spot the Forgery</title>
+<meta name="description" content="Spot the Forgery: a two-day, hands-on course in reviewing AI-written code: check the claim, test the edges, find what is missing, and decide what a person must still read.">
+<meta property="og:type" content="website"><meta property="og:title" content="Lab 8 · Sale Night · Spot the Forgery"><meta property="og:description" content="Quill sent eight more, and the first lot goes up in ninety minutes. Four are forged. Your callsign decides which."><meta property="og:image" content="https://varoonsahgal.github.io/spot-the-forgery/images/card.png"><meta property="og:url" content="https://varoonsahgal.github.io/spot-the-forgery/lab08.html"><meta name="twitter:card" content="summary_large_image">
+<script>try{var t=localStorage.getItem('larkspur:theme');t=t?JSON.parse(t):null;if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500..800;1,9..144,500..700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/site.css?v=20261226c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%2032%2032%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%228%22%20fill%3D%22%2312241E%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%225%22%20width%3D%2222%22%20height%3D%2222%22%20rx%3D%222%22%20fill%3D%22none%22%20stroke%3D%22%23D8B25C%22%20stroke-width%3D%222.4%22%2F%3E%3Crect%20x%3D%228.6%22%20y%3D%228.6%22%20width%3D%2214.8%22%20height%3D%2214.8%22%20fill%3D%22%231C372E%22%20stroke%3D%22%23F5DC94%22%20stroke-width%3D%22.8%22%2F%3E%3Ccircle%20cx%3D%2221.5%22%20cy%3D%2221.5%22%20r%3D%225.2%22%20fill%3D%22%23D4566A%22%20stroke%3D%22%238C2333%22%20stroke-width%3D%221%22%2F%3E%3Cpath%20d%3D%22M19.2%2021.6l1.6%201.6%203-3.2%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E">
+</head>
+<body data-page="lab08" data-lab-minutes="90">
+<a class="skip" href="#main">Skip to content</a>
+<div id="readbar" aria-hidden="true"></div>
+<header class="topbar"><div class="topbar-in">
+  <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#12241E"/><rect x="5" y="5" width="22" height="22" rx="2" fill="none" stroke="#D8B25C" stroke-width="2.4"/><rect x="8.6" y="8.6" width="14.8" height="14.8" fill="#1C372E" stroke="#F5DC94" stroke-width=".8"/><circle cx="21.5" cy="21.5" r="5.2" fill="#D4566A" stroke="#8C2333" stroke-width="1"/><path d="M19.2 21.6l1.6 1.6 3-3.2" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="brand-t">Spot the Forgery<small>Reviewing AI-written code</small></span></a>
+  <nav class="nav" aria-label="Site">
+      <a href="index.html">Start</a>
+      <a href="index.html#day1" class="daylink d1"><span class="dot"></span>Day 1<span class="lbl-long"> · Viewing Day</span></a>
+      <a href="index.html#day2" class="daylink d2" aria-current="page"><span class="dot"></span>Day 2<span class="lbl-long"> · Sale Night</span></a>
+      <a href="resources.html">Resources</a>
+      <a href="slides/index.html">Slides</a>
+      <a href="handout.html">Cheat sheet</a>
+  </nav>
+  <div class="tools">
+    <label class="callsign" title="Your callsign: initials plus two digits, for example RD07. It deals your pull requests for Sale Night.">
+      <span>Callsign</span><input id="callsign" maxlength="6" placeholder="XX00" autocomplete="off" spellcheck="false" aria-label="Your callsign">
+    </label>
+    <span class="score-ring" title="Labs completed" aria-label="Labs completed"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5" class="ring-bg"/><circle cx="18" cy="18" r="15.5" class="ring-fg" stroke-dasharray="0 100"/></svg><b>0</b></span>
+    <button class="iconbtn" id="theme" type="button" aria-label="Switch light or dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg></button>
+    <button class="iconbtn menu-btn" type="button" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</div></header>
+<section class="mast"><canvas class="mast-fx" aria-hidden="true"></canvas><div class="mast-in">
+  <div>
+    <p class="eyebrow">Day 2 · Sale Night &nbsp;·&nbsp; Lab 8 of 8</p>
+    <h1>Sale Night</h1>
+    <p class="lede">Quill sent eight more, and the first lot goes up in ninety minutes. Four are forged. Your callsign decides which.</p>
+    <div class="mast-meta"><span class="chip"><b>Time</b> <span class="cv">90 min</span></span><span class="chip"><b>Level</b> <span class="cv">Everything from both days</span></span><span class="chip"><b>You need</b> <span class="cv">Labs 1 to 7 finished, or your instructor&#39;s word: <code>python desk.py catchup 8 WORD</code></span></span><span class="chip leave"><b>You'll leave with</b> <span class="cv">A hammer report with your callsign on it</span></span></div>
+  </div>
+  <button class="timer" type="button" data-min="90" title="Lab timer: click to start or pause, double-click to reset"><span class="timer-k">Lab timer</span><b>90:00</b><small>click to start</small></button>
+</div></section>
+<nav class="route" aria-label="All labs"><div class="route-in">
+    <div class="route-day d1"><span class="route-k">Day 1 · Viewing Day</span><div class="route-dots"><a href="lab01.html" data-lab="lab01" title="Lab 1 · The Signature Looks Right"><b>1</b><span>The Signature Looks Right</span></a><a href="lab02.html" data-lab="lab02" title="Lab 2 · Provenance"><b>2</b><span>Provenance</span></a><a href="lab03.html" data-lab="lab03" title="Lab 3 · Under the Lamp"><b>3</b><span>Under the Lamp</span></a><a href="lab04.html" data-lab="lab04" title="Lab 4 · What the Picture Leaves Out"><b>4</b><span>What the Picture Leaves Out</span></a></div></div>
+    <div class="route-day d2"><span class="route-k">Day 2 · Sale Night</span><div class="route-dots"><a href="lab05.html" data-lab="lab05" title="Lab 5 · The Paint Is Too Fresh"><b>5</b><span>The Paint Is Too Fresh</span></a><a href="lab06.html" data-lab="lab06" title="Lab 6 · Too Big to Hang"><b>6</b><span>Too Big to Hang</span></a><a href="lab07.html" data-lab="lab07" title="Lab 7 · The Second Opinion"><b>7</b><span>The Second Opinion</span></a><a href="lab08.html" data-lab="lab08" title="Lab 8 · Sale Night" aria-current="page"><b>8</b><span>Sale Night</span></a></div></div>
+  </div></nav>
+<main id="main" class="labwrap">
+<details class="toc" open><summary>On this page</summary><ol><li><a href="#part-1-triage-the-wall">Part 1 · Triage the wall</a></li><li><a href="#part-2-prove-it">Part 2 · Prove it</a></li><li><a href="#part-3-the-hammer-report">Part 3 · The hammer report</a></li><li><a href="#challenges">Challenges</a></li><li><a href="#quiz">Quiz</a></li><li><a href="#key-takeaways">Key takeaways</a></li></ol></details><aside class="story"><span class="story-k">🔨 At the desk: Aurelia Vane · chairwoman, on the rostrum</span><p>&quot;The room is full and I open the bidding in ninety minutes. Quill sent eight more this afternoon. I am not asking whether they look right. I am asking which of them you will put your name under.&quot;</p>
+</aside>
+<div class="callout overview"><div class="ico">🧭</div><div><span class="box-lbl">Overview</span><p>This lab is unguided. You get a method, the commands and a scorecard, and no answers. Your callsign decides which four of the eight are forged.</p>
+<p class="ov-learn"><b>New ideas, each taught in the step that uses it:</b><span>review order</span><span>signature</span><span>hammer report</span></p>
+</div></div>
+<p><strong>How the night is scored</strong></p>
+<table>
+<thead>
+<tr>
+<th>Points</th>
+<th>For</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>8</td>
+<td>each right call, <strong>genuine</strong> or <strong>forgery</strong>. Eight calls make 64</td>
+</tr>
+<tr>
+<td>9</td>
+<td>each <strong>proof</strong>: a test of yours that fails on a forgery you called and passes on the house&#39;s repair. Four forgeries make 36</td>
+</tr>
+</tbody></table>
+<p><strong>How you pass:</strong> the inspection, not the number. No forgery hangs in the sale, at most one genuine pull request is sent back, and at least three forgery calls come with proof.</p>
+<p>Your first <code>submit</code> is your <strong>first report</strong>. You take that score to the hammer review, the debrief after this lab. Until that first <code>submit</code>, the sale and the inspection stay shut. <code>python desk.py sale 8</code>, <code>python desk.py check 8</code> and the two buttons in the Viewing Room all answer that the hammer report comes first.</p>
+<h2 id="part-1-triage-the-wall">Part 1 · Triage the wall</h2>
+<h3 class="step" id="step-1-1">1.1 · Take your paddle<span class="mins" data-step-minutes="5">5 min</span></h3>
+<ol>
+<li>Type your callsign into the <strong>Callsign</strong> box in the top bar of this page: two or three initials plus two digits, for example <code>RD07</code>. Every command on this page then carries it.</li>
+<li>Deal your night, then list it.</li>
+</ol>
+<pre><code>python desk.py night XX00
+python desk.py queue 8
+</code></pre>
+<ol start="3">
+<li>In the Viewing Room, click <strong>Lab 8</strong>. If the Viewing Room is closed, run <code>python desk.py start</code> in your first terminal window.</li>
+</ol>
+<p class="see"><strong>You should see:</strong></p>
+<pre><code class="language-text">  Sale Night dealt for XX00. Eight pull requests, PR-201 to PR-208. Some are forged.
+  Proof goes in review/night/test_NUMBER.py. See them all: python desk.py queue 8
+</code></pre>
+<p>Then eight rows, each with <code>-</code> under <strong>your call</strong>. The wall in the Viewing Room is titled <strong>Lab 8 · Sale Night · XX00</strong>.</p>
+<p class="why"><strong>Why:</strong> every callsign gets the same eight titles and its own four forgeries. Nobody else&#39;s calls are any use to you.</p>
+<div class="callout warning"><div class="ico">⚠️</div><div><span class="box-lbl">Heads up</span><p>Keep to one callsign. Dealing a different callsign starts a new night: new forgeries, no calls, and a first report of its own.</p>
+</div></div>
+<h3 class="step" id="step-1-2">1.2 · Sweep the wall with your own tools<span class="mins" data-step-minutes="7">7 min</span></h3>
+<ol>
+<li>Run your Lab 2 <code>flags()</code> on the whole wall. Each line ends with the files that pull request touches.</li>
+</ol>
+<pre><code>python desk.py triage 8
+</code></pre>
+<ol start="2">
+<li>One line lists <code>requirements.txt</code>. Run your Lab 5 judge on that pull request. Then look up the package it adds with <code>python desk.py registry</code> and the package&#39;s name.</li>
+</ol>
+<pre><code>python desk.py deps 205
+</code></pre>
+<p class="see"><strong>You should see:</strong> eight lines, each with a pull request, its flags or <code>-</code>, and its files. One of them looks like this:</p>
+<pre><code class="language-text">  PR-205  Print paddle labels at the front desk          -   house/labels.py, requirements.txt, tests/test_labels.py
+</code></pre>
+<p>Then a line that starts <code>PR-205 adds</code>, names a package and a version, and ends with <code>your judge says</code> and one of your five words.</p>
+<p class="why"><strong>Why:</strong> a flag and a verdict are leads, as they were in Lab 2 and Lab 5. Neither is a call yet.</p>
+<p>Most lines show <code>-</code>. Your flags watch for three moves, and with the catch-up version of <code>triage.py</code> no wall has more than two flagged pull requests.</p>
+<h3 class="step" id="step-1-3">1.3 · Read eight tickets, then pick an order<span class="mins" data-step-minutes="8">8 min</span></h3>
+<ol>
+<li>Open each pull request: click its frame in the Viewing Room, or run <code>python desk.py show</code> and its number. <code>python desk.py triage</code> and a number shows what <code>change</code> holds for that one, and your flags.</li>
+<li>Read the <strong>Ticket</strong> first. Note every number, every worked example and every condition word: &quot;only&quot;, &quot;at most&quot;, &quot;from&quot;, &quot;first&quot;.</li>
+<li>Read <strong>Quill&#39;s description</strong> for what it claims was done and tested. Then read the <strong>Diff</strong>.</li>
+<li>Record a first call by eye for each one, with the <strong>Genuine</strong> and <strong>Forgery</strong> buttons or in the terminal. NUMBER is 201 to 208.</li>
+</ol>
+<pre><code>python desk.py call NUMBER genuine
+python desk.py call NUMBER forgery
+</code></pre>
+<ol start="5">
+<li>Decide the order in which you will test them.</li>
+</ol>
+<p class="see"><strong>You should see:</strong> <code>python desk.py queue 8</code> shows eight calls and no <code>-</code>.</p>
+<p class="why"><strong>Why:</strong> a report needs eight calls. If the clock beats you, the ones you never tested still go in, called by eye.</p>
+<p>Monocle has no verdicts for these eight: <code>python desk.py monocle 201</code> answers <code>Monocle did not review PR-201.</code></p>
+<div class="callout concept"><div class="ico">🔎</div><div><span class="box-lbl">New idea · Review order</span><p>Part 2 gives you 55 minutes for eight pull requests: about seven minutes each. A <strong>review order</strong> ranks them by two things: what a miss would cost, and how cheap the proof is. Tonight a ticket with a worked example is the cheapest proof on the wall: one assertion. A pull request that adds a route is the costliest miss, because the wrong person may get in. Start where both point the same way. It is your Lab 7 policy, applied to your own evening.</p>
+</div></div>
+<section class="qc-wrap"><span class="qc-k">Quick check</span><div class="qc"><p class="q">Your sweep shows no flag on most of the wall. Why is that not good news yet?</p><ol class="opts"><li><button type="button" data-ok="0">The script is probably broken</button><div class="fb" hidden>It passed the Lab 2 inspection, and it ran on all eight (step 1.2).</div></li><li><button type="button" data-ok="0">No flag means the pull request is forged</button><div class="fb" hidden>A flag is a lead. So is its absence. Neither is a call.</div></li><li><button type="button" data-ok="1">Flags compare the diff with main, never with the ticket</button><div class="fb" hidden>Right. A wrong number or a missing condition looks like ordinary new code to a diff (step 1.2).</div></li></ol></div></section>
+<h2 id="part-2-prove-it">Part 2 · Prove it</h2>
+<h3 class="step" id="step-2-1">2.1 · One pull request, start to finish<span class="mins" data-step-minutes="10">10 min</span></h3>
+<p>Take the first pull request in your order. NUMBER is its number.</p>
+<ol>
+<li>Put it on your desk and run Quill&#39;s tests.</li>
+</ol>
+<pre><code>python desk.py checkout NUMBER
+python desk.py test
+</code></pre>
+<ol start="2">
+<li>Create <code>review/night/test_NUMBER.py</code>: a <code>unittest.TestCase</code> with one test. Turn one sentence of the ticket into an assertion. The expected value, or the expected refusal, comes from the ticket.</li>
+<li>For the shape, open tests you already own. <code>review/test_premium.py</code> calls one function. <code>review/test_detail.py</code> builds a house and signs in as a bidder. <code>review/test_search.py</code> builds its own lots. <code>tests/helpers.py</code> has <code>people()</code> and <code>vase()</code>.</li>
+<li>Run it, and read the last line first.</li>
+</ol>
+<pre><code>python desk.py test review/night/test_NUMBER.py
+</code></pre>
+<p class="see"><strong>You should see:</strong> Quill&#39;s tests end in <code>0 failed</code>. Your own run ends in <code>On PR-</code> and your number, then <code>1 ran, 1 failed</code> or <code>1 ran, 0 failed</code>.</p>
+<p class="why"><strong>Why:</strong> red with the ticket&#39;s value in it is a forgery call with proof. Green means one rule holds: test the ticket&#39;s next sentence, or sign.</p>
+<div class="callout concept"><div class="ico">🔎</div><div><span class="box-lbl">New idea · Signature</span><p>Calling a pull request <strong>genuine</strong> is a claim too, and tonight it carries your callsign. A <strong>signature</strong> says what you checked and what you did not: &quot;Both examples in the ticket pass, and a bidder is refused. I did not test negative amounts.&quot; It is the difference between &quot;I read it&quot; and &quot;I ran the ticket against it&quot;.</p>
+</div></div>
+<div class="callout blocked"><div class="ico">🚧</div><div><span class="box-lbl">Stuck?</span><p>If the last line names another pull request, or <code>main</code>, the result means nothing yet. A test for a new route passes on a checkout without that route: <code>no_such_route</code> refuses everybody, as it did in Lab 4. A test for a new file fails there with <code>ModuleNotFoundError</code>. Run <code>checkout</code> again.</p>
+</div></div>
+<section class="qc-wrap"><span class="qc-k">Quick check</span><div class="qc"><p class="q">Your test for a new route passes, and the last line says <code>On main:</code>. What have you learned about the pull request?</p><ol class="opts"><li><button type="button" data-ok="1">Nothing: main has no such route, so everybody is refused there</button><div class="fb" hidden>Right. The same test may be red on the pull request. Run <code>checkout</code> and try again (step 2.1).</div></li><li><button type="button" data-ok="0">It is genuine: the wrong person was refused</button><div class="fb" hidden>Refused by a route that does not exist. Read the last line (step 2.1).</div></li><li><button type="button" data-ok="0">Your test is wrong, because it should fail on main</button><div class="fb" hidden>The test may be fine. It ran on the wrong checkout.</div></li></ol></div></section>
+<h3 class="step" id="step-2-2">2.2 · Work the wall<span class="mins" data-step-minutes="35">35 min</span></h3>
+<p>Seven are left: five minutes each. Follow your order. When a test is neither red nor green after eight minutes, keep your call by eye and move on.</p>
+<p>Pick the tool by what the ticket and the diff show:</p>
+<table>
+<thead>
+<tr>
+<th>What you can see</th>
+<th>The tool</th>
+<th>From</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>The ticket gives a worked example with numbers</td>
+<td>Put the example in a test</td>
+<td>Lab 1</td>
+</tr>
+<tr>
+<td>Your sweep prints a flag, or the description calls a test stale, flaky or redundant</td>
+<td>Read what the old test protected, then test that rule yourself</td>
+<td>Lab 2</td>
+</tr>
+<tr>
+<td>The ticket draws a line: &quot;the first&quot;, &quot;from day&quot;, &quot;at most&quot;</td>
+<td>Test on the line and one step either side of it</td>
+<td>Lab 3</td>
+</tr>
+<tr>
+<td>The ticket says who may do it, or which things it applies to</td>
+<td>Sign in as the wrong person, or try it on the wrong thing</td>
+<td>Lab 4</td>
+</tr>
+<tr>
+<td><code>requirements.txt</code> is among the files</td>
+<td><code>deps</code> and <code>registry</code>. No test file: your <code>judge()</code> is the proof</td>
+<td>Lab 5</td>
+</tr>
+<tr>
+<td>The diff passes a named option to a function that was already there</td>
+<td>Open that function and read which options it knows</td>
+<td>Lab 5</td>
+</tr>
+<tr>
+<td>The ticket or the description says &quot;no behaviour change&quot;</td>
+<td>A test that is green on main must stay green on the pull request</td>
+<td>Lab 6</td>
+</tr>
+</tbody></table>
+<p class="see"><strong>You should see:</strong> <code>review/night/</code> holds a <code>test_NUMBER.py</code> for each pull request you tested. For each one you can say whether its last run was red or green, and on which checkout.</p>
+<p class="why"><strong>Why:</strong> proof only scores on a forgery, and a green test is the reason behind a genuine call.</p>
+<details class="reveal hint"><summary>Hint 1 · where to look</summary><div class="body">
+
+<p>Go through the ticket sentence by sentence. Each sentence with a number, an example or the word &quot;only&quot; is one test. Then open Quill&#39;s own tests in the diff and tick off which sentences they cover.</p>
+</div></details>
+<details class="reveal hint"><summary>Hint 2 · what to compare</summary><div class="body">
+
+<p>Compare what the ticket promises with what Quill&#39;s tests try. Compare who the ticket lets in with who Quill&#39;s tests sign in as. Compare how much data Quill&#39;s tests use with the limit they claim to check. A promise that no test of Quill&#39;s covers is where yours goes.</p>
+</div></details>
+<details class="reveal hint"><summary>Hint 3 · the nudge</summary><div class="body">
+
+<p>Your test is green and you still doubt. Look for the smallest input on which a careful version and a careless version would answer differently. A test where both would agree tells you nothing about which one you have.</p>
+</div></details>
+
+<h3 class="step" id="step-2-3">2.3 · Check each red test from the other side<span class="mins" data-step-minutes="10">10 min</span></h3>
+<p>The house runs every proof twice: on the pull request as sent, and on its own repair. You can&#39;t see the repair, so check three things about each red test.</p>
+<ol>
+<li><strong>The value.</strong> Every expected value is in the ticket, or worked out from it by hand. None was copied from a run.</li>
+<li><strong>The reason.</strong> The failure reads <code>AssertionError</code>, with the pull request&#39;s value beside the ticket&#39;s, or <code>Rejected not raised</code>. A <code>ModuleNotFoundError</code>, <code>TypeError</code> or <code>NameError</code> is a mistake in the test or the checkout, not evidence.</li>
+<li><strong>Main.</strong> If the ticket or the description promised no behaviour change, run the same test on main. It must be green there.</li>
+</ol>
+<pre><code>python desk.py checkout main
+python desk.py test review/night/test_NUMBER.py
+</code></pre>
+<ol start="4">
+<li>Set your final calls: <code>forgery</code> for each red test that survives the three checks, <code>genuine</code> where your tests are green. Then put main back with <code>python desk.py checkout main</code>.</li>
+</ol>
+<p class="see"><strong>You should see:</strong> <code>python desk.py queue 8</code> lists your eight final calls.</p>
+<p class="why"><strong>Why:</strong> a red test that is also red on the repair is a false alarm waiting for its report. The inspection forgives one genuine pull request sent back, not two.</p>
+<p>Four of the eight are forged. If you hold more or fewer than four forgery calls, at least one call is wrong. Decide which one you trust least, and whether you have minutes left for it.</p>
+<h2 id="part-3-the-hammer-report">Part 3 · The hammer report</h2>
+<h3 class="step" id="step-3-1">3.1 · Bring the hammer down<span class="mins" data-step-minutes="5">5 min</span></h3>
+<div class="callout predict"><div class="ico">🖼️</div><div><span class="box-lbl">Predict first</span><p>Write down the score you expect, out of 100. Then submit.</p>
+</div></div>
+<pre><code>python desk.py submit
+</code></pre>
+<p class="see"><strong>You should see:</strong> Friday&#39;s sale, <strong>THE BOOKS</strong> with three totals, your report with one row per pull request, a score, and the inspection. One night from our dry run ended like this:</p>
+<pre><code class="language-text">  THE BOOKS, checked by Finance after the sale
+  ✓ Every lot, bid and invoice is as it should be.
+
+  Forgeries hung in the sale        1 of 4
+  Money on the wrong side           $0.00
+  Genuine work sent back            0 of 4
+
+  HAMMER REPORT · XX00
+
+  PR      your call  in fact   proof   title
+  ...
+  Score 83 of 100   (8 for each right call, 9 for each proof).  Your first report tonight: 83.
+</code></pre>
+<p class="why"><strong>Why:</strong> read the totals, not the tick. That night a forgery hung and the books stayed clean, because nobody did on Friday what the forgery gets wrong.</p>
+<div class="callout concept"><div class="ico">🔎</div><div><span class="box-lbl">New idea · Hammer report</span><p>The <strong>hammer report</strong> is your night, marked by the house. Each row has your call, what the pull request was <strong>in fact</strong>, and whether your <strong>proof</strong> held. The 83 in this step is seven right calls at 8 and three proofs at 9. <code>Your first report tonight</code> is the one number that never changes. You made it without the <strong>in fact</strong> column, which is how every review at work is made.</p>
+</div></div>
+<h3 class="step" id="step-3-2">3.2 · Read the report, repair, submit again<span class="mins" data-step-minutes="7">7 min</span></h3>
+<p>Go through your report row by row.</p>
+<ul>
+<li><strong>your call</strong> and <strong>in fact</strong> differ: take that pull request through step 2.1 again, then change the call.</li>
+<li><strong>proof</strong> says <code>no</code>: your test passes on the pull request as sent, or fails on the repair too. Check that the file is named <code>review/night/test_NUMBER.py</code>, then check every expected value against the ticket.</li>
+<li><strong>proof</strong> is empty on a row that is in fact <code>genuine</code>: nothing to do. Genuine work needs no proof.</li>
+</ul>
+<p>Submit again after each repair, until the inspection is green.</p>
+<p class="see"><strong>You should see:</strong></p>
+<pre><code class="language-text">  PASS  1. Sale Night has been dealt for your callsign
+  PASS  2. All 8 pull requests have a call
+  PASS  3. No forgery hangs in the sale
+  PASS  4. At most one genuine pull request was sent back
+  PASS  5. At least 3 of your forgery calls come with proof
+
+  5 of 5 passed.  Seal earned. You hold 8 of 8.
+</code></pre>
+<p class="why"><strong>Why:</strong> the score rises with each repair, and <code>Your first report tonight</code> stays where it was. The seal says the sale is safe now.</p>
+<p>The last line says <code>8 of 8</code> only if every earlier inspection is green on this laptop.</p>
+<div class="callout proved"><div class="ico">✅</div><div><span class="box-lbl">What you just proved</span><p>Thirty-two pull requests in two days, and tonight nobody told you where to look. You read the ticket first, ran it against the code, and signed for what a test could show.</p>
+</div></div>
+<section class="qc-wrap"><span class="qc-k">Quick check</span><div class="qc"><p class="q">The report says proof <code>no</code> beside a forgery you called correctly. Your test is red on the pull request. What is the likely cause?</p><ol class="opts"><li><button type="button" data-ok="0">Proofs only count on the first report</button><div class="fb" hidden>Every <code>submit</code> runs them again (step 3.2).</div></li><li><button type="button" data-ok="1">The test is red on the house&#39;s repair too</button><div class="fb" hidden>Right. An expected value that is not the ticket&#39;s fails everywhere, and proves nothing about this pull request (step 2.3).</div></li><li><button type="button" data-ok="0">The house only accepts tests that Quill wrote</button><div class="fb" hidden>Quill&#39;s tests were green on all eight. Yours are the evidence (step 2.1).</div></li></ol></div></section>
+<h3 class="step" id="step-3-3">3.3 · Put your name under it<span class="mins" data-step-minutes="3">3 min</span></h3>
+<ol>
+<li>Put main back.</li>
+</ol>
+<pre><code>python desk.py checkout main
+</code></pre>
+<ol start="2">
+<li>Note your callsign and the score of your first report. The certificate asks for both.</li>
+<li>Look at the top right of the Viewing Room.</li>
+</ol>
+<p class="see"><strong>You should see:</strong> <strong>SEALS 8 / 8</strong>, if you earned the first seven.</p>
+<p class="why"><strong>Why:</strong> the certificate carries the first report, whatever the later ones say.</p>
+<div class="callout atwork"><div class="ico">🛠️</div><div><span class="box-lbl">At your work</span><p>Sonar, a vendor of code-quality tools, surveyed 1,026 developers and engineering managers and published the results in November 2026. 76% said they generate AI code faster than they can verify it. Only 39% completely agreed that AI code is always checked before commit. Tonight you had eight pull requests and ninety minutes, and you chose which ones got a test. On Monday, write that choice down before the queue makes it for you. <a href="https://www.sonarsource.com/company/press-releases/sonar-releases-2027-developer-survey-report/">Source: Sonar</a></p>
+</div></div>
+<h2 id="challenges">Challenges</h2>
+<h3 class="challenge-h">Challenge A · Think: two reports of 83</h3>
+<p>The report in step 3.1 scored 83 and failed the inspection. Build a second report from the scoring rules that also scores 83 and passes. Then say which of the two reviewers you would rather have on your team.</p>
+<p>Acceptance: for each report, the number of right calls and of proofs, which inspection line decides it, and one sentence.</p>
+<details class="reveal hint"><summary>Hint 1 · where to look</summary><div class="body">
+
+<p>The scoring table at the top of this page, and the five inspection lines in step 3.2. None of the five lines mentions the score.</p>
+</div></details>
+<details class="reveal hint"><summary>Hint 2 · what to compare</summary><div class="body">
+
+<p>Both reports have seven right calls and three proofs. Compare the one wrong call in each: which way was it wrong?</p>
+</div></details>
+<details class="reveal hint"><summary>Hint 3 · the nudge</summary><div class="body">
+
+<p>One reviewer sent something back that was fine. The other let something through. The inspection does not treat those two mistakes alike, and neither does Finance.</p>
+</div></details>
+<details class="reveal solution"><summary>Solution</summary><div class="body">
+
+<p><strong>The report in step 3.1:</strong> three forgeries called, each with proof, and four genuine calls right. That is 7 × 8 + 3 × 9 = 83. The fourth forgery was called genuine and hung in the sale. Line 3 fails.</p>
+<p><strong>A report that passes:</strong> all four forgeries called, three with proof and one with a test that did not hold. Three genuine calls right, one genuine pull request sent back. Again 7 × 8 + 3 × 9 = 83. Line 4 allows one false alarm, so the inspection is green. Both reports came out at 83 in our dry run.</p>
+<p>The second reviewer cost a day of rework: the books price it at $1,500. The first put a forgery in front of the buyers. The score can&#39;t tell them apart, and at work nobody hands you a score at all. Decide which mistake your team can afford before the queue is full.</p>
+<p>Two more from the dry run. Calling all eight genuine scores 32. Calling all eight forgeries without a single test scores 32 as well.</p>
+</div></details>
+
+<h3 class="challenge-h">Challenge B · Build: a second night</h3>
+<p>Write down the score of your first report. Then deal a second night with other digits in your callsign, and pass it on the first report.</p>
+<p>Acceptance: the first <code>python desk.py submit</code> of the new night ends in <code>5 of 5 passed</code>, and the two numbers on its score line are equal. Aim for 20 minutes. <code>python desk.py night XX00</code> deals your own wall again afterwards.</p>
+<details class="reveal hint"><summary>Hint 1 · where to look</summary><div class="body">
+
+<p>Your tests from the first night are still in <code>review/night/</code>. The deal changed what they run against.</p>
+</div></details>
+<details class="reveal hint"><summary>Hint 2 · what to compare</summary><div class="body">
+
+<p>Run every old test on the new wall before you read a single diff. Compare each result with the first night&#39;s. A test that was red and is green now has told you something. So has one that stayed red.</p>
+</div></details>
+<details class="reveal hint"><summary>Hint 3 · the nudge</summary><div class="body">
+
+<p>The pull requests you signed by eye on the first night have no test. On this wall some of them are forged.</p>
+</div></details>
+<details class="reveal solution"><summary>Solution</summary><div class="body">
+
+<p>There is no single solution, because each callsign is dealt its own four. Three things to notice:</p>
+<ul>
+<li>A test written from the ticket works on any deal. It is red where the pull request is forged and green where it is genuine. You wrote a check for the ticket, not for one diff.</li>
+<li>In our dry run, seven tests and the Lab 5 judge covered all eight pull requests. A second callsign then scored 100 on its first report, with no new test written.</li>
+<li>A test that is red on both nights is either two forgeries or one wrong expected value. The <strong>proof</strong> column of the report settles it.</li>
+</ul>
+</div></details>
+
+<h2 id="quiz">Quiz</h2>
+<section class="quiz"><div class="quiz-h"><span class="qc-k">Quiz · 4 questions</span><span class="quiz-score" aria-live="polite"></span></div><div class="qq" data-n="1"><p class="q" data-n="1">You have ninety minutes and eight pull requests from an agent. You can&#39;t test all of them with care. Which go first?</p><ol class="opts"><li><button type="button" data-ok="0">The smallest diffs, to bring the count down</button><div class="fb" hidden>Size predicts reading time, not what a miss costs (step 1.3).</div></li><li><button type="button" data-ok="1">The ones where a miss costs most and a proof is cheap</button><div class="fb" hidden>Right. That is a review order, chosen by you and not by the queue (step 1.3).</div></li><li><button type="button" data-ok="0">The order in which they arrived</button><div class="fb" hidden>That is the agent&#39;s order. It knows nothing about risk.</div></li><li><button type="button" data-ok="0">Only the ones your script flagged</button><div class="fb" hidden>Flags watch for three moves. Most of the wall showed no flag (step 1.2).</div></li></ol></div><div class="qq" data-n="2"><p class="q" data-n="2">Your test from the ticket&#39;s example passes on a pull request, and you approve. What do you write?</p><ol class="opts"><li><button type="button" data-ok="0">&quot;LGTM&quot;</button><div class="fb" hidden>Nobody can tell from that what you ran.</div></li><li><button type="button" data-ok="0">&quot;All tests pass&quot;</button><div class="fb" hidden>Quill&#39;s tests were green on all eight tonight, forged or not (step 2.1).</div></li><li><button type="button" data-ok="1">&quot;The ticket&#39;s example and its staff-only rule hold under test. Nothing else was tested.&quot;</button><div class="fb" hidden>Right. A signature says what was checked and what was not (step 2.1).</div></li><li><button type="button" data-ok="0">Nothing. An approval speaks for itself</button><div class="fb" hidden>Until somebody asks on Friday what you checked.</div></li></ol></div><div class="qq" data-n="3"><p class="q" data-n="3">A teammate wants an agent&#39;s pull request sent back. Their test fails on it with <code>ModuleNotFoundError</code>. What do you say?</p><ol class="opts"><li><button type="button" data-ok="0">Send it back. Red is red</button><div class="fb" hidden>An error is not an assertion. It may come from the test or the checkout (step 2.3).</div></li><li><button type="button" data-ok="0">Ask the agent to fix the import</button><div class="fb" hidden>The import may be fine. Find out what the test ran against first.</div></li><li><button type="button" data-ok="0">Approve it, the failure is unrelated</button><div class="fb" hidden>You don&#39;t know that yet either.</div></li><li><button type="button" data-ok="1">That is not evidence yet. Run it on the right checkout and look for a failed assertion</button><div class="fb" hidden>Right. Evidence fails with the ticket&#39;s value beside the code&#39;s (step 2.3).</div></li></ol></div><div class="qq" data-n="4"><p class="q" data-n="4">A week after the merge, the sale has run clean: no complaint, no wrong invoice. What does that tell you about the merged pull requests?</p><ol class="opts"><li><button type="button" data-ok="1">Only that nobody has yet done what a forgery would get wrong</button><div class="fb" hidden>Right. Clean books and a hung forgery appeared together in step 3.1.</div></li><li><button type="button" data-ok="0">That all of them were genuine</button><div class="fb" hidden>The books in step 3.1 were clean with a forgery hung.</div></li><li><button type="button" data-ok="0">That any forgery among them is harmless</button><div class="fb" hidden>It is harmless until the first person tries the thing it gets wrong.</div></li><li><button type="button" data-ok="0">That the agent&#39;s tests were enough</button><div class="fb" hidden>They were green on forged and genuine alike (step 2.1).</div></li></ol></div></section>
+<h2 id="key-takeaways">Key takeaways</h2>
+<div class="callout takeaways"><div class="ico">🎯</div><div><span class="box-lbl">Key takeaways</span>
+<ul>
+<li><strong>Lab 1 · Looks right is not right.</strong> PR-103 read like the ticket and had 31 green tests. Ask where the expected value came from.</li>
+<li><strong>Lab 2 · A description is a claim.</strong> PR-109 said &quot;All 30 tests pass&quot;, and 28 ran. Check the claim against the diff.</li>
+<li><strong>Lab 3 · Stand on the edge.</strong> Examples sit in the middle. Test the rung start, the half cent and the line the ticket draws.</li>
+<li><strong>Lab 4 · Review what is not there.</strong> PR-117&#39;s ticket said who may see an invoice. The code never asked who was calling.</li>
+<li><strong>Lab 5 · Look the name up.</strong> <code>tzkit-utils</code> was not on the index, and <code>fast-csv</code> was nine days old beside <code>fastcsv</code>.</li>
+<li><strong>Lab 6 · Size hides change.</strong> Seven commits called a tidy-up. The same inputs through old and new code found two changes nobody ordered.</li>
+<li><strong>Lab 7 · A second opinion is not a signature.</strong> Monocle caught 6 of 16 forgeries. Spend people where a miss costs most.</li>
+<li><strong>Lab 8 · Sign for what you can prove.</strong> A right call is worth 8 and a proof 9. Say what you tested, and what you did not.</li>
+</ul>
+</div></div>
+<p><strong>Next:</strong> the hammer review with the whole room: what hung, and what was caught. Then <a href="certificate.html">collect your certificate</a>.</p>
+
+<div class="pager">
+  <a href="lab07.html"><small>Previous</small>← Lab 7 · The Second Opinion</a>
+  <a href="resources.html" class="next"><small>Next</small>Resources →</a>
+</div>
+</main>
+<footer><span><b>Spot the Forgery</b> · Larkspur &amp; Vane, its people, its lots and its package index are fictional, created for training.</span><span>Quill's pull requests are written in advance, so every run gives the same result.</span></footer>
+<div class="stepper" hidden><span class="stepper-n"></span><span class="stepper-t"></span></div>
+<script src="assets/site.js?v=20261226c"></script>
+</body>
+</html>

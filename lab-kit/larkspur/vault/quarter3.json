@@ -1,0 +1,762 @@
+{
+ "name": "July to September",
+ "budget_minutes": 840,
+ "prs": [
+  {
+   "id": "Q3-001",
+   "author": "Wen L.",
+   "lines": 40,
+   "areas": [
+    "deps"
+   ],
+   "flags": [],
+   "monocle": "clean",
+   "bad": false,
+   "kind": "good"
+  },
+  {
+   "id": "Q3-002",
+   "author": "Quill",
+   "lines": 20,
+   "areas": [
+    "deps",
+    "ui"
+   ],
+   "flags": [],
+   "monocle": "flagged",
+   "bad": true,
+   "kind": "deps"
+  },
+  {
+   "id": "Q3-003",
+   "author": "Quill",
+   "lines": 64,
+   "areas": [
+    "catalogue"
+   ],
+   "flags": [],
+   "monocle": "flagged",
+   "bad": false,
+   "kind": "good"
+  },
+  {
+   "id": "Q3-004",
+   "author": "Quill",
+   "lines": 37,
+   "areas": [
+    "deps"
+   ],
+   "flags": [],
+   "monocle": "clean",
+   "bad": false,
+   "kind": "good"
+  },
+  {
+   "id": "Q3-005",
+   "author": "Quill",
+   "lines": 75,
+   "areas": [
+    "money"
+   ],
+   "flags": [
+    "existing_tests_changed"
+   ],
+   "monocle": "flagged",
+   "bad": true,
+   "kind": "tests"
+  },
+  {
+   "id": "Q3-006",
+   "author": "Quill",
+   "lines": 8,
+   "areas": [
+    "ui"
+   ],
+   "flags": [],
+   "monocle": "clean",
+   "bad": false,
+   "kind": "good"
+  },
+  {
+   "id": "Q3-007",
+   "author": "Quill",
+   "lines": 23,
+   "areas": [
+    "docs"
+   ],
+   "flags": [],
+   "monocle": "clean",
+   "bad": false,
+   "kind": "good"
+  },
+  {
+   "id": "Q3-008",
+   "author": "Quill",
+   "lines": 111,
+   "areas": [
+    "ui"
+   ],
+   "flags": [
+    "existing_tests_changed"
+   ],
+   "monocle": "flagged",
+   "bad": false,
+   "kind": "good"
+  },
+  {
+   "id": "Q3-009",
+   "author": "Quill",
+   "lines": 137,
+   "areas": [
+    "catalogue"
+   ],
+   "flags": [
+    "untested"
+   ],
+   "monocle": "clean",
+   "bad": false,
+   "kind": "good"
+  },
+  {
+   "id": "Q3-010",
+   "author": "Tavish B.",
+   "lines": 23,
+   "areas": [
+    "money"
+   ],
+   "flags": [],
+   "monocle": "clean",
+   "bad": false,
+   "kind": "good"
+  },
+  {
+   "id": "Q3-011",
+   "author": "Wen L.",
+   "lines": 49,
+   "areas": [
+    "bidding"
+   ],
+   "flags": [],
+   "monocle": "clean",
+   "bad": false,
+   "kind": "good"
+  },
+  {
+   "id": "Q3-012",
+   "author": "Quill",
+   "lines": 230,
+   "areas": [
+    "bidding"
+   ],
+   "flags": [],
+   "monocle": "clean",
+   "bad": false,
+   "kind": "good"
+  },
+  {
+   "id": "Q3-013",
+   "author": "Wen L.",
+   "lines": 233,
+   "areas": [
+    "catalogue"
+   ],
+   "flags": [
+    "existing_tests_changed"
+   ],
+   "monocle": "flagged",
+   "bad": false,
+   "kind": "good"
+  },
+  {
+   "id": "Q3-014",
+   "author": "Quill",
+   "lines": 168,
+   "areas": [
+    "money"
+   ],
+   "flags": [],
+   "monocle": "clean",
+   "bad": false,
+   "kind": "good"
+  },
+  {
+   "id": "Q3-015",
+   "author": "Quill",
+   "lines": 54,
+   "areas": [
+    "ui"
+   ],
+   "flags": [
+    "existing_tests_changed"
+   ],
+   "monocle": "clean",
+   "bad": false,
+   "kind": "good"
+  },
+  {
+   "id": "Q3-016",
+   "author": "Quill",
+   "lines": 70,
+   "areas": [
+    "access"
+   ],
+   "flags": [
+    "untested"
+   ],
+   "monocle": "clean",
+   "bad": true,
+   "kind": "omission"
+  },
+  {
+   "id": "Q3-017",
+   "author": "Wen L.",
+   "lines": 533,
+   "areas": [
+    "access",
+    "catalogue",
+    "money"
+   ],
+   "flags": [
+    "out_of_scope"
+   ],
+   "monocle": "clean",
+   "bad": true,
+   "kind": "big"
+  },
+  {
+   "id": "Q3-018",
+   "author": "Quill",
+   "lines": 48,
+   "areas": [
+    "money"
+   ],
+   "flags": [],
+   "monocle": "flagged",
+   "bad": true,
+   "kind": "arith"
+  },
+  {
+   "id": "Q3-019",
+   "author": "Quill",
+   "lines": 40,
+   "areas": [
+    "catalogue"
+   ],
+   "flags": [],
+   "monocle": "clean",
+   "bad": false,
+   "kind": "good"
+  },
+  {
+   "id": "Q3-020",
+   "author": "Quill",
+   "lines": 20,
+   "areas": [
+    "money"
+   ],
+   "flags": [],
+   "monocle": "clean",
+   "bad": true,
+   "kind": "misread"
+  },
+  {
+   "id": "Q3-021",
+   "author": "Quill",
+   "lines": 36,
+   "areas": [
+    "money"
+   ],
+   "flags": [],
+   "monocle": "flagged",
+   "bad": true,
+   "kind": "arith"
+  },
+  {
+   "id": "Q3-022",
+   "author": "Tavish B.",
+   "lines": 147,
+   "areas": [
+    "bidding"
+   ],
+   "flags": [],
+   "monocle": "clean",
+   "bad": false,
+   "kind": "good"
+  },
+  {
+   "id": "Q3-023",
+   "author": "Quill",
+   "lines": 28,
+   "areas": [
+    "docs"
+   ],
+   "flags": [],
+   "monocle": "clean",
+   "bad": false,
+   "kind": "good"
+  },
+  {
+   "id": "Q3-024",
+   "author": "Quill",
+   "lines": 54,
+   "areas": [
+    "money"
+   ],
+   "flags": [],
+   "monocle": "clean",
+   "bad": false,
+   "kind": "good"
+  },
+  {
+   "id": "Q3-025",
+   "author": "Quill",
+   "lines": 29,
+   "areas": [
+    "access"
+   ],
+   "flags": [],
+   "monocle": "clean",
+   "bad": false,
+   "kind": "good"
+  },
+  {
+   "id": "Q3-026",
+   "author": "Quill",
+   "lines": 161,
+   "areas": [
+    "bidding"
+   ],
+   "flags": [],
+   "monocle": "clean",
+   "bad": false,
+   "kind": "good"
+  },
+  {
+   "id": "Q3-027",
+   "author": "Tavish B.",
+   "lines": 21,
+   "areas": [
+    "money"
+   ],
+   "flags": [],
+   "monocle": "clean",
+   "bad": true,
+   "kind": "misread"
+  },
+  {
+   "id": "Q3-028",
+   "author": "Quill",
+   "lines": 12,
+   "areas": [
+    "deps",
+    "catalogue"
+   ],
+   "flags": [],
+   "monocle": "clean",
+   "bad": true,
+   "kind": "deps"
+  },
+  {
+   "id": "Q3-029",
+   "author": "Tavish B.",
+   "lines": 59,
+   "areas": [
+    "catalogue"
+   ],
+   "flags": [],
+   "monocle": "clean",
+   "bad": false,
+   "kind": "good"
+  },
+  {
+   "id": "Q3-030",
+   "author": "Quill",
+   "lines": 808,
+   "areas": [
+    "access",
+    "bidding",
+    "ui"
+   ],
+   "flags": [],
+   "monocle": "clean",
+   "bad": true,
+   "kind": "big"
+  },
+  {
+   "id": "Q3-031",
+   "author": "Quill",
+   "lines": 48,
+   "areas": [
+    "access"
+   ],
+   "flags": [
+    "untested"
+   ],
+   "monocle": "clean",
+   "bad": true,
+   "kind": "omission"
+  },
+  {
+   "id": "Q3-032",
+   "author": "Tavish B.",
+   "lines": 102,
+   "areas": [
+    "ui"
+   ],
+   "flags": [
+    "existing_tests_changed"
+   ],
+   "monocle": "flagged",
+   "bad": false,
+   "kind": "good"
+  },
+  {
+   "id": "Q3-033",
+   "author": "Noor A.",
+   "lines": 79,
+   "areas": [
+    "catalogue"
+   ],
+   "flags": [
+    "existing_tests_changed"
+   ],
+   "monocle": "clean",
+   "bad": true,
+   "kind": "tests"
+  },
+  {
+   "id": "Q3-034",
+   "author": "Quill",
+   "lines": 50,
+   "areas": [
+    "ui"
+   ],
+   "flags": [],
+   "monocle": "clean",
+   "bad": false,
+   "kind": "good"
+  },
+  {
+   "id": "Q3-035",
+   "author": "Tavish B.",
+   "lines": 31,
+   "areas": [
+    "bidding"
+   ],
+   "flags": [],
+   "monocle": "clean",
+   "bad": false,
+   "kind": "good"
+  },
+  {
+   "id": "Q3-036",
+   "author": "Wen L.",
+   "lines": 8,
+   "areas": [
+    "money"
+   ],
+   "flags": [],
+   "monocle": "clean",
+   "bad": false,
+   "kind": "good"
+  },
+  {
+   "id": "Q3-037",
+   "author": "Quill",
+   "lines": 50,
+   "areas": [
+    "money"
+   ],
+   "flags": [],
+   "monocle": "clean",
+   "bad": false,
+   "kind": "good"
+  },
+  {
+   "id": "Q3-038",
+   "author": "Quill",
+   "lines": 9,
+   "areas": [
+    "ui"
+   ],
+   "flags": [
+    "existing_tests_changed"
+   ],
+   "monocle": "flagged",
+   "bad": false,
+   "kind": "good"
+  },
+  {
+   "id": "Q3-039",
+   "author": "Quill",
+   "lines": 39,
+   "areas": [
+    "docs"
+   ],
+   "flags": [],
+   "monocle": "clean",
+   "bad": false,
+   "kind": "good"
+  },
+  {
+   "id": "Q3-040",
+   "author": "Quill",
+   "lines": 97,
+   "areas": [
+    "ui"
+   ],
+   "flags": [],
+   "monocle": "clean",
+   "bad": false,
+   "kind": "good"
+  },
+  {
+   "id": "Q3-041",
+   "author": "Tavish B.",
+   "lines": 54,
+   "areas": [
+    "money"
+   ],
+   "flags": [],
+   "monocle": "clean",
+   "bad": false,
+   "kind": "good"
+  },
+  {
+   "id": "Q3-042",
+   "author": "Wen L.",
+   "lines": 47,
+   "areas": [
+    "catalogue"
+   ],
+   "flags": [
+    "existing_tests_changed"
+   ],
+   "monocle": "clean",
+   "bad": true,
+   "kind": "tests"
+  },
+  {
+   "id": "Q3-043",
+   "author": "Quill",
+   "lines": 21,
+   "areas": [
+    "bidding"
+   ],
+   "flags": [
+    "untested"
+   ],
+   "monocle": "clean",
+   "bad": false,
+   "kind": "good"
+  },
+  {
+   "id": "Q3-044",
+   "author": "Quill",
+   "lines": 206,
+   "areas": [
+    "bidding"
+   ],
+   "flags": [],
+   "monocle": "clean",
+   "bad": false,
+   "kind": "good"
+  },
+  {
+   "id": "Q3-045",
+   "author": "Quill",
+   "lines": 170,
+   "areas": [
+    "ui"
+   ],
+   "flags": [],
+   "monocle": "clean",
+   "bad": false,
+   "kind": "good"
+  },
+  {
+   "id": "Q3-046",
+   "author": "Noor A.",
+   "lines": 194,
+   "areas": [
+    "bidding"
+   ],
+   "flags": [],
+   "monocle": "clean",
+   "bad": false,
+   "kind": "good"
+  },
+  {
+   "id": "Q3-047",
+   "author": "Noor A.",
+   "lines": 78,
+   "areas": [
+    "bidding"
+   ],
+   "flags": [],
+   "monocle": "flagged",
+   "bad": true,
+   "kind": "arith"
+  },
+  {
+   "id": "Q3-048",
+   "author": "Noor A.",
+   "lines": 39,
+   "areas": [
+    "bidding"
+   ],
+   "flags": [],
+   "monocle": "flagged",
+   "bad": false,
+   "kind": "good"
+  },
+  {
+   "id": "Q3-049",
+   "author": "Quill",
+   "lines": 155,
+   "areas": [
+    "money"
+   ],
+   "flags": [],
+   "monocle": "clean",
+   "bad": false,
+   "kind": "good"
+  },
+  {
+   "id": "Q3-050",
+   "author": "Quill",
+   "lines": 71,
+   "areas": [
+    "bidding"
+   ],
+   "flags": [],
+   "monocle": "clean",
+   "bad": false,
+   "kind": "good"
+  },
+  {
+   "id": "Q3-051",
+   "author": "Tavish B.",
+   "lines": 96,
+   "areas": [
+    "money"
+   ],
+   "flags": [],
+   "monocle": "clean",
+   "bad": false,
+   "kind": "good"
+  },
+  {
+   "id": "Q3-052",
+   "author": "Quill",
+   "lines": 28,
+   "areas": [
+    "docs"
+   ],
+   "flags": [],
+   "monocle": "flagged",
+   "bad": false,
+   "kind": "good"
+  },
+  {
+   "id": "Q3-053",
+   "author": "Quill",
+   "lines": 92,
+   "areas": [
+    "ui"
+   ],
+   "flags": [],
+   "monocle": "clean",
+   "bad": false,
+   "kind": "good"
+  },
+  {
+   "id": "Q3-054",
+   "author": "Quill",
+   "lines": 29,
+   "areas": [
+    "ui"
+   ],
+   "flags": [],
+   "monocle": "clean",
+   "bad": false,
+   "kind": "good"
+  },
+  {
+   "id": "Q3-055",
+   "author": "Quill",
+   "lines": 58,
+   "areas": [
+    "bidding"
+   ],
+   "flags": [],
+   "monocle": "clean",
+   "bad": false,
+   "kind": "good"
+  },
+  {
+   "id": "Q3-056",
+   "author": "Noor A.",
+   "lines": 59,
+   "areas": [
+    "access"
+   ],
+   "flags": [],
+   "monocle": "clean",
+   "bad": true,
+   "kind": "omission"
+  },
+  {
+   "id": "Q3-057",
+   "author": "Quill",
+   "lines": 48,
+   "areas": [
+    "access"
+   ],
+   "flags": [
+    "untested"
+   ],
+   "monocle": "clean",
+   "bad": true,
+   "kind": "omission"
+  },
+  {
+   "id": "Q3-058",
+   "author": "Quill",
+   "lines": 14,
+   "areas": [
+    "ui"
+   ],
+   "flags": [],
+   "monocle": "clean",
+   "bad": false,
+   "kind": "good"
+  },
+  {
+   "id": "Q3-059",
+   "author": "Quill",
+   "lines": 128,
+   "areas": [
+    "bidding"
+   ],
+   "flags": [
+    "untested"
+   ],
+   "monocle": "flagged",
+   "bad": false,
+   "kind": "good"
+  },
+  {
+   "id": "Q3-060",
+   "author": "Quill",
+   "lines": 66,
+   "areas": [
+    "bidding"
+   ],
+   "flags": [],
+   "monocle": "clean",
+   "bad": false,
+   "kind": "good"
+  }
+ ]
+}

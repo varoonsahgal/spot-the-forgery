@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en" class="d0">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spot the Forgery · Spot the Forgery</title>
+<meta name="description" content="Spot the Forgery: a two-day, hands-on course in reviewing AI-written code: check the claim, test the edges, find what is missing, and decide what a person must still read.">
+<meta property="og:type" content="website"><meta property="og:title" content="Spot the Forgery"><meta property="og:description" content="Two days, eight labs, one tireless coding agent. Learn to review AI-written code with evidence."><meta property="og:image" content="https://varoonsahgal.github.io/spot-the-forgery/images/card.png"><meta property="og:url" content="https://varoonsahgal.github.io/spot-the-forgery/"><meta name="twitter:card" content="summary_large_image">
+<script>try{var t=localStorage.getItem('larkspur:theme');t=t?JSON.parse(t):null;if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500..800;1,9..144,500..700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/site.css?v=20261226c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%2032%2032%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%228%22%20fill%3D%22%2312241E%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%225%22%20width%3D%2222%22%20height%3D%2222%22%20rx%3D%222%22%20fill%3D%22none%22%20stroke%3D%22%23D8B25C%22%20stroke-width%3D%222.4%22%2F%3E%3Crect%20x%3D%228.6%22%20y%3D%228.6%22%20width%3D%2214.8%22%20height%3D%2214.8%22%20fill%3D%22%231C372E%22%20stroke%3D%22%23F5DC94%22%20stroke-width%3D%22.8%22%2F%3E%3Ccircle%20cx%3D%2221.5%22%20cy%3D%2221.5%22%20r%3D%225.2%22%20fill%3D%22%23D4566A%22%20stroke%3D%22%238C2333%22%20stroke-width%3D%221%22%2F%3E%3Cpath%20d%3D%22M19.2%2021.6l1.6%201.6%203-3.2%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E">
+</head>
+<body data-page="index" data-kind="index">
+<a class="skip" href="#main">Skip to content</a>
+<div id="readbar" aria-hidden="true"></div>
+<header class="topbar"><div class="topbar-in">
+  <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#12241E"/><rect x="5" y="5" width="22" height="22" rx="2" fill="none" stroke="#D8B25C" stroke-width="2.4"/><rect x="8.6" y="8.6" width="14.8" height="14.8" fill="#1C372E" stroke="#F5DC94" stroke-width=".8"/><circle cx="21.5" cy="21.5" r="5.2" fill="#D4566A" stroke="#8C2333" stroke-width="1"/><path d="M19.2 21.6l1.6 1.6 3-3.2" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="brand-t">Spot the Forgery<small>Reviewing AI-written code</small></span></a>
+  <nav class="nav" aria-label="Site">
+      <a href="index.html" aria-current="page">Start</a>
+      <a href="index.html#day1" class="daylink d1"><span class="dot"></span>Day 1<span class="lbl-long"> · Viewing Day</span></a>
+      <a href="index.html#day2" class="daylink d2"><span class="dot"></span>Day 2<span class="lbl-long"> · Sale Night</span></a>
+      <a href="resources.html">Resources</a>
+      <a href="slides/index.html">Slides</a>
+      <a href="handout.html">Cheat sheet</a>
+  </nav>
+  <div class="tools">
+    
+    <span class="score-ring" title="Labs completed" aria-label="Labs completed"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5" class="ring-bg"/><circle cx="18" cy="18" r="15.5" class="ring-fg" stroke-dasharray="0 100"/></svg><b>0</b></span>
+    <button class="iconbtn" id="theme" type="button" aria-label="Switch light or dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg></button>
+    <button class="iconbtn menu-btn" type="button" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</div></header>
+
+
+<main id="main" class="indexwrap">
+<section class="hero"><canvas class="mast-fx" aria-hidden="true"></canvas><div class="hero-in">
+  <div>
+    <p class="eyebrow">Two days · hands-on · reviewing AI-written code</p>
+    <h1>Spot the <em>Forgery</em></h1>
+    <p class="lede">A coding agent can open forty pull requests while you read one. Each of them compiles, passes its tests and comes with a confident description. Some are wrong. You join the Authentication Desk at <b>Larkspur &amp; Vane</b>, an auction house, and learn to tell which ones, with proof, before Friday's sale.</p>
+    <div class="btns">
+      <a class="btn" href="lab01.html">Start Lab 1 →</a>
+      <a class="btn ghost" href="setup.html">Before class</a>
+      <a class="btn ghost" href="slides/index.html">Slides</a>
+    </div>
+    <div class="hero-meta">
+      <span class="chip"><b>Format</b> 2 days, instructor-led</span>
+      <span class="chip"><b>Level</b> basic Python</span>
+      <span class="chip"><b>Labs</b> 8, each solo</span>
+      <span class="chip"><b>Install</b> nothing but Python</span>
+    </div>
+  </div>
+  <div class="hero-art">
+    <svg class="gallery" viewBox="0 0 570 380" role="img" aria-label="A gallery wall with eight framed pictures, one for each lab"><defs><linearGradient id="gilt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F5DC94"/><stop offset=".45" stop-color="#D8B25C"/><stop offset="1" stop-color="#9C7A2A"/></linearGradient><linearGradient id="cone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F5DC94" stop-opacity=".34"/><stop offset="1" stop-color="#F5DC94" stop-opacity="0"/></linearGradient></defs><a href="lab01.html" class="fr" data-lab="lab01"><title>Lab 1 · The Signature Looks Right</title><rect x="21" y="57" width="118" height="148" rx="2" fill="#000" opacity=".35"/><rect x="18" y="52" width="118" height="148" rx="2" fill="url(#gilt)"/><rect x="21.5" y="55.5" width="111" height="141" fill="none" stroke="#7C5A12" stroke-width=".8" opacity=".7"/><rect x="26.5" y="60.5" width="101" height="131" fill="#5B4A1B"/><svg class="pic" x="29" y="63" width="96" height="126" viewBox="0 0 96 126" preserveAspectRatio="none"><rect width="96" height="126" fill="#F3E9D2"/><ellipse cx="48.0" cy="50.400000000000006" rx="19.200000000000003" ry="23.94" fill="#7FA4E8"/><path d="M17.28 108.36q30.72 -52.919999999999995 61.44 0z" fill="#1C372E"/><path d="M48.0 113.4c6 -9 9 5 14 -3s7 6 12 -2 6 3 10 0" fill="none" stroke="#8C2333" stroke-width="1.6" stroke-linecap="round"/></svg><g class="plate"><rect x="64.0" y="207" width="26" height="13" rx="2" fill="#D8B25C"/><text x="77.0" y="217" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="10" fill="#12241E">1</text></g><g class="seal"><circle cx="127" cy="191" r="15" fill="#8C2333"/><circle cx="127" cy="191" r="12.5" fill="#D4566A"/><circle cx="123" cy="186" r="4" fill="#fff" opacity=".22"/><path d="M121.5 191.5l3.8 3.8 7.4 -8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g></a><a href="lab02.html" class="fr" data-lab="lab02"><title>Lab 2 · Provenance</title><rect x="159" y="39" width="172" height="118" rx="2" fill="#000" opacity=".35"/><rect x="156" y="34" width="172" height="118" rx="2" fill="url(#gilt)"/><rect x="159.5" y="37.5" width="165" height="111" fill="none" stroke="#7C5A12" stroke-width=".8" opacity=".7"/><rect x="164.5" y="42.5" width="155" height="101" fill="#5B4A1B"/><svg class="pic" x="167" y="45" width="150" height="96" viewBox="0 0 150 96" preserveAspectRatio="none"><rect width="150" height="96" fill="#BFD9E6"/><circle cx="114.0" cy="28.799999999999997" r="12.48" fill="#F5DC94"/><path d="M0 59.519999999999996q37.5 -28.799999999999997 75.0 -5.76t75.0 -9.600000000000001V96H0z" fill="#6FCDB4"/><path d="M0 74.88q45.0 -19.200000000000003 93.0 0t57.0 -4.800000000000001V96H0z" fill="#2F7D68"/><g transform="translate(9.0 7.68) rotate(-5)"><rect width="34" height="22" fill="#FFFDF5" stroke="#B9A77A" stroke-width=".6"/><path d="M4 6h26M4 11h20M4 16h23" stroke="#8C8369" stroke-width="1.2"/></g></svg><g class="plate"><rect x="229.0" y="159" width="26" height="13" rx="2" fill="#D8B25C"/><text x="242.0" y="169" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="10" fill="#12241E">2</text></g><g class="seal"><circle cx="319" cy="143" r="15" fill="#8C2333"/><circle cx="319" cy="143" r="12.5" fill="#D4566A"/><circle cx="315" cy="138" r="4" fill="#fff" opacity=".22"/><path d="M313.5 143.5l3.8 3.8 7.4 -8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g></a><a href="lab03.html" class="fr" data-lab="lab03"><title>Lab 3 · Under the Lamp</title><rect x="351" y="57" width="92" height="112" rx="2" fill="#000" opacity=".35"/><rect x="348" y="52" width="92" height="112" rx="2" fill="url(#gilt)"/><rect x="351.5" y="55.5" width="85" height="105" fill="none" stroke="#7C5A12" stroke-width=".8" opacity=".7"/><rect x="356.5" y="60.5" width="75" height="95" fill="#5B4A1B"/><svg class="pic" x="359" y="63" width="70" height="90" viewBox="0 0 70 90" preserveAspectRatio="none"><rect width="70" height="90" fill="#0C1713"/><circle cx="35.0" cy="46.800000000000004" r="29.4" fill="#F5DC94" opacity=".22"/><circle cx="35.0" cy="46.800000000000004" r="19.6" fill="#F5DC94" opacity=".3"/><path d="M35.0 32.4c11.200000000000001 0 14.0 30.6 0 30.6s-11.200000000000001 -30.6 0 -30.6z" fill="#D8B25C"/><path d="M35.0 32.4q2 -8 8 -10" stroke="#5B4A1B" stroke-width="1.6" fill="none"/><path d="M11.200000000000001 66.6h47.6" stroke="#F3E9D2" stroke-width="1.2" opacity=".6"/></svg><g class="plate"><rect x="381.0" y="171" width="26" height="13" rx="2" fill="#D8B25C"/><text x="394.0" y="181" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="10" fill="#12241E">3</text></g><g class="seal"><circle cx="431" cy="155" r="15" fill="#8C2333"/><circle cx="431" cy="155" r="12.5" fill="#D4566A"/><circle cx="427" cy="150" r="4" fill="#fff" opacity=".22"/><path d="M425.5 155.5l3.8 3.8 7.4 -8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g></a><a href="lab04.html" class="fr" data-lab="lab04"><title>Lab 4 · What the Picture Leaves Out</title><rect x="463" y="45" width="92" height="142" rx="2" fill="#000" opacity=".35"/><rect x="460" y="40" width="92" height="142" rx="2" fill="url(#gilt)"/><rect x="463.5" y="43.5" width="85" height="135" fill="none" stroke="#7C5A12" stroke-width=".8" opacity=".7"/><rect x="468.5" y="48.5" width="75" height="125" fill="#5B4A1B"/><svg class="pic" x="471" y="51" width="70" height="120" viewBox="0 0 70 120" preserveAspectRatio="none"><rect width="70" height="120" fill="#F0D9B8"/><rect y="66.0" width="70" height="54.0" fill="#7FA4E8"/><path d="M0 79.2h70M0 93.60000000000001h70" stroke="#fff" stroke-width="1" opacity=".5"/><path d="M14.0 66.0l7.0 -31.200000000000003v31.200000000000003z" fill="#fff"/><rect x="32.2" y="36.0" width="25.2" height="48.0" fill="#12241E" stroke="#F3E9D2" stroke-width="1.2" stroke-dasharray="4 3"/></svg><g class="plate"><rect x="493.0" y="189" width="26" height="13" rx="2" fill="#D8B25C"/><text x="506.0" y="199" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="10" fill="#12241E">4</text></g><g class="seal"><circle cx="543" cy="173" r="15" fill="#8C2333"/><circle cx="543" cy="173" r="12.5" fill="#D4566A"/><circle cx="539" cy="168" r="4" fill="#fff" opacity=".22"/><path d="M537.5 173.5l3.8 3.8 7.4 -8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g></a><a href="lab05.html" class="fr" data-lab="lab05"><title>Lab 5 · The Paint Is Too Fresh</title><rect x="21" y="237" width="152" height="112" rx="2" fill="#000" opacity=".35"/><rect x="18" y="232" width="152" height="112" rx="2" fill="url(#gilt)"/><rect x="21.5" y="235.5" width="145" height="105" fill="none" stroke="#7C5A12" stroke-width=".8" opacity=".7"/><rect x="26.5" y="240.5" width="135" height="95" fill="#5B4A1B"/><svg class="pic" x="29" y="243" width="130" height="90" viewBox="0 0 130 90" preserveAspectRatio="none"><rect width="130" height="90" fill="#F3E9D2"/><rect width="130" height="21.599999999999998" fill="#1C372E"/><path d="M26.0 18.0v45.0" stroke="#D4566A" stroke-width="7" stroke-linecap="round"/><path d="M46.8 18.0v28.8" stroke="#D8B25C" stroke-width="7" stroke-linecap="round"/><path d="M67.60000000000001 18.0v55.8" stroke="#6FCDB4" stroke-width="7" stroke-linecap="round"/><path d="M88.4 18.0v36.0" stroke="#7FA4E8" stroke-width="7" stroke-linecap="round"/><path d="M109.2 18.0v23.400000000000002" stroke="#D4566A" stroke-width="7" stroke-linecap="round"/></svg><g class="plate"><rect x="81.0" y="351" width="26" height="13" rx="2" fill="#D8B25C"/><text x="94.0" y="361" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="10" fill="#12241E">5</text></g><g class="seal"><circle cx="161" cy="335" r="15" fill="#8C2333"/><circle cx="161" cy="335" r="12.5" fill="#D4566A"/><circle cx="157" cy="330" r="4" fill="#fff" opacity=".22"/><path d="M155.5 335.5l3.8 3.8 7.4 -8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g></a><a href="lab06.html" class="fr" data-lab="lab06"><title>Lab 6 · Too Big to Hang</title><rect x="193" y="189" width="128" height="166" rx="2" fill="#000" opacity=".35"/><rect x="190" y="184" width="128" height="166" rx="2" fill="url(#gilt)"/><rect x="193.5" y="187.5" width="121" height="159" fill="none" stroke="#7C5A12" stroke-width=".8" opacity=".7"/><rect x="198.5" y="192.5" width="111" height="149" fill="#5B4A1B"/><svg class="pic" x="201" y="195" width="106" height="144" viewBox="0 0 106 144" preserveAspectRatio="none"><rect width="106" height="144" fill="#F3E9D2"/><circle cx="95.4" cy="28.8" r="63.599999999999994" fill="#D4566A"/><rect x="-21.200000000000003" y="72.0" width="84.80000000000001" height="100.8" fill="#1C372E"/><circle cx="31.799999999999997" cy="132.48000000000002" r="38.16" fill="#D8B25C"/><path d="M0 48.96L106 106.56" stroke="#12241E" stroke-width="5"/></svg><g class="plate"><rect x="241.0" y="357" width="26" height="13" rx="2" fill="#D8B25C"/><text x="254.0" y="367" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="10" fill="#12241E">6</text></g><g class="seal"><circle cx="309" cy="341" r="15" fill="#8C2333"/><circle cx="309" cy="341" r="12.5" fill="#D4566A"/><circle cx="305" cy="336" r="4" fill="#fff" opacity=".22"/><path d="M303.5 341.5l3.8 3.8 7.4 -8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g></a><a href="lab07.html" class="fr" data-lab="lab07"><title>Lab 7 · The Second Opinion</title><rect x="341" y="201" width="102" height="150" rx="2" fill="#000" opacity=".35"/><rect x="338" y="196" width="102" height="150" rx="2" fill="url(#gilt)"/><rect x="341.5" y="199.5" width="95" height="143" fill="none" stroke="#7C5A12" stroke-width=".8" opacity=".7"/><rect x="346.5" y="204.5" width="85" height="133" fill="#5B4A1B"/><svg class="pic" x="349" y="207" width="80" height="128" viewBox="0 0 80 128" preserveAspectRatio="none"><rect width="80" height="128" fill="#20443A"/><circle cx="32.0" cy="53.76" r="22.400000000000002" fill="#6FCDB4" opacity=".85"/><circle cx="49.6" cy="69.12" r="22.400000000000002" fill="none" stroke="#F5DC94" stroke-width="3.5"/><path d="M65.6 92.16q8.0 17.92 -3.2 30.72" fill="none" stroke="#F5DC94" stroke-width="1.6" stroke-dasharray="1 4" stroke-linecap="round"/></svg><g class="plate"><rect x="376.0" y="353" width="26" height="13" rx="2" fill="#D8B25C"/><text x="389.0" y="363" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="10" fill="#12241E">7</text></g><g class="seal"><circle cx="431" cy="337" r="15" fill="#8C2333"/><circle cx="431" cy="337" r="12.5" fill="#D4566A"/><circle cx="427" cy="332" r="4" fill="#fff" opacity=".22"/><path d="M425.5 337.5l3.8 3.8 7.4 -8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g></a><a href="lab08.html" class="fr" data-lab="lab08"><title>Lab 8 · Sale Night</title><rect x="463" y="219" width="92" height="132" rx="2" fill="#000" opacity=".35"/><rect x="460" y="214" width="92" height="132" rx="2" fill="url(#gilt)"/><rect x="463.5" y="217.5" width="85" height="125" fill="none" stroke="#7C5A12" stroke-width=".8" opacity=".7"/><rect x="468.5" y="222.5" width="75" height="115" fill="#5B4A1B"/><svg class="pic" x="471" y="225" width="70" height="110" viewBox="0 0 70 110" preserveAspectRatio="none"><rect width="70" height="110" fill="#3A1820"/><circle cx="14.0" cy="17.6" r="1.6" fill="#F5DC94"/><circle cx="56.0" cy="28.6" r="1.2" fill="#F5DC94"/><circle cx="46.2" cy="11.0" r="1" fill="#F5DC94"/><g transform="translate(35.0 55.0) rotate(-38)"><rect x="-18.2" y="-9.9" width="36.4" height="19.8" rx="4" fill="#D8B25C"/><rect x="-4" y="9.9" width="8" height="39.6" rx="3" fill="#F5DC94"/></g><rect x="12.6" y="92.39999999999999" width="44.800000000000004" height="7.700000000000001" rx="3" fill="#D8B25C"/></svg><g class="plate"><rect x="493.0" y="353" width="26" height="13" rx="2" fill="#D8B25C"/><text x="506.0" y="363" text-anchor="middle" font-family="Georgia,serif" font-weight="700" font-size="10" fill="#12241E">8</text></g><g class="seal"><circle cx="543" cy="337" r="15" fill="#8C2333"/><circle cx="543" cy="337" r="12.5" fill="#D4566A"/><circle cx="539" cy="332" r="4" fill="#fff" opacity=".22"/><path d="M537.5 337.5l3.8 3.8 7.4 -8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g></a><path d="M242 6v12" stroke="#D8B25C" stroke-width="3"/><rect x="192" y="16" width="100" height="8" rx="4" fill="#D8B25C"/><path d="M196 24h92l52 150H144z" fill="url(#cone)"/><path d="M0 372h570" stroke="#D8B25C" stroke-width="2" opacity=".5"/></svg>
+    <p class="wallcap" aria-live="polite">Eight frames, eight labs. Finish a lab and its frame gets a wax seal.</p>
+  </div>
+</div></section>
+
+<section class="part wide">
+  <div class="stat">
+    <div><b>40%+</b><span>of pull requests on GitHub are now started by an agent <a href="resources.html#sources">[1]</a></span></div>
+    <div><b>76%</b><span>of 1,026 developers say they generate AI code faster than they can verify it <a href="resources.html#sources">[2]</a></span></div>
+    <div><b>About half</b><span>of 296 agent pull requests that passed the tests would not be merged by the projects' maintainers <a href="resources.html#sources">[3]</a></span></div>
+    <div><b>19.7%</b><span>of 2.23 million packages recommended by code models did not exist <a href="resources.html#sources">[4]</a></span></div>
+  </div>
+  <p class="lead" style="font-size:14.5px">Sources: [1] GitHub Octoverse, October 2026. [2] Sonar developer survey, November 2026, a vendor survey. [3] METR, March 2026, on a benchmark. [4] Spracklen et al., USENIX Security 2025. Links are on the <a href="resources.html#sources">resources page</a>.</p>
+</section>
+
+<section class="part wide">
+  <h2>Ten seconds a picture</h2>
+  <div class="two">
+    <div>
+      <p class="lead">Five small changes. For each one you get the ticket, the diff and ten seconds.</p>
+      <p><b>Hang it</b> merges the change into Friday's sale. <b>Send it back</b> returns it to the agent. Three are forged, two are genuine.</p>
+      <p>Ten seconds is unkind. It is also more than a busy reviewer gives line 300 of a long pull request.</p>
+    </div>
+    <div class="lab-toy" data-toy="eye"></div>
+  </div>
+</section>
+
+<section class="part wide">
+  <h2>The story</h2>
+  <div class="two">
+    <div>
+      <p class="lead"><b>Larkspur &amp; Vane</b> has sold paintings since 1874. Its bidding system is newer, and since the spring most changes to it are written by <b>Quill</b>, a coding agent.</p>
+      <p>Quill is fast, tidy and polite. It writes a description for everything it sends. Last month one of its changes sent every bidder the wrong closing time for a sale, and three people had approved it.</p>
+      <p>You are the new authenticator. A pull request is a picture offered for sale: you call it <b>genuine</b> or <b>forgery</b>, and on Friday the sale runs with everything you let through. Finance checks the books afterward.</p>
+      <p>Quill's pull requests were written in advance, so everyone gets the same ones and every result can be proved. Nothing costs money, and no account or AI licence is needed.</p>
+    </div>
+    <div class="cast5">
+      <div class="player"><small>The coding agent</small><b>Quill</b><span>Fast, tidy, and sure of itself</span></div>
+      <div class="player"><small>Head authenticator</small><b>Imara Quist</b><span>Asks one thing: what is your proof?</span></div>
+      <div class="player"><small>Engineering manager</small><b>Tavish Brennan</b><span>Wants the queue at zero by Friday</span></div>
+      <div class="player"><small>Finance</small><b>Soledad Finch</b><span>Checks every invoice after the sale</span></div>
+      <div class="player"><small>Security</small><b>Kenji Abara</b><span>Reads the code that is not there</span></div>
+      <div class="player"><small>The AI reviewer</small><b>Monocle</b><span>A second opinion. Sometimes right</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="part wide daysec d1" id="day1">
+  <div class="dayhead"><div class="daybadge">1<small>Viewing</small></div><div><h2>Day 1 · Viewing Day</h2><p class="line">Looks right is not right.</p><p>Stop trusting your eyes. Check what the description claims against what the diff does, test the edges that examples skip, and look for the check nobody wrote.</p></div></div>
+  <div class="labs"><a class="lab d1" href="lab01.html" data-lab="lab01">
+    <span class="num">LAB 01</span><span class="note" aria-hidden="true">✓</span>
+    <h3>The Signature Looks Right</h3><p class="sub">Why reading a diff is not enough</p><p class="leave"><b>You'll leave with</b> your first piece of evidence: a test that fails on the forgery and passes on the repair</p>
+    <div class="meta"><span>⏱ 45 min</span><span>test_premium.py</span></div><span class="go">Open →</span></a><a class="lab d1" href="lab02.html" data-lab="lab02">
+    <span class="num">LAB 02</span><span class="note" aria-hidden="true">✓</span>
+    <h3>Provenance</h3><p class="sub">Check the claim against the diff</p><p class="leave"><b>You'll leave with</b> a script that flags the three moves a description leaves out</p>
+    <div class="meta"><span>⏱ 60 min</span><span>triage.py</span></div><span class="go">Open →</span></a><a class="lab d1" href="lab03.html" data-lab="lab03">
+    <span class="num">LAB 03</span><span class="note" aria-hidden="true">✓</span>
+    <h3>Under the Lamp</h3><p class="sub">Boundaries and properties</p><p class="leave"><b>You'll leave with</b> four tests aimed where examples never look</p>
+    <div class="meta"><span>⏱ 75 min</span><span>test_*.py</span></div><span class="go">Open →</span></a><a class="lab d1" href="lab04.html" data-lab="lab04">
+    <span class="num">LAB 04</span><span class="note" aria-hidden="true">✓</span>
+    <h3>What the Picture Leaves Out</h3><p class="sub">The check that was never written</p><p class="leave"><b>You'll leave with</b> tests written as the person the ticket says to refuse</p>
+    <div class="meta"><span>⏱ 70 min</span><span>test_*.py</span></div><span class="go">Open →</span></a></div>
+  <details class="toc"><summary>Day 1 agenda (09:00 to 16:00)</summary><table class="agenda"><thead><tr><th>Time</th><th>Block</th><th>Min</th></tr></thead><tbody><tr><td>09:00</td><td>Doors open: welcome, laptop check, pre-class quiz</td><td>30</td></tr><tr><td>09:30</td><td>Talk: the queue grew, the day did not</td><td>20</td></tr><tr class="ag-lab"><td>09:50</td><td><a href="lab01.html"><b>Lab 1 · The Signature Looks Right</b></a> <span>Why reading a diff is not enough</span></td><td>45</td></tr><tr class="ag-break"><td>10:35</td><td>Break</td><td>15</td></tr><tr><td>10:50</td><td>Talk: a description is a claim</td><td>15</td></tr><tr class="ag-lab"><td>11:05</td><td><a href="lab02.html"><b>Lab 2 · Provenance</b></a> <span>Check the claim against the diff</span></td><td>60</td></tr><tr class="ag-break"><td>12:05</td><td>Lunch</td><td>30</td></tr><tr><td>12:35</td><td>Talk: where examples never look</td><td>15</td></tr><tr class="ag-lab"><td>12:50</td><td><a href="lab03.html"><b>Lab 3 · Under the Lamp</b></a> <span>Boundaries and properties</span></td><td>75</td></tr><tr class="ag-break"><td>14:05</td><td>Break</td><td>15</td></tr><tr><td>14:20</td><td>Talk: reviewing what is not there</td><td>15</td></tr><tr class="ag-lab"><td>14:35</td><td><a href="lab04.html"><b>Lab 4 · What the Picture Leaves Out</b></a> <span>The check that was never written</span></td><td>70</td></tr><tr><td>15:45</td><td>Debrief: one pull request you would reopen at work</td><td>15</td></tr></tbody><tfoot><tr><td></td><td>Class time, plus a 30-minute lunch and two 15-minute breaks</td><td>360</td></tr></tfoot></table></details>
+</section>
+
+<section class="part wide daysec d2" id="day2">
+  <div class="dayhead"><div class="daybadge">2<small>Sale</small></div><div><h2>Day 2 · Sale Night</h2><p class="line">Your name is on the certificate.</p><p>Catch a package that does not exist, find two behaviour changes in a seven-commit pull request, and decide what an AI reviewer may approve alone. Then eight pull requests arrive, and nobody tells you which are forged.</p></div></div>
+  <div class="labs"><a class="lab d2" href="lab05.html" data-lab="lab05">
+    <span class="num">LAB 05</span><span class="note" aria-hidden="true">✓</span>
+    <h3>The Paint Is Too Fresh</h3><p class="sub">Invented packages, lookalike names, silent options</p><p class="leave"><b>You'll leave with</b> a dependency judge that tells a lookalike from the real thing</p>
+    <div class="meta"><span>⏱ 55 min</span><span>deps.py</span></div><span class="go">Open →</span></a><a class="lab d2" href="lab06.html" data-lab="lab06">
+    <span class="num">LAB 06</span><span class="note" aria-hidden="true">✓</span>
+    <h3>Too Big to Hang</h3><p class="sub">Find the behaviour change in seven commits</p><p class="leave"><b>You'll leave with</b> a harness that names the commits where behaviour changed</p>
+    <div class="meta"><span>⏱ 60 min</span><span>golden.py</span></div><span class="go">Open →</span></a><a class="lab d2" href="lab07.html" data-lab="lab07">
+    <span class="num">LAB 07</span><span class="note" aria-hidden="true">✓</span>
+    <h3>The Second Opinion</h3><p class="sub">When an AI reviewer is enough</p><p class="leave"><b>You'll leave with</b> a review policy that fits the hours you have and holds on a quarter it never saw</p>
+    <div class="meta"><span>⏱ 60 min</span><span>policy.py</span></div><span class="go">Open →</span></a><a class="lab d2" href="lab08.html" data-lab="lab08">
+    <span class="num">LAB 08</span><span class="note" aria-hidden="true">✓</span>
+    <h3>Sale Night</h3><p class="sub">Capstone: eight pull requests, unguided</p><p class="leave"><b>You'll leave with</b> a hammer report with your callsign on it</p>
+    <div class="meta"><span>⏱ 90 min</span><span>everything</span></div><span class="go">Open →</span></a></div>
+  <details class="toc"><summary>Day 2 agenda (09:00 to 16:00)</summary><table class="agenda"><thead><tr><th>Time</th><th>Block</th><th>Min</th></tr></thead><tbody><tr><td>09:00</td><td>Warm-up: five questions from Day 1</td><td>15</td></tr><tr><td>09:15</td><td>Talk: the package that does not exist</td><td>15</td></tr><tr class="ag-lab"><td>09:30</td><td><a href="lab05.html"><b>Lab 5 · The Paint Is Too Fresh</b></a> <span>Invented packages, lookalike names, silent options</span></td><td>55</td></tr><tr class="ag-break"><td>10:25</td><td>Break</td><td>15</td></tr><tr><td>10:40</td><td>Talk: size is a risk on its own</td><td>15</td></tr><tr class="ag-lab"><td>10:55</td><td><a href="lab06.html"><b>Lab 6 · Too Big to Hang</b></a> <span>Find the behaviour change in seven commits</span></td><td>60</td></tr><tr class="ag-break"><td>11:55</td><td>Lunch</td><td>30</td></tr><tr><td>12:25</td><td>Talk: a second opinion is not a signature</td><td>15</td></tr><tr class="ag-lab"><td>12:40</td><td><a href="lab07.html"><b>Lab 7 · The Second Opinion</b></a> <span>When an AI reviewer is enough</span></td><td>60</td></tr><tr class="ag-break"><td>13:40</td><td>Break</td><td>15</td></tr><tr><td>13:55</td><td>Talk: how Sale Night is scored</td><td>10</td></tr><tr class="ag-lab"><td>14:05</td><td><a href="lab08.html"><b>Lab 8 · Sale Night</b></a> <span>Capstone: eight pull requests, unguided</span></td><td>90</td></tr><tr><td>15:35</td><td>Hammer review: what hung, what was caught</td><td>15</td></tr><tr><td>15:50</td><td>Post-class quiz</td><td>10</td></tr></tbody><tfoot><tr><td></td><td>Class time, plus a 30-minute lunch and two 15-minute breaks</td><td>360</td></tr></tfoot></table></details>
+</section>
+
+<section class="part wide">
+  <h2>How every lab works</h2>
+  <div class="two">
+    <div class="card"><h3>Call it, prove it, hold the sale</h3>
+      <ul>
+        <li><b>First you read.</b> <code>python desk.py show 103</code> prints the ticket, Quill's description and the diff.</li>
+        <li><b>Then you prove.</b> You write a test or a short script in <code>review/</code>. Evidence is a test that fails on the pull request and passes on a correct version.</li>
+        <li><b>Then the sale runs.</b> <code>python desk.py sale 3</code> holds Friday's sale with everything you called genuine, and Finance lists the damage.</li>
+        <li><b>Then the inspection.</b> <code>python desk.py check 3</code> rejects shortcuts. Green earns a wax seal.</li>
+      </ul>
+    </div>
+    <div class="card"><h3>Good to know</h3>
+      <ul>
+        <li><b>Everything is solo</b>, on your own laptop, and works offline.</li>
+        <li><b>Sending good work back has a price too.</b> Most of what Quill sends is fine. Calling everything a forgery fails the inspection.</li>
+        <li><b>Stuck?</b> Three hints per task. After that, your instructor has a catch-up word that installs finished files.</li>
+        <li><b>New words are explained once</b>, in the step where you first need them, and in the <a href="resources.html#glossary">glossary</a>.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="part wide">
+  <h2>Before you arrive</h2>
+  <div class="two">
+    <div class="card"><h3>Ten minutes this week</h3><p>Download the lab kit and run one check on the laptop you'll use in class. <a href="setup.html">Before class</a> has the steps.</p></div>
+    <div class="card"><h3>Keep open in class</h3><p>This site, the <a href="handout.html">cheat sheet</a> and the Viewing Room. The <a href="slides/index.html">slides</a> stay online afterward.</p></div>
+  </div>
+</section>
+
+
+</main>
+<footer><span><b>Spot the Forgery</b> · Larkspur &amp; Vane, its people, its lots and its package index are fictional, created for training.</span><span>Quill's pull requests are written in advance, so every run gives the same result.</span></footer>
+<div class="stepper" hidden><span class="stepper-n"></span><span class="stepper-t"></span></div>
+<script src="assets/site.js?v=20261226c"></script>
+</body>
+</html>

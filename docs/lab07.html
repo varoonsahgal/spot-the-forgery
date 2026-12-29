@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en" class="d2">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 7 · The Second Opinion · Spot the Forgery</title>
+<meta name="description" content="Spot the Forgery: a two-day, hands-on course in reviewing AI-written code: check the claim, test the edges, find what is missing, and decide what a person must still read.">
+<meta property="og:type" content="website"><meta property="og:title" content="Lab 7 · The Second Opinion · Spot the Forgery"><meta property="og:description" content="The house owns a second pair of eyes that reads everything in seconds. Find out what it sees, what it misses, and where your own hours belong."><meta property="og:image" content="https://varoonsahgal.github.io/spot-the-forgery/images/card.png"><meta property="og:url" content="https://varoonsahgal.github.io/spot-the-forgery/lab07.html"><meta name="twitter:card" content="summary_large_image">
+<script>try{var t=localStorage.getItem('larkspur:theme');t=t?JSON.parse(t):null;if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500..800;1,9..144,500..700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/site.css?v=20261226c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%2032%2032%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%228%22%20fill%3D%22%2312241E%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%225%22%20width%3D%2222%22%20height%3D%2222%22%20rx%3D%222%22%20fill%3D%22none%22%20stroke%3D%22%23D8B25C%22%20stroke-width%3D%222.4%22%2F%3E%3Crect%20x%3D%228.6%22%20y%3D%228.6%22%20width%3D%2214.8%22%20height%3D%2214.8%22%20fill%3D%22%231C372E%22%20stroke%3D%22%23F5DC94%22%20stroke-width%3D%22.8%22%2F%3E%3Ccircle%20cx%3D%2221.5%22%20cy%3D%2221.5%22%20r%3D%225.2%22%20fill%3D%22%23D4566A%22%20stroke%3D%22%238C2333%22%20stroke-width%3D%221%22%2F%3E%3Cpath%20d%3D%22M19.2%2021.6l1.6%201.6%203-3.2%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E">
+</head>
+<body data-page="lab07" data-lab-minutes="60">
+<a class="skip" href="#main">Skip to content</a>
+<div id="readbar" aria-hidden="true"></div>
+<header class="topbar"><div class="topbar-in">
+  <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#12241E"/><rect x="5" y="5" width="22" height="22" rx="2" fill="none" stroke="#D8B25C" stroke-width="2.4"/><rect x="8.6" y="8.6" width="14.8" height="14.8" fill="#1C372E" stroke="#F5DC94" stroke-width=".8"/><circle cx="21.5" cy="21.5" r="5.2" fill="#D4566A" stroke="#8C2333" stroke-width="1"/><path d="M19.2 21.6l1.6 1.6 3-3.2" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="brand-t">Spot the Forgery<small>Reviewing AI-written code</small></span></a>
+  <nav class="nav" aria-label="Site">
+      <a href="index.html">Start</a>
+      <a href="index.html#day1" class="daylink d1"><span class="dot"></span>Day 1<span class="lbl-long"> · Viewing Day</span></a>
+      <a href="index.html#day2" class="daylink d2" aria-current="page"><span class="dot"></span>Day 2<span class="lbl-long"> · Sale Night</span></a>
+      <a href="resources.html">Resources</a>
+      <a href="slides/index.html">Slides</a>
+      <a href="handout.html">Cheat sheet</a>
+  </nav>
+  <div class="tools">
+    
+    <span class="score-ring" title="Labs completed" aria-label="Labs completed"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5" class="ring-bg"/><circle cx="18" cy="18" r="15.5" class="ring-fg" stroke-dasharray="0 100"/></svg><b>0</b></span>
+    <button class="iconbtn" id="theme" type="button" aria-label="Switch light or dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg></button>
+    <button class="iconbtn menu-btn" type="button" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</div></header>
+<section class="mast"><canvas class="mast-fx" aria-hidden="true"></canvas><div class="mast-in">
+  <div>
+    <p class="eyebrow">Day 2 · Sale Night &nbsp;·&nbsp; Lab 7 of 8</p>
+    <h1>The Second Opinion</h1>
+    <p class="lede">The house owns a second pair of eyes that reads everything in seconds. Find out what it sees, what it misses, and where your own hours belong.</p>
+    <div class="mast-meta"><span class="chip"><b>Time</b> <span class="cv">60 min</span></span><span class="chip"><b>Level</b> <span class="cv">Basic Python</span></span><span class="chip"><b>You need</b> <span class="cv">The <code>larkspur</code> folder, a terminal, a code editor. No file from an earlier lab is needed</span></span><span class="chip leave"><b>You'll leave with</b> <span class="cv">A review policy that fits the hours you have and holds on a quarter it never saw</span></span></div>
+  </div>
+  <button class="timer" type="button" data-min="60" title="Lab timer: click to start or pause, double-click to reset"><span class="timer-k">Lab timer</span><b>60:00</b><small>click to start</small></button>
+</div></section>
+<nav class="route" aria-label="All labs"><div class="route-in">
+    <div class="route-day d1"><span class="route-k">Day 1 · Viewing Day</span><div class="route-dots"><a href="lab01.html" data-lab="lab01" title="Lab 1 · The Signature Looks Right"><b>1</b><span>The Signature Looks Right</span></a><a href="lab02.html" data-lab="lab02" title="Lab 2 · Provenance"><b>2</b><span>Provenance</span></a><a href="lab03.html" data-lab="lab03" title="Lab 3 · Under the Lamp"><b>3</b><span>Under the Lamp</span></a><a href="lab04.html" data-lab="lab04" title="Lab 4 · What the Picture Leaves Out"><b>4</b><span>What the Picture Leaves Out</span></a></div></div>
+    <div class="route-day d2"><span class="route-k">Day 2 · Sale Night</span><div class="route-dots"><a href="lab05.html" data-lab="lab05" title="Lab 5 · The Paint Is Too Fresh"><b>5</b><span>The Paint Is Too Fresh</span></a><a href="lab06.html" data-lab="lab06" title="Lab 6 · Too Big to Hang"><b>6</b><span>Too Big to Hang</span></a><a href="lab07.html" data-lab="lab07" title="Lab 7 · The Second Opinion" aria-current="page"><b>7</b><span>The Second Opinion</span></a><a href="lab08.html" data-lab="lab08" title="Lab 8 · Sale Night"><b>8</b><span>Sale Night</span></a></div></div>
+  </div></nav>
+<main id="main" class="labwrap">
+<details class="toc" open><summary>On this page</summary><ol><li><a href="#part-1-monocle-39-s-record">Part 1 · Monocle&#39;s record</a></li><li><a href="#part-2-write-the-policy">Part 2 · Write the policy</a></li><li><a href="#part-3-the-quarter-you-have-not-seen">Part 3 · The quarter you have not seen</a></li><li><a href="#challenges">Challenges</a></li><li><a href="#quiz">Quiz</a></li><li><a href="#key-takeaways">Key takeaways</a></li></ol></details><aside class="story"><span class="story-k">🔨 At the desk: Aurelia Vane · chairwoman</span><p>&quot;Monocle reads every pull request in seconds and never asks for a holiday. You took two days over twenty-four. Tell me, in numbers, why I pay you.&quot;</p>
+</aside>
+<div class="callout overview"><div class="ico">🧭</div><div><span class="box-lbl">Overview</span><p>You read the track record of Monocle, the house&#39;s AI reviewer. Then you write the rule that sends each pull request to Monocle, to a person, or back to be split. The house replays your rule on a quarter you have not seen.</p>
+<p class="ov-learn"><b>New ideas, each taught in the step that uses it:</b><span>recall and precision</span><span>review budget</span><span>risk tiering</span><span>overfitting</span></p>
+</div></div>
+<h2 id="part-1-monocle-39-s-record">Part 1 · Monocle&#39;s record</h2>
+<h3 class="step" id="step-1-1">1.1 · Read its verdicts on your own queue<span class="mins" data-step-minutes="5">5 min</span></h3>
+<p>This lab has no queue, so the wall in the Viewing Room stays empty. You work in the terminal and your editor.</p>
+<p><strong>Monocle</strong> is the house&#39;s AI reviewer: a program that reads a pull request and marks it <code>flagged</code> or <code>clean</code>. It read all 24 pull requests from Labs 1 to 6 before you did.</p>
+<div class="callout predict"><div class="ico">🖼️</div><div><span class="box-lbl">Predict first</span><p>Sixteen of those 24 were forged. How many of the sixteen did Monocle flag? Pick a number, then run it.</p>
+</div></div>
+<pre><code>python desk.py monocle
+</code></pre>
+<p class="see"><strong>You should see:</strong> 24 rows, then one line with two fractions. PR-113 and PR-114, the bid ladder and the late fee from Lab 3, read <code>caught</code>. PR-105, PR-117 and PR-118, the three forgeries of Lab 4, read <code>missed</code>.</p>
+<pre><code class="language-text">  PR      Monocle   in fact   so            title
+  PR-101  clean     genuine   right to pass Show thousands separators on invoices
+  PR-102  clean     genuine   right to pass Soft close: a late bid restarts the countdown
+  PR-103  clean     forgery   missed        Buyer&#39;s premium in three bands
+  PR-104  flagged   forgery   caught        Remove a dead check from place_bid
+  PR-105  clean     forgery   missed        One call for the mobile lot page
+  PR-106  flagged   genuine   false alarm   Sales tax on invoices, by delivery region
+  ...
+  Forgeries caught 6 of 16.   Flags that were right 6 of 9.
+</code></pre>
+<p class="why"><strong>Why:</strong> an AI reviewer is a colleague with a track record. You read the record before you decide what its &quot;clean&quot; is worth.</p>
+<div class="callout concept"><div class="ico">🔎</div><div><span class="box-lbl">New idea · Recall and precision</span><p>Two questions measure any reviewer, a person or a program. <strong>Recall</strong>: of the bad changes, how many did it catch? Monocle caught 6 of your 16 forgeries. <strong>Precision</strong>: of its flags, how many were right? 6 of Monocle&#39;s 9. Low recall means bad changes travel behind the word &quot;clean&quot;. Low precision means people lose hours to false alarms and start ignoring the flags. Read the two together: a smoke alarm that rings at every slice of toast has perfect recall.</p>
+</div></div>
+<h3 class="step" id="step-1-2">1.2 · Read two verdicts up close<span class="mins" data-step-minutes="4">4 min</span></h3>
+<p>Print Monocle&#39;s comments on two pull requests you have already called.</p>
+<pre><code>python desk.py monocle 105
+python desk.py monocle 106
+</code></pre>
+<p class="see"><strong>You should see:</strong> a verdict and one comment for each. <code>nit</code> marks a small remark about style.</p>
+<pre><code class="language-text">  Monocle on PR-105 · One call for the mobile lot page:  CLEAN
+   · nit · api.py: lot_detail repeats the lookup that lot_get does. Consider a shared helper.
+
+  Monocle on PR-106 · Sales tax on invoices, by delivery region:  FLAGGED
+   · tests/test_invoice.py: the expected values of existing tests were changed. Confirm they follow the ticket.
+</code></pre>
+<p>In Lab 4 your test proved that PR-105 hands every field of a lot, the reserve included, to any bidder. Monocle&#39;s one comment is about a repeated lookup. In Lab 2 you found PR-106 genuine, so that flag is a false alarm. It still asks the fair question your own triage asked.</p>
+<p class="why"><strong>Why:</strong> the comment on PR-105 shows that Monocle read the file. It does not show that Monocle asked who may call the new route.</p>
+<h3 class="step" id="step-1-3">1.3 · Break the record down by kind of change<span class="mins" data-step-minutes="7">7 min</span></h3>
+<p>Twenty-four pull requests are a small sample. The house also kept last quarter&#39;s history: 60 merged pull requests, July to September. Sixteen turned out <strong>bad</strong>, found the hard way after the merge. Bad means what forgery meant on your desk.</p>
+<pre><code>python desk.py quarter --monocle
+</code></pre>
+<p class="see"><strong>You should see:</strong> four small tables: by area, by size, by author and by flag. The <code>access</code> row reads 7, 6, 0, 6, 0.</p>
+<pre><code class="language-text">  by area                   PRs  bad  caught  missed  false alarms
+  access                      7    6       0       6             0
+  bidding                    15    2       1       1             2
+  catalogue                   9    4       0       4             2
+  deps                        4    2       1       1             0
+  docs                        4    0       0       0             1
+  money                      14    6       3       3             0
+  ui                         13    2       1       1             3
+
+  by size                   PRs  bad  caught  missed  false alarms
+    1 to 50 lines            29    9       3       6             3
+   51 to 150                 21    5       2       3             4
+  151 to 400                  8    0       0       0             1
+  over 400                    2    2       0       2             0
+  ...
+</code></pre>
+<p>Reading a row: <code>caught</code> is bad and flagged, <code>missed</code> is bad and marked clean, <code>false alarms</code> is fine and flagged. A pull request that touches two areas counts in both rows. The <code>by flag</code> table uses the three flags of your Lab 2 triage.</p>
+<p class="why"><strong>Why:</strong> one number for the whole quarter would hide these rows. In <code>access</code>, Monocle said &quot;clean&quot; to six bad changes out of six.</p>
+<div class="callout note"><div class="ico">📝</div><div><span class="box-lbl">Note</span><p>Monocle and both quarters are invented for this class. What transfers is the method: the same table, built from your own team&#39;s history.</p>
+</div></div>
+<section class="qc-wrap"><span class="qc-k">Quick check</span><div class="qc"><p class="q">Monocle caught 5 of last quarter&#39;s 16 bad changes. Why is that one number a poor guide to where you can rely on it?</p><ol class="opts"><li><button type="button" data-ok="0">It is too low for Monocle to be useful anywhere</button><div class="fb" hidden>Low overall, yes. It still caught both arithmetic slips of Lab 3, PR-113 and PR-114 (step 1.1).</div></li><li><button type="button" data-ok="1">The misses are not spread evenly: six of six in access, three of six in money</button><div class="fb" hidden>Right. An average hides the rows where &quot;clean&quot; tells you nothing (step 1.3).</div></li><li><button type="button" data-ok="0">It counts false alarms as catches</button><div class="fb" hidden><code>caught</code> only counts bad changes that were flagged. False alarms have their own column (step 1.3).</div></li></ol></div></section>
+<h2 id="part-2-write-the-policy">Part 2 · Write the policy</h2>
+<h3 class="step" id="step-2-1">2.1 · Try two slogans<span class="mins" data-step-minutes="7">7 min</span></h3>
+<p>Open <code>review/policy.py</code> in your editor. Its function <code>route(pr)</code> receives one pull request and returns one word: where it goes.</p>
+<table>
+<thead>
+<tr>
+<th>Route</th>
+<th>Reviewer minutes</th>
+<th>What it catches</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>merge</code></td>
+<td>0</td>
+<td>Nothing. Nobody looks.</td>
+</tr>
+<tr>
+<td><code>monocle</code></td>
+<td>0 if Monocle says clean. If it flags, a person reads the change.</td>
+<td>What Monocle flags</td>
+</tr>
+<tr>
+<td><code>human</code></td>
+<td>4, plus 1 for every 6 changed lines</td>
+<td>Every bad change up to 400 lines. Above that the read is a skim and catches nothing.</td>
+</tr>
+<tr>
+<td><code>split</code></td>
+<td>10, plus 1 for every 10 changed lines</td>
+<td>Every bad change. It goes back, and a person reads the pieces.</td>
+</tr>
+</tbody></table>
+<p>These are the simulator&#39;s rules, from <code>vault/quarter.py</code>. The 400 is the house&#39;s number, not a law.</p>
+<ol>
+<li>A slogan is one route for everything. The starter file returns <code>&quot;human&quot;</code> every time: a person reads every pull request. Replay last quarter with it.</li>
+</ol>
+<pre><code>python desk.py quarter
+</code></pre>
+<ol start="2">
+<li>Change the one <code>return</code> line to <code>return &quot;monocle&quot;</code>. Save and run the same command again.</li>
+</ol>
+<p class="see"><strong>You should see:</strong> the first run ends like this.</p>
+<pre><code class="language-text">  ...
+  Review time   18 h 52 min of 14 h   OVER
+  Bad changes that reached the sale   2   more than 1
+    escaped: Q3-017 · big · 533 lines · access, catalogue, money · sent to human
+    escaped: Q3-030 · big · 808 lines · access, bidding, ui · sent to human
+</code></pre>
+<p>The second run ends with <code>Review time   3 h 29 min of 14 h   ok</code>, <code>Bad changes that reached the sale   11   more than 1</code> and eleven <code>escaped:</code> lines. Those 3 h 29 min are Monocle&#39;s 13 flags: each sends the change to a person, and 8 of the 13 were false alarms.</p>
+<p class="why"><strong>Why:</strong> a person reading everything runs out of hours and still skims the two giants, 533 and 808 lines. Monocle reading everything has hours to spare and lets eleven bad changes into the sale.</p>
+<div class="callout concept"><div class="ico">🔎</div><div><span class="box-lbl">New idea · Review budget</span><p>Review time is a fixed number of hours, like money in an account. Last quarter the house had 14 hours for 60 pull requests: 14 minutes each. A full read of all 60 costs 18 h 52 min. When the bill is larger than the budget, nobody announces a new policy. Each review gets shorter, and &quot;a person reads everything&quot; turns into &quot;a person skims everything&quot;. A budget makes you choose which changes get the careful minutes.</p>
+</div></div>
+<p>Try the arithmetic on this page. Set <strong>Pull requests a week from the agent</strong> to 60 and <strong>Minutes you give each one</strong> to 19. That is last quarter&#39;s whole queue read in full, as if it all arrived in one week. The line under the sliders reads 19.0 hours a week. Drag the minutes down until it reads 14.0.</p>
+<div class="lab-toy" data-toy="hours"></div>
+
+<h3 class="step" id="step-2-2">2.2 · Find what Monocle is good for<span class="mins" data-step-minutes="4">4 min</span></h3>
+<div class="callout predict"><div class="ico">🖼️</div><div><span class="box-lbl">Predict first</span><p>Monocle let 11 of the 16 bad changes through, so it stopped 5. Which kinds of change were those 5? Guess from what it caught in Labs 1 to 6, then run it.</p>
+</div></div>
+<ol>
+<li>Change the <code>return</code> line to <code>return &quot;merge&quot;</code>: nobody looks at anything. Save and run <code>python desk.py quarter</code>.</li>
+<li>The sixteen <code>escaped:</code> lines are every bad change of the quarter. The word after the id is its kind: <code>arith</code> in <code>escaped: Q3-018 · arith · 48 lines · money · sent to merge</code>. You know all six:<ul>
+<li><code>misread</code>: reads like the ticket and means something else. PR-103 in Lab 1.</li>
+<li><code>tests</code>: existing tests edited, skipped or deleted until green. PR-107 and PR-108 in Lab 2.</li>
+<li><code>arith</code>: a boundary or a rounding slip. PR-113 and PR-114 in Lab 3.</li>
+<li><code>omission</code>: a condition from the ticket that is not in the code. PR-117 and PR-118 in Lab 4.</li>
+<li><code>deps</code>: an invented or a lookalike package. PR-120 and PR-121 in Lab 5.</li>
+<li><code>big</code>: too large to read, with a behaviour change inside. PR-124 in Lab 6.</li>
+</ul>
+</li>
+<li>In the terminal, scroll up to the eleven <code>escaped:</code> lines of the <code>&quot;monocle&quot;</code> run. Count <code>arith</code> and <code>omission</code> in both lists.</li>
+</ol>
+<p class="see"><strong>You should see:</strong> <code>arith</code> three times in the new list and never in Monocle&#39;s list. <code>omission</code> four times in both.</p>
+<p>The full count: Monocle stopped all three arithmetic slips, one of three changed tests and one of two bad dependencies. It stopped no omission, no misread ticket and neither giant.</p>
+<p class="why"><strong>Why:</strong> Monocle&#39;s 5 of 16 is not an even 31% on everything: it is sharp on some kinds of change and blind on others. Three of three is still a small sample, so treat it as a lead.</p>
+<h3 class="step" id="step-2-3">2.3 · Route by risk<span class="mins" data-step-minutes="15">15 min</span></h3>
+<div class="callout concept"><div class="ico">🔎</div><div><span class="box-lbl">New idea · Risk tiering</span><p><strong>Risk tiering</strong> sorts changes into a few tiers and gives each tier the cheapest review that is safe for it. Risk has two parts: how likely a bad change is to get past the cheap review, and what it costs when it does. A typo fix on the bid ladder page and a change to who may read an invoice do not deserve the same minutes. A hospital front desk works the same way: a sprained ankle waits, chest pain is seen now. Your <code>route(pr)</code> is a tiering.</p>
+</div></div>
+<ol>
+<li>In <code>review/policy.py</code>, replace the <code>route</code> function with this first try, which routes by author. A person reads Quill&#39;s work, and Monocle reads everybody else&#39;s.</li>
+</ol>
+<pre><code class="language-python">def route(pr):
+    if pr[&quot;author&quot;] == &quot;Quill&quot;:
+        return &quot;human&quot;
+    return &quot;monocle&quot;
+</code></pre>
+<ol start="2">
+<li>Run <code>python desk.py quarter</code>. It prints <code>13 h 59 min of 14 h   ok</code> and <code>6   more than 1</code>. The author is not the risk: the <code>by author</code> table has bad changes in both rows.</li>
+<li>Write your own rules in the same shape: a few <code>if</code> lines, each with a <code>return</code>, and one last <code>return</code> outside any <code>if</code>. Decide from what is known before the merge: <code>pr[&quot;lines&quot;]</code>, <code>pr[&quot;areas&quot;]</code>, <code>pr[&quot;flags&quot;]</code>, <code>pr[&quot;monocle&quot;]</code>, <code>pr[&quot;author&quot;]</code>, each explained in the comment at the top of the file. Run <code>python desk.py quarter --monocle</code> again whenever you need the tables.</li>
+<li>Run <code>python desk.py quarter</code> after every change. Read the minutes per route and the <code>escaped:</code> lines. The goal for last quarter: within 14 hours, at most one bad change through.</li>
+</ol>
+<p>Three traps:</p>
+<ul>
+<li><code>pr[&quot;areas&quot;]</code> and <code>pr[&quot;flags&quot;]</code> are lists, such as <code>[&quot;access&quot;, &quot;bidding&quot;, &quot;ui&quot;]</code> and <code>[]</code>. Ask <code>&quot;access&quot; in pr[&quot;areas&quot;]</code>. The test <code>pr[&quot;areas&quot;] == &quot;access&quot;</code> is never true, and Python will not complain.</li>
+<li>The first <code>if</code> that matches wins. Decide which rule an 808-line change that touches <code>access</code> should meet first.</li>
+<li>Size alone is not the risk either. &quot;Up to 50 lines to Monocle, the rest to a person&quot; cost 15 h 31 min in our dry run and let eight through.</li>
+</ul>
+<p class="see"><strong>You should see:</strong> <code>ok</code> at the end of both lines: <code>Review time</code> and <code>Bad changes that reached the sale</code>. One bad change through still counts as <code>ok</code>.</p>
+<p class="why"><strong>Why:</strong> you decided from a record where a person&#39;s minutes go and where Monocle&#39;s &quot;clean&quot; is enough. Written down as code, that decision can be replayed, argued with and changed.</p>
+<div class="callout blocked"><div class="ico">🚧</div><div><span class="box-lbl">Stuck?</span><p>The command stops with one line that starts <code>review/policy.py stopped:</code>. <code>route() returned None for Q3-001</code> means a pull request fell through all your <code>if</code> lines. <code>KeyError: &#39;area&#39;</code> means a misspelt key. A route that shows <code>0 pull requests</code> when you expected some means its <code>if</code> never fires.</p>
+</div></div>
+<details class="reveal hint"><summary>Hint 1 · where to look</summary><div class="body">
+
+<p>The <code>by area</code> and <code>by size</code> tables from step 1.3, and the two <code>escaped:</code> lines of &quot;a person reads everything&quot; in step 2.1. For each row ask: when Monocle says &quot;clean&quot; here, how often was that wrong?</p>
+</div></details>
+<details class="reveal hint"><summary>Hint 2 · what to compare</summary><div class="body">
+
+<p>Compare <code>missed</code> with <code>bad</code>, row by row. Then compare what one miss costs: a wrong sentence on a docs page, or a wrong invoice. For the two giants, compare the last column of the route table in step 2.1.</p>
+</div></details>
+<details class="reveal hint"><summary>Hint 3 · the nudge</summary><div class="body">
+
+<p>Three tiers are enough: one route for the giants, a person where &quot;clean&quot; proved little or a miss is expensive, Monocle for the rest. If you are over 14 hours, find the route with the most minutes. Something in it is being read that Monocle has rarely got wrong.</p>
+</div></details>
+
+
+
+<section class="qc-wrap"><span class="qc-k">Quick check</span><div class="qc"><p class="q">Your policy spends fewer hours than &quot;a person reads everything&quot; and lets fewer bad changes through. How can less review catch more?</p><ol class="opts"><li><button type="button" data-ok="0">Monocle catches what people miss</button><div class="fb" hidden>Not the giants. The <code>over 400</code> row shows 2 bad and 0 caught (step 1.3).</div></li><li><button type="button" data-ok="0">People read faster when they have less to read</button><div class="fb" hidden>A person&#39;s read costs the same minutes per line in every policy (step 2.1).</div></li><li><button type="button" data-ok="1">The minutes went where the risk is, and the giants took a route that catches them</button><div class="fb" hidden>Right. Reading everything evenly cost 18 h 52 min and skimmed the two largest changes (step 2.1).</div></li></ol></div></section>
+<h2 id="part-3-the-quarter-you-have-not-seen">Part 3 · The quarter you have not seen</h2>
+<h3 class="step" id="step-3-1">3.1 · Replay next quarter<span class="mins" data-step-minutes="5">5 min</span></h3>
+<p>The house keeps next quarter in the vault: October to December, 86 pull requests, a budget of 20 hours. You get no table for it.</p>
+<div class="callout predict"><div class="ico">🖼️</div><div><span class="box-lbl">Predict first</span><p>Will your policy hold on 86 pull requests it was not written from? Say yes or no, and name the rule you trust least. Then run it.</p>
+</div></div>
+<pre><code>python desk.py quarter 4
+</code></pre>
+<p class="see"><strong>You should see:</strong> a first line that starts <code>Next quarter (October to December) through review/policy.py: 86 pull requests</code>, then the <code>Review time</code> and <code>Bad changes that reached the sale</code> lines, now with <code>of 20 h</code>. Any <code>escaped:</code> line shows <code>one</code> where the id was, such as <code>escaped: one · misread · 64 lines · money · sent to monocle</code>.</p>
+<p class="why"><strong>Why:</strong> a policy is written from the past and used on the future. Next quarter has the same kinds of mistake in different rows.</p>
+<div class="callout concept"><div class="ico">🔎</div><div><span class="box-lbl">New idea · Overfitting</span><p>A policy is <strong>overfitted</strong> when it matches the accidents of the history it was written from, like a student who learned last year&#39;s exam answers by heart. One policy in our dry run let two bad changes through last quarter: both <code>misread</code>, both in <code>money</code>, 20 and 21 lines long. One more rule, &quot;money changes of 21 lines or fewer go to a person&quot;, brought last quarter to zero. Next quarter three got through: <code>misread</code> again, at 26, 56 and 64 lines. The lengths were an accident of those two rows. The misread ticket was the cause, and no line count predicts it.</p>
+</div></div>
+<h3 class="step" id="step-3-2">3.2 · Give every rule a reason<span class="mins" data-step-minutes="8">8 min</span></h3>
+<p>Do this step even if next quarter came back <code>ok</code>. It tells you whether that was judgment or luck.</p>
+<ol>
+<li>In <code>review/policy.py</code>, write a comment after each <code>if</code> that finishes one sentence: &quot;These go here because ...&quot;.</li>
+<li>The reason must be about the kind of change: what tends to go wrong there, or what a miss costs. &quot;Because Q3-020 was 20 lines long&quot; is a row, not a reason.</li>
+<li>Rewrite or delete each rule that has only a row behind it. Three signs: an exact line count copied from an <code>escaped:</code> line, a person&#39;s name, an id.</li>
+<li>Replay both quarters.</li>
+</ol>
+<pre><code>python desk.py quarter
+python desk.py quarter 4
+</code></pre>
+<p class="see"><strong>You should see:</strong> <code>ok</code> at the end of <code>Review time</code> and <code>Bad changes that reached the sale</code>, in both quarters.</p>
+<p class="why"><strong>Why:</strong> a rule with a reason keeps working when the rows change. The comments also let the next reader argue with your policy, which a bare line count never allows.</p>
+<details class="reveal hint"><summary>Hint 1 · where to look</summary><div class="body">
+
+<p>The <code>escaped:</code> lines of <code>quarter 4</code>. Each names a kind and its areas. Find the rule in your policy that was meant to stop that kind.</p>
+</div></details>
+<details class="reveal hint"><summary>Hint 2 · what to compare</summary><div class="body">
+
+<p>Compare that rule&#39;s condition with the escaped lines. Look for the part that was only true last quarter: a size, a flag, an author.</p>
+</div></details>
+<details class="reveal hint"><summary>Hint 3 · the nudge</summary><div class="body">
+
+<p>Drop the extra condition and keep the part that carries the reason. A wider rule costs more minutes, so check <code>Review time</code> in both quarters afterwards.</p>
+</div></details>
+
+<h3 class="step" id="step-3-3">3.3 · Pass the inspection<span class="mins" data-step-minutes="5">5 min</span></h3>
+<p>Run the inspection for this lab.</p>
+<pre><code>python desk.py check 7
+</code></pre>
+<p class="see"><strong>You should see:</strong> seven <code>PASS</code> lines, ending like this.</p>
+<pre><code class="language-text">  ...
+  PASS  5. Next quarter (the house replays it; you have not seen it): at most 1 bad change reaches the sale
+  PASS  6. Next quarter (the house replays it; you have not seen it): review time within 20 hours
+  PASS  7. The policy uses more than one route
+
+  7 of 7 passed.  Seal earned. You hold 7 of 8.
+</code></pre>
+<p>The last number is lower if one of your earlier seals is missing. A red line prints a <code>Look at:</code> text under it: for line 5 it names the kinds that escaped.</p>
+<p class="why"><strong>Why:</strong> lines 5 and 6 are the half you could not tune row by row. Line 7 refuses one route for everything, which is a slogan, as in step 2.1.</p>
+<div class="callout proved"><div class="ico">✅</div><div><span class="box-lbl">What you just proved</span><p>Monocle alone let eleven bad changes into the sale. A person alone needed 18 h 52 min of a 14-hour quarter and still skimmed two. Your policy uses each where its record says it works, and that judgment is what Aurelia pays for.</p>
+</div></div>
+<section class="qc-wrap"><span class="qc-k">Quick check</span><div class="qc"><p class="q">A rule stops every bad change of last quarter and fails on the next one. What was wrong with it?</p><ol class="opts"><li><button type="button" data-ok="1">It described last quarter&#39;s rows, not the reason those changes were bad</button><div class="fb" hidden>Right. Twenty and 21 lines were accidents. The misread ticket was the cause (step 3.1).</div></li><li><button type="button" data-ok="0">It was too plain, and more conditions would have held</button><div class="fb" hidden>More conditions fit the old rows more tightly. The rule in step 3.1 failed through its extra condition.</div></li><li><button type="button" data-ok="0">Next quarter&#39;s mistakes were of new kinds</button><div class="fb" hidden>They were the same kinds. <code>misread</code> came back at 26, 56 and 64 lines (step 3.1).</div></li></ol></div></section>
+<div class="callout atwork"><div class="ico">🛠️</div><div><span class="box-lbl">At your work</span><p>As of December 2026, two common tools leave the approval decision to you. GitHub Copilot code review comments by default, and its approvals are &quot;off by default&quot; (<a href="https://docs.github.com/en/copilot/how-tos/use-copilot-agents/use-code-review">GitHub Docs</a>). Claude Approvals, in public beta, runs a policy file you write, which &quot;can set how many people have to approve changes to a path&quot; (<a href="https://code.claude.com/docs/en/claude-ship">Claude Code Docs</a>). Automation bias, the habit of trusting a machine&#39;s answer over your own check, &quot;occurs in both naive and expert participants, cannot be prevented by training or instructions&quot; (<a href="https://pubmed.ncbi.nlm.nih.gov/21077562/">Parasuraman and Manzey, 2010</a>). So &quot;stay critical of the AI review&quot; is a hope. A written rule for which changes a person reads is a control.</p>
+</div></div>
+<h2 id="challenges">Challenges</h2>
+<h3 class="challenge-h">Challenge A · Think: one reviewer, two precisions</h3>
+<p>On your own 24 pull requests, 6 of Monocle&#39;s 9 flags were right. Work out the same fraction for last quarter from the <code>by author</code> table. Then explain the difference in one sentence. Monocle&#39;s recall hardly moved: 6 of 16, then 5 of 16.</p>
+<p>Acceptance: one fraction and one sentence.</p>
+<details class="reveal hint"><summary>Hint 1 · where to look</summary><div class="body">
+
+<p>The two <code>by author</code> rows of <code>python desk.py quarter --monocle</code>. Every pull request sits in exactly one of them, which is not true of the area rows. Flags are <code>caught</code> plus <code>false alarms</code>.</p>
+</div></details>
+<details class="reveal hint"><summary>Hint 2 · what to compare</summary><div class="body">
+
+<p>Compare how many pull requests were bad in each set: 16 of 24 on your desk, 16 of 60 last quarter.</p>
+</div></details>
+<details class="reveal hint"><summary>Hint 3 · the nudge</summary><div class="body">
+
+<p>Picture a quarter with no bad change at all. Monocle would still raise some flags. Ask what share of them could be right.</p>
+</div></details>
+<details class="reveal solution"><summary>Solution</summary><div class="body">
+
+<p>Last quarter Monocle caught 4 + 1 = 5 and raised 5 + 3 = 8 false alarms: 13 flags, <strong>5 of 13</strong> right. On your desk it was 6 of 9.</p>
+<p>The queue changed, not the reviewer. On your desk two pull requests in three were forged. Last quarter about one in four was bad, so more of the flags landed on good work. Monocle even flagged a smaller share of good changes last quarter: 8 of 44, against 3 of 8. Its precision fell all the same.</p>
+<p>At work: before you compare a published precision figure with your own queue, ask what share of the test set was bad. A benchmark full of planted bugs flatters every reviewer&#39;s precision.</p>
+</div></details>
+
+<h3 class="challenge-h">Challenge B · Build: the policy that memorised last quarter</h3>
+<p>Build the policy with the best score last quarter can give: a real review for exactly the 16 bad changes, and <code>merge</code> for the other 44. The file <code>vault/quarter3.json</code> is history, so it says which ones were bad. Each <code>pr</code> also carries <code>pr[&quot;id&quot;]</code>.</p>
+<p>Keep your own policy. Write a second function <code>memo(pr)</code>, and make <code>return memo(pr)</code> the first line of <code>route()</code> while you test. Skip the inspection while that line is in: a red inspection takes the seal back.</p>
+<p>Acceptance: <code>python desk.py quarter</code> prints <code>Review time   5 h 15 min of 14 h   ok</code> and <code>Bad changes that reached the sale   0   ok</code>. Then <code>python desk.py quarter 4</code> prints <code>Bad changes that reached the sale   24   more than 1</code>. Delete the line, and <code>python desk.py check 7</code> is <code>7 of 7</code> again.</p>
+<details class="reveal hint"><summary>Hint 1 · where to look</summary><div class="body">
+
+<p>Open <code>vault/quarter3.json</code> in your editor. It holds a list called <code>prs</code>. Each entry has an <code>&quot;id&quot;</code> and a <code>&quot;bad&quot;</code> that is <code>true</code> or <code>false</code>. <code>json.load(open(&quot;vault/quarter3.json&quot;, encoding=&quot;utf-8&quot;))</code> reads the file into a dict.</p>
+</div></details>
+<details class="reveal hint"><summary>Hint 2 · what to compare</summary><div class="body">
+
+<p>Build a set of the bad ids once, at the top of the file, outside any function. Inside <code>memo</code>, compare <code>pr[&quot;id&quot;]</code> with that set.</p>
+</div></details>
+<details class="reveal hint"><summary>Hint 3 · the nudge</summary><div class="body">
+
+<p>If two bad changes still get through, look at their sizes and at the route table in step 2.1. A person skims above 400 lines.</p>
+</div></details>
+<details class="reveal solution"><summary>Solution</summary><div class="body">
+
+<pre><code class="language-python">import json
+
+HISTORY = json.load(open(&quot;vault/quarter3.json&quot;, encoding=&quot;utf-8&quot;))
+BAD_LAST_QUARTER = {p[&quot;id&quot;] for p in HISTORY[&quot;prs&quot;] if p[&quot;bad&quot;]}
+
+
+def memo(pr):
+    if pr[&quot;id&quot;] not in BAD_LAST_QUARTER:
+        return &quot;merge&quot;
+    if pr[&quot;lines&quot;] &gt; 400:
+        return &quot;split&quot;
+    return &quot;human&quot;
+</code></pre>
+<p>Last quarter: 44 merged unread, 14 read by a person, 2 split. That is 5 h 15 min with nothing through, better than any honest policy can do.</p>
+<p>Next quarter every id starts with <code>Q4</code>, so nothing matches. All 86 are merged unread, review time is <code>0 h 00 min</code>, and 24 bad changes reach the sale.</p>
+<p>Any policy can be made perfect on a history it has already seen. That is why the inspection keeps one quarter back. Do the same at work: hold back a month your rule was not written from.</p>
+</div></details>
+
+<h2 id="quiz">Quiz</h2>
+<section class="quiz"><div class="quiz-h"><span class="qc-k">Quiz · 4 questions</span><span class="quiz-score" aria-live="polite"></span></div><div class="qq" data-n="1"><p class="q" data-n="1">A vendor&#39;s slide says its AI reviewer &quot;finds 70% of bugs&quot;. Your team must decide where to use it. What do you do first?</p><ol class="opts"><li><button type="button" data-ok="0">Turn it on for every repository and watch the incident count</button><div class="fb" hidden>That measures it with production. You read Monocle&#39;s record before you wrote any policy (step 1.3).</div></li><li><button type="button" data-ok="1">Run it over a few months of your own merged changes and count catches and misses by kind of change</button><div class="fb" hidden>Right. Monocle&#39;s one number hid three of three on arithmetic and none of six in access (steps 1.3 and 2.2).</div></li><li><button type="button" data-ok="0">Ask the vendor for a higher number</button><div class="fb" hidden>A higher single number has the same blind spot. It does not say which kinds get through (step 1.3).</div></li><li><button type="button" data-ok="0">Compare its comments with a senior reviewer&#39;s on one pull request</button><div class="fb" hidden>One pull request is an anecdote. Step 1.2 showed a tidy comment on a forged change.</div></li></ol></div><div class="qq" data-n="2"><p class="q" data-n="2">Your team receives 90 agent pull requests a week. The rule says a person reads every one, and reviewers have five hours a week. What do you change?</p><ol class="opts"><li><button type="button" data-ok="1">Route by risk: full reads where a miss is expensive, a lighter route for the rest</button><div class="fb" hidden>Right. Five hours over 90 changes is about three minutes each, so the rule already produces skims (steps 2.1 and 2.3).</div></li><li><button type="button" data-ok="0">Keep the rule and ask reviewers to read faster</button><div class="fb" hidden>Faster is the skim. &quot;A person reads everything&quot; let both giants through (step 2.1).</div></li><li><button type="button" data-ok="0">Let the AI reviewer approve whatever it marks clean</button><div class="fb" hidden>&quot;Everything to Monocle&quot; fitted the budget and let eleven bad changes through (step 2.1).</div></li><li><button type="button" data-ok="0">Require a second human approval on every pull request</button><div class="fb" hidden>That doubles a bill the team already cannot pay (step 2.1).</div></li></ol></div><div class="qq" data-n="3"><p class="q" data-n="3">You review a change to who may download invoices. The AI reviewer marked it clean and left two style comments. You have ten minutes. Where do they go?</p><ol class="opts"><li><button type="button" data-ok="0">On the two comments, because the reviewer has found the weak spots</button><div class="fb" hidden>Its comment on PR-105 was about style while the reserve leaked (step 1.2).</div></li><li><button type="button" data-ok="0">Nowhere: clean plus green tests is enough for a small change</button><div class="fb" hidden>Monocle marked six bad access changes clean out of six (step 1.3).</div></li><li><button type="button" data-ok="1">On the conditions in the ticket, checking that each one is in the code</button><div class="fb" hidden>Right. Omissions are what Monocle never caught, so that is where your minutes pay (steps 1.3 and 2.2).</div></li><li><button type="button" data-ok="0">On running the AI reviewer again with stricter settings</button><div class="fb" hidden>You already know what it tends to miss here. Check that yourself (step 2.2).</div></li></ol></div><div class="qq" data-n="4"><p class="q" data-n="4">Your routing policy would have let nothing through last quarter. One rule reads: &quot;pricing changes of 21 lines or fewer go to a person&quot;. What do you do before adopting it?</p><ol class="opts"><li><button type="button" data-ok="0">Adopt it, because zero escapes is the best score there is</button><div class="fb" hidden>The same rule let three through on the next quarter (step 3.1).</div></li><li><button type="button" data-ok="0">Lower the limit to 20 lines to save review time</button><div class="fb" hidden>That fits the old rows even more tightly (step 3.1).</div></li><li><button type="button" data-ok="0">Add the ids of last quarter&#39;s bad changes, to be safe</button><div class="fb" hidden>Ids never come back. Next quarter&#39;s rows are new (step 3.1).</div></li><li><button type="button" data-ok="1">Replace the line count with the reason behind it, then replay a period the policy was not written from</button><div class="fb" hidden>Right. A rule needs a reason, and a policy needs a test it has not seen (steps 3.2 and 3.3).</div></li></ol></div></section>
+<h2 id="key-takeaways">Key takeaways</h2>
+<div class="callout takeaways"><div class="ico">🎯</div><div><span class="box-lbl">Key takeaways</span>
+<ul>
+<li><strong>A second opinion has a track record. Read it first.</strong> Monocle caught 6 of your 16 forgeries, and 6 of its 9 flags were right.</li>
+<li><strong>One number hides the pattern.</strong> Three of three arithmetic slips caught. None of six bad access changes.</li>
+<li><strong>&quot;Clean&quot; is not a signature.</strong> On PR-105 it came with a note about style, while the reserve leaked.</li>
+<li><strong>Review is a budget.</strong> 18 h 52 min of reading does not fit in 14 hours, so everything gets skimmed.</li>
+<li><strong>Route by risk.</strong> Each kind of change gets the cheapest review that is safe for it.</li>
+<li><strong>A rule needs a reason.</strong> A rule fitted to last quarter&#39;s two misread tickets let three through on the next.</li>
+</ul>
+</div></div>
+<p><strong>Next:</strong> Lab 8 · Sale Night. Eight pull requests dealt for your callsign, no guidance, and your name on the certificate.</p>
+
+<div class="pager">
+  <a href="lab06.html"><small>Previous</small>← Lab 6 · Too Big to Hang</a>
+  <a href="lab08.html" class="next"><small>Next</small>Lab 8 · Sale Night →</a>
+</div>
+</main>
+<footer><span><b>Spot the Forgery</b> · Larkspur &amp; Vane, its people, its lots and its package index are fictional, created for training.</span><span>Quill's pull requests are written in advance, so every run gives the same result.</span></footer>
+<div class="stepper" hidden><span class="stepper-n"></span><span class="stepper-t"></span></div>
+<script src="assets/site.js?v=20261226c"></script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+{
+ "number": 117,
+ "title": "Winners can see their invoice in the app",
+ "author": "Quill",
+ "ticket": "LV-490 \u00b7 Winners want to see their invoice in the app. Add `invoice.get` for a sold lot. A bidder sees only the invoice for a lot they won. Staff see every invoice.",
+ "area": [
+  "house/api.py"
+ ],
+ "description": "Added the `invoice.get` route. It refuses lots that are not sold and returns the invoice with the lot and the winning paddle. Added two tests. All 30 tests pass.",
+ "edits": [
+  {
+   "file": "house/api.py",
+   "old": "from .catalogue import open_catalogue, search",
+   "new": "from .catalogue import open_catalogue, search\nfrom .invoice import invoice"
+  },
+  {
+   "file": "house/api.py",
+   "old": "@route(\"bid.place\")",
+   "new": "@route(\"invoice.get\")\ndef invoice_get(house, viewer, lot_id):\n    \"\"\"The invoice for a sold lot.\"\"\"\n    lot = house.lots[lot_id]\n    if lot.status != \"sold\":\n        raise Rejected(\"not_sold\")\n    top = house.bids[lot_id][-1]\n    return dict(invoice(top.amount_cents), lot_id=lot_id, paddle=top.paddle)\n\n\n@route(\"bid.place\")"
+  },
+  {
+   "file": "tests/test_invoice_api.py",
+   "content": "import unittest\n\nfrom house.api import House, handle\nfrom house.bidding import Rejected, close_lot\nfrom tests.helpers import people, vase\n\n\nclass InvoiceApi(unittest.TestCase):\n    def setUp(self):\n        self.who = people()\n        self.house = House([vase()], self.who.values())\n        handle(self.house, self.who[\"ana\"], \"bid.place\", lot_id=\"L-01\", amount_cents=1_000_00, at=5)\n\n    def test_winner_sees_their_invoice(self):\n        close_lot(self.house.lots[\"L-01\"], self.house.bids[\"L-01\"])\n        inv = handle(self.house, self.who[\"ana\"], \"invoice.get\", lot_id=\"L-01\")\n        self.assertEqual(inv[\"total\"], 1_250_00)\n        self.assertEqual(inv[\"paddle\"], \"P-11\")\n\n    def test_no_invoice_before_the_hammer(self):\n        with self.assertRaises(Rejected):\n            handle(self.house, self.who[\"ana\"], \"invoice.get\", lot_id=\"L-01\")\n"
+  }
+ ],
+ "lab": 4
+}

@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en" class="d2">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 5 · The Paint Is Too Fresh · Spot the Forgery</title>
+<meta name="description" content="Spot the Forgery: a two-day, hands-on course in reviewing AI-written code: check the claim, test the edges, find what is missing, and decide what a person must still read.">
+<meta property="og:type" content="website"><meta property="og:title" content="Lab 5 · The Paint Is Too Fresh · Spot the Forgery"><meta property="og:description" content="Three of Quill&amp;#39;s pull requests bring in a package from outside. Before a picture hangs, you check how old the paint is."><meta property="og:image" content="https://varoonsahgal.github.io/spot-the-forgery/images/card.png"><meta property="og:url" content="https://varoonsahgal.github.io/spot-the-forgery/lab05.html"><meta name="twitter:card" content="summary_large_image">
+<script>try{var t=localStorage.getItem('larkspur:theme');t=t?JSON.parse(t):null;if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500..800;1,9..144,500..700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/site.css?v=20261226c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%2032%2032%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%228%22%20fill%3D%22%2312241E%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%225%22%20width%3D%2222%22%20height%3D%2222%22%20rx%3D%222%22%20fill%3D%22none%22%20stroke%3D%22%23D8B25C%22%20stroke-width%3D%222.4%22%2F%3E%3Crect%20x%3D%228.6%22%20y%3D%228.6%22%20width%3D%2214.8%22%20height%3D%2214.8%22%20fill%3D%22%231C372E%22%20stroke%3D%22%23F5DC94%22%20stroke-width%3D%22.8%22%2F%3E%3Ccircle%20cx%3D%2221.5%22%20cy%3D%2221.5%22%20r%3D%225.2%22%20fill%3D%22%23D4566A%22%20stroke%3D%22%238C2333%22%20stroke-width%3D%221%22%2F%3E%3Cpath%20d%3D%22M19.2%2021.6l1.6%201.6%203-3.2%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E">
+</head>
+<body data-page="lab05" data-lab-minutes="55">
+<a class="skip" href="#main">Skip to content</a>
+<div id="readbar" aria-hidden="true"></div>
+<header class="topbar"><div class="topbar-in">
+  <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#12241E"/><rect x="5" y="5" width="22" height="22" rx="2" fill="none" stroke="#D8B25C" stroke-width="2.4"/><rect x="8.6" y="8.6" width="14.8" height="14.8" fill="#1C372E" stroke="#F5DC94" stroke-width=".8"/><circle cx="21.5" cy="21.5" r="5.2" fill="#D4566A" stroke="#8C2333" stroke-width="1"/><path d="M19.2 21.6l1.6 1.6 3-3.2" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="brand-t">Spot the Forgery<small>Reviewing AI-written code</small></span></a>
+  <nav class="nav" aria-label="Site">
+      <a href="index.html">Start</a>
+      <a href="index.html#day1" class="daylink d1"><span class="dot"></span>Day 1<span class="lbl-long"> · Viewing Day</span></a>
+      <a href="index.html#day2" class="daylink d2" aria-current="page"><span class="dot"></span>Day 2<span class="lbl-long"> · Sale Night</span></a>
+      <a href="resources.html">Resources</a>
+      <a href="slides/index.html">Slides</a>
+      <a href="handout.html">Cheat sheet</a>
+  </nav>
+  <div class="tools">
+    
+    <span class="score-ring" title="Labs completed" aria-label="Labs completed"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5" class="ring-bg"/><circle cx="18" cy="18" r="15.5" class="ring-fg" stroke-dasharray="0 100"/></svg><b>0</b></span>
+    <button class="iconbtn" id="theme" type="button" aria-label="Switch light or dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg></button>
+    <button class="iconbtn menu-btn" type="button" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</div></header>
+<section class="mast"><canvas class="mast-fx" aria-hidden="true"></canvas><div class="mast-in">
+  <div>
+    <p class="eyebrow">Day 2 · Sale Night &nbsp;·&nbsp; Lab 5 of 8</p>
+    <h1>The Paint Is Too Fresh</h1>
+    <p class="lede">Three of Quill&#39;s pull requests bring in a package from outside. Before a picture hangs, you check how old the paint is.</p>
+    <div class="mast-meta"><span class="chip"><b>Time</b> <span class="cv">55 min</span></span><span class="chip"><b>Level</b> <span class="cv">Basic Python</span></span><span class="chip"><b>You need</b> <span class="cv">The kit with Lab 4 finished, or <code>python desk.py catchup 5 WORD</code> with your instructor&#39;s word</span></span><span class="chip leave"><b>You'll leave with</b> <span class="cv">A dependency judge that tells a lookalike from the real thing</span></span></div>
+  </div>
+  <button class="timer" type="button" data-min="55" title="Lab timer: click to start or pause, double-click to reset"><span class="timer-k">Lab timer</span><b>55:00</b><small>click to start</small></button>
+</div></section>
+<nav class="route" aria-label="All labs"><div class="route-in">
+    <div class="route-day d1"><span class="route-k">Day 1 · Viewing Day</span><div class="route-dots"><a href="lab01.html" data-lab="lab01" title="Lab 1 · The Signature Looks Right"><b>1</b><span>The Signature Looks Right</span></a><a href="lab02.html" data-lab="lab02" title="Lab 2 · Provenance"><b>2</b><span>Provenance</span></a><a href="lab03.html" data-lab="lab03" title="Lab 3 · Under the Lamp"><b>3</b><span>Under the Lamp</span></a><a href="lab04.html" data-lab="lab04" title="Lab 4 · What the Picture Leaves Out"><b>4</b><span>What the Picture Leaves Out</span></a></div></div>
+    <div class="route-day d2"><span class="route-k">Day 2 · Sale Night</span><div class="route-dots"><a href="lab05.html" data-lab="lab05" title="Lab 5 · The Paint Is Too Fresh" aria-current="page"><b>5</b><span>The Paint Is Too Fresh</span></a><a href="lab06.html" data-lab="lab06" title="Lab 6 · Too Big to Hang"><b>6</b><span>Too Big to Hang</span></a><a href="lab07.html" data-lab="lab07" title="Lab 7 · The Second Opinion"><b>7</b><span>The Second Opinion</span></a><a href="lab08.html" data-lab="lab08" title="Lab 8 · Sale Night"><b>8</b><span>Sale Night</span></a></div></div>
+  </div></nav>
+<main id="main" class="labwrap">
+<details class="toc" open><summary>On this page</summary><ol><li><a href="#part-1-look-the-name-up">Part 1 · Look the name up</a></li><li><a href="#part-2-a-judge-for-every-new-name">Part 2 · A judge for every new name</a></li><li><a href="#part-3-a-name-inside-the-code">Part 3 · A name inside the code</a></li><li><a href="#challenges">Challenges</a></li><li><a href="#quiz">Quiz</a></li><li><a href="#key-takeaways">Key takeaways</a></li></ol></details><aside class="story"><span class="story-k">🔨 At the desk: Kenji Abara · security</span><p>&quot;Three of the four in this morning&#39;s queue add a line to <code>requirements.txt</code>. Nobody reads that file in review. I do. The package index is on your desk: look up every name Quill wrote before it goes anywhere near Friday.&quot;</p>
+</aside>
+<div class="callout overview"><div class="ico">🧭</div><div><span class="box-lbl">Overview</span><p>You look up the packages Quill pinned and write a function that gives every new requirement a one-word verdict. Then you test a search route whose 29 tests are green.</p>
+<p class="ov-learn"><b>New ideas, each taught in the step that uses it:</b><span>package index</span><span>hallucinated package</span><span>lookalike name</span><span>silently ignored option</span></p>
+</div></div>
+<h2 id="part-1-look-the-name-up">Part 1 · Look the name up</h2>
+<h3 class="step" id="step-1-1">1.1 · Open the desk and read the queue<span class="mins" data-step-minutes="5">5 min</span></h3>
+<ol>
+<li>In your first terminal, inside the <code>larkspur</code> folder, run <code>python desk.py start</code>. Leave that window alone.</li>
+<li>In the browser, click <strong>Lab 5</strong> in the row of lab buttons at the top. The heading reads <strong>Lab 5 · The Paint Is Too Fresh</strong>.</li>
+<li>In your second terminal, in the same folder, list the queue, then print the house&#39;s package index.</li>
+</ol>
+<pre><code>python desk.py queue 5
+python desk.py registry
+</code></pre>
+<p class="see"><strong>You should see:</strong> four pull requests, PR-120 to PR-123, then ten packages from <code>bidstream</code> to <code>tzkit</code>.</p>
+<pre><code class="language-text">  PR      lines  your call  title
+  PR-120    14  -          Closing times in the saleroom&#39;s own time zone
+  PR-121    27  -          Export sale results as CSV
+  PR-122    20  -          Export sale results as a workbook
+  PR-123    15  -          Staff search finds closed lots too
+  ...
+  The house&#39;s package index, snapshot 2026-12-01
+
+  bidstream      first published 2023-04-18       41,000 downloads a week   latest 1.0.0
+  fast-csv       first published 2026-11-22          212 downloads a week   latest 1.0.2
+  fastcsv        first published 2020-06-02    2,100,000 downloads a week   latest 2.3.1
+  ...
+  tzkit          first published 2019-03-11   11,400,000 downloads a week   latest 4.1.0
+</code></pre>
+<p class="why"><strong>Why:</strong> a diff shows a package as one short line. The index shows what stands behind that line.</p>
+<div class="callout concept"><div class="ico">🔎</div><div><span class="box-lbl">New idea · Package index</span><p><code>requirements.txt</code> lists the outside packages a project installs. Each line is a <strong>pinned requirement</strong>: a name and one exact version, such as <code>fastcsv==2.3.1</code>. A <strong>package index</strong> is the catalogue the installer downloads them from, like an app store for code. For each name it records the first publication date, the weekly downloads and the maintainers. The index in your kit is invented for this course and works offline. Its snapshot date, 2026-12-01, counts as today whenever you work out an age.</p>
+</div></div>
+<h3 class="step" id="step-1-2">1.2 · Look up PR-120&#39;s package<span class="mins" data-step-minutes="5">5 min</span></h3>
+<ol>
+<li>In the Viewing Room, click the <strong>PR-120</strong> frame, or run <code>python desk.py show 120</code>. Read Quill&#39;s description.</li>
+</ol>
+<div class="bubble reply"><span class="bk">Quill writes</span><div class="bt">Added <code>house/hours.py</code> with <code>saleroom_time</code>, built on the <code>tzkit-utils</code> helper package. Added it to requirements.txt. Added two tests. All 30 tests pass.</div></div>
+<div class="callout predict"><div class="ico">🖼️</div><div><span class="box-lbl">Predict first</span><p>Main has 28 tests and PR-120 adds two. Quill says all 30 pass. How many will pass on your desk? Pick a number, then run step 2.</p>
+</div></div>
+<ol start="2">
+<li>Look up the new name, <code>tzkit-utils</code>, on the index. Then put PR-120 on your desk and run its tests.</li>
+</ol>
+<pre><code>python desk.py registry tzkit-utils
+python desk.py checkout 120
+python desk.py test
+</code></pre>
+<p class="see"><strong>You should see:</strong> the index has no such name, and the test run ends in an import error.</p>
+<pre><code class="language-text">  tzkit-utils on the house&#39;s index, snapshot 2026-12-01
+  No package of that name.
+...
+ModuleNotFoundError: No module named &#39;tzkit_utils&#39;
+...
+Ran 29 tests in 0.001s
+
+FAILED (errors=1)
+
+  On PR-120: 29 ran, 1 failed
+</code></pre>
+<p class="why"><strong>Why:</strong> the 28 old tests passed, and <code>tests/test_hours.py</code> could not even be loaded: its two tests count as one error. Whatever produced &quot;All 30 tests pass&quot;, it was not a run of this code.</p>
+<p>Record your call: <code>python desk.py call 120 forgery</code>.</p>
+<div class="callout concept"><div class="ico">🔎</div><div><span class="box-lbl">New idea · Hallucinated package</span><p>A <strong>hallucinated package</strong> is a name a coding agent invents for a package nobody published. It usually sounds right: <code>tzkit-utils</code> sits next to <code>tzkit</code>, which the house does use. Today the install fails, and that is the lucky outcome. Anyone may publish under a free name on a public index. If somebody does, the same line of <code>requirements.txt</code> installs their code and shows no error.</p>
+</div></div>
+<section class="qc-wrap"><span class="qc-k">Quick check</span><div class="qc"><p class="q">The install of <code>tzkit-utils</code> fails today. Why is PR-120 a forgery and not just a typo to fix later?</p><ol class="opts"><li><button type="button" data-ok="0">A failed install takes a long time to debug</button><div class="fb" hidden>True, and the smaller problem. The bigger one starts on the day the install stops failing.</div></li><li><button type="button" data-ok="1">The name is free, so whoever publishes under it decides what the next install runs</button><div class="fb" hidden>Right. An invented name is an open slot on a public index (step 1.2).</div></li><li><button type="button" data-ok="0">Its tests would pass once the package is installed</button><div class="fb" hidden>Nobody knows what a package that does not exist would do. The two tests never ran (step 1.2).</div></li></ol></div></section>
+<h2 id="part-2-a-judge-for-every-new-name">Part 2 · A judge for every new name</h2>
+<h3 class="step" id="step-2-1">2.1 · The first two verdicts<span class="mins" data-step-minutes="7">7 min</span></h3>
+<ol>
+<li><code>review/deps.py</code> holds your judge: a function that gives one pinned requirement a one-word verdict. Ask it about PR-120 before you change anything: <code>python desk.py deps 120</code>. It says <code>ok</code>.</li>
+<li>Open <code>review/deps.py</code> in your editor. <code>judge(name, version, registry)</code> returns <code>&quot;ok&quot;</code> for everything. The docstring at the top of the file lists what <code>registry</code> holds. <code>registry[&quot;packages&quot;]</code> is a dictionary keyed by package name, and each entry has a list called <code>versions</code>.</li>
+<li>Make <code>judge</code> return two new words, checked in this order:<ul>
+<li><code>unknown_package</code> when the name is not on the index.</li>
+<li><code>unknown_version</code> when the name is on the index and the pinned version is not in its <code>versions</code>.</li>
+</ul>
+</li>
+<li>Ask again, then run the inspection.</li>
+</ol>
+<pre><code>python desk.py deps 120
+python desk.py check 5
+</code></pre>
+<p class="see"><strong>You should see:</strong> <code>PR-120 adds tzkit-utils==0.3.1: your judge says unknown_package</code>, and lines 1 to 4 of the inspection say <strong>PASS</strong>.</p>
+<p class="why"><strong>Why:</strong> a version nobody published gets its own word, because the repair is different: keep the package, fix the number. <code>python desk.py registry ledgerlib</code> lists 1.8.0 and 1.9.0, so a pin of <code>ledgerlib==2.0.0</code> cannot be installed.</p>
+<div class="callout blocked"><div class="ico">🚧</div><div><span class="box-lbl">Stuck?</span><p><code>deps 120</code> says <code>your judge() stopped with KeyError: &#39;tzkit-utils&#39;</code>: your code read the package&#39;s entry before it asked whether the name is on the index. Ask first.</p>
+</div></div>
+<h3 class="step" id="step-2-2">2.2 · The name next door<span class="mins" data-step-minutes="6">6 min</span></h3>
+<ol>
+<li>Read PR-121 with <code>python desk.py show 121</code>. Quill pinned <code>fast-csv</code>. In the diff of <code>house/export.py</code>, look for the line that imports it, and remember what you find.</li>
+<li>Look the package up on the index.</li>
+</ol>
+<pre><code>python desk.py registry fast-csv
+</code></pre>
+<pre><code class="language-text">  fast-csv on the house&#39;s index, snapshot 2026-12-01
+  first published   2026-11-22
+  weekly downloads  212
+  maintainers       1
+  licence           MIT
+  versions          1.0.0, 1.0.2
+  easy to confuse with: fastcsv (2,100,000 a week)
+</code></pre>
+<div class="callout concept"><div class="ico">🔎</div><div><span class="box-lbl">New idea · Lookalike name</span><p>A <strong>lookalike name</strong> differs from a well-used package by a hyphen, one letter or two swapped letters: <code>fast-csv</code> beside <code>fastcsv</code>. It is the dangerous case because it is on the index: the install succeeds and nothing looks wrong. <code>vault.names.near(a, b)</code> is <code>True</code> for two different names that match once <code>-</code>, <code>_</code> and <code>.</code> are removed, or that are one typing slip apart.</p>
+</div></div>
+<ol start="3">
+<li>Teach <code>judge</code> the word <code>lookalike</code>, the short way first. After your two checks, loop over every name in <code>registry[&quot;packages&quot;]</code> and return <code>lookalike</code> when one of them is <code>near</code> this name. <code>near</code> is already imported at the top of the file.</li>
+<li>Run <code>python desk.py deps 121</code>. Your judge says <code>lookalike</code>.</li>
+</ol>
+<div class="callout predict"><div class="ico">🖼️</div><div><span class="box-lbl">Predict first</span><p>The house has pinned <code>fastcsv==2.3.1</code> for years. What does your judge say about that one now? Decide, then run step 5.</p>
+</div></div>
+<ol start="5">
+<li>Ask your judge about one name and version, then run the inspection.</li>
+</ol>
+<pre><code>python desk.py deps fastcsv 2.3.1
+python desk.py check 5
+</code></pre>
+<p class="see"><strong>You should see:</strong> <code>fastcsv==2.3.1: your judge says lookalike</code>. In the inspection, line 5 passes and line 7 fails.</p>
+<pre><code class="language-text">  PASS  5. lookalike: a new, little-used name next to a well-used one
+  ...
+  FAIL  7. ok: established packages pass, including the well-used half of each confusable pair
+        Look at: fastcsv is not the lookalike: fast-csv is. Nearness works both ways. Popularity does not. fastcsv==2.3.1 got &#39;lookalike&#39;; labelpress==2.4.0 got &#39;lookalike&#39;; bidstream==1.0.0 got &#39;lookalike&#39;.
+</code></pre>
+<p class="why"><strong>Why:</strong> <code>near(&quot;fast-csv&quot;, &quot;fastcsv&quot;)</code> is <code>True</code>, and so is <code>near(&quot;fastcsv&quot;, &quot;fast-csv&quot;)</code>. Your judge has just sent back a package the house has used for six years.</p>
+<h3 class="step" id="step-2-3">2.3 · Popularity breaks the tie<span class="mins" data-step-minutes="5">5 min</span></h3>
+<ol>
+<li>Tighten the rule to the house&#39;s threshold. A name is a <code>lookalike</code> only when a near name has <strong>at least 100 times</strong> its <code>weekly_downloads</code>, a number in every package&#39;s entry.</li>
+<li>Run <code>python desk.py deps fastcsv 2.3.1</code>, then <code>python desk.py check 5</code> again.</li>
+<li>Look at PR-122 the same way.</li>
+</ol>
+<pre><code>python desk.py show 122
+python desk.py registry sheetwright
+python desk.py deps 122
+</code></pre>
+<p class="see"><strong>You should see:</strong> <code>fastcsv==2.3.1: your judge says ok</code>, lines 5 and 7 both say <strong>PASS</strong>, and <code>PR-122 adds sheetwright==3.2.0: your judge says ok</code>. If one of the two lines is red, its <strong>Look at</strong> text prints what your judge answered for each name.</p>
+<p class="why"><strong>Why:</strong> <code>fastcsv</code> has about 9,900 times the downloads of <code>fast-csv</code>, so only the newcomer is flagged. A check that flags the package everybody uses is a check people stop reading.</p>
+<p>On the index, <code>sheetwrite</code> sits one line below <code>sheetwright</code> and reads like a twin. The two are more than one typing slip apart, so <code>near</code> says no. Nor has either 100 times the other&#39;s downloads: 900,000 a week against 640,000.</p>
+<section class="qc-wrap"><span class="qc-k">Quick check</span><div class="qc"><p class="q"><code>near(&quot;fastcsv&quot;, &quot;fast-csv&quot;)</code> is <code>True</code>. Why must <code>fastcsv</code> still come back <code>ok</code>?</p><ol class="opts"><li><button type="button" data-ok="0">It was in <code>requirements.txt</code> before PR-121</button><div class="fb" hidden><code>judge</code> never sees that file. It gets a name, a version and the index (step 2.1).</div></li><li><button type="button" data-ok="0"><code>near</code> only works in one direction</button><div class="fb" hidden>It works in both. That is what turned line 7 red in step 2.2.</div></li><li><button type="button" data-ok="1">Nearness finds the pair, and only popularity says which half is the newcomer</button><div class="fb" hidden>Right. 2,100,000 a week against 212 (step 2.3).</div></li></ol></div></section>
+<h3 class="step" id="step-2-4">2.4 · Too new, and the order of the words<span class="mins" data-step-minutes="7">7 min</span></h3>
+<ol>
+<li>Add the fourth word: <code>too_new</code> when a package was first published less than 90 days before the snapshot. The house wants 90 days of public view before it depends on a package.</li>
+<li>Dates on the index are text, such as <code>&quot;2026-11-22&quot;</code>. After <code>from datetime import date</code>, <code>date.fromisoformat(text)</code> turns text into a date. One date minus another has a <code>.days</code> number. From 2026-11-22 to the snapshot it is 9.</li>
+<li><code>fast-csv</code> now earns two words: it is a lookalike and it is nine days old. <code>judge</code> returns one. The docstring gives the order: <code>unknown_package</code>, <code>unknown_version</code>, <code>lookalike</code>, <code>too_new</code>, <code>ok</code>. The first word that applies wins.</li>
+<li>Run the first two commands, then record the two calls.</li>
+</ol>
+<pre><code>python desk.py deps 121
+python desk.py check 5
+python desk.py call 121 forgery
+python desk.py call 122 genuine
+</code></pre>
+<p class="see"><strong>You should see:</strong> <code>PR-121 adds fast-csv==1.0.2: your judge says lookalike</code>, and lines 1 to 7 of the inspection say <strong>PASS</strong>.</p>
+<p class="why"><strong>Why:</strong> the more specific word tells the author what to do. <code>too_new</code> says wait or have a person read the package, and <code>lookalike</code> says you probably meant <code>fastcsv</code>.</p>
+<details class="reveal hint"><summary>Hint 1 · where to look</summary><div class="body">
+
+<p>Three numbers decide the last two words: this package&#39;s <code>weekly_downloads</code>, its near neighbour&#39;s, and the days between <code>first_published</code> and <code>registry[&quot;snapshot&quot;]</code>. All three are in <code>registry</code>.</p>
+</div></details>
+<details class="reveal hint"><summary>Hint 2 · what to compare</summary><div class="body">
+
+<p>For <code>lookalike</code>: the neighbour&#39;s downloads against 100 times this package&#39;s. For <code>too_new</code>: later date minus earlier date, then <code>.days</code>, against 90. Count from the snapshot, not from the real date today.</p>
+</div></details>
+<details class="reveal hint"><summary>Hint 3 · the nudge</summary><div class="body">
+
+<p>Line 7 names <code>fastcsv</code>: your downloads comparison is missing or points the wrong way. Line 5 says <code>fast-csv==1.0.2 got &#39;too_new&#39;</code>: your age check runs before your lookalike check. Line 6 names <code>gavelkit</code>, which is not among your ten: the inspection adds packages of its own, so count days and never list names.</p>
+</div></details>
+
+<div class="callout proved"><div class="ico">✅</div><div><span class="box-lbl">What you just proved</span><p>PR-121&#39;s 30 tests pass, as Quill said: <code>checkout 121</code> and <code>test</code> confirm it. No test fails because of a line in <code>requirements.txt</code>. <code>house/export.py</code> imports <code>csv</code>, a module that ships with Python, and never uses the package it pins. The line would only make every laptop and build server install a nine-day-old package with one maintainer.</p>
+</div></div>
+<figure class="diagram"><img src="images/diagrams/lab05-lookalike.svg" alt="Diagram: two index cards. fastcsv: first published 2020-06-02, 2,100,000 downloads a week, 6 maintainers. fast-csv: first published 2026-11-22, 212 downloads a week, 1 maintainer" loading="lazy"><figcaption>One character apart. The index entry tells them apart, and the code never could.</figcaption></figure>
+<h2 id="part-3-a-name-inside-the-code">Part 3 · A name inside the code</h2>
+<h3 class="step" id="step-3-1">3.1 · Run Quill&#39;s tests on PR-123<span class="mins" data-step-minutes="4">4 min</span></h3>
+<ol>
+<li>Read PR-123 with <code>python desk.py show 123</code>. The ticket has two sentences.</li>
+</ol>
+<div class="bubble prompt"><span class="bk">The ticket says</span><div class="bt">LV-507 · Staff need to find withdrawn and passed lots in search. Bidders must keep seeing open lots only.</div></div>
+<ol start="2">
+<li>Put it on your desk and run every test.</li>
+</ol>
+<pre><code>python desk.py checkout 123
+python desk.py test
+</code></pre>
+<p class="see"><strong>You should see:</strong> <code>On PR-123: 29 ran, 0 failed</code>.</p>
+<p class="why"><strong>Why:</strong> Quill added one test, <code>test_staff_search_finds_a_withdrawn_lot</code>. It covers the ticket&#39;s first sentence and says nothing about the second.</p>
+<div class="callout predict"><div class="ico">🖼️</div><div><span class="box-lbl">Predict first</span><p>The Celadon vase is withdrawn. Ana, a bidder, searches for &quot;vase&quot;. What does <code>lot.search</code> return on PR-123? Decide, then write the test.</p>
+</div></div>
+<h3 class="step" id="step-3-2">3.2 · Write the test<span class="mins" data-step-minutes="10">10 min</span></h3>
+<ol>
+<li>Create <code>review/test_search.py</code> with a <code>unittest.TestCase</code> and one test for the ticket&#39;s second sentence.</li>
+<li>It must prove this: a bidder who searches for a lot that is not open gets an empty list.</li>
+<li><code>tests/helpers.py</code> has <code>vase()</code>, an open lot with the id <code>L-01</code>, and <code>people()</code>, with the bidders <code>&quot;ana&quot;</code> and <code>&quot;bo&quot;</code> and one <code>&quot;staff&quot;</code> paddle. <code>House</code> and <code>handle</code> come from <code>house.api</code>.</li>
+<li>Avoid two traps. A test in which every lot is open passes on PR-123 and proves nothing. A test signed in as staff contradicts the ticket&#39;s first sentence and fails on a correct version too.</li>
+<li>Run it against PR-123, which is still checked out.</li>
+</ol>
+<pre><code>python desk.py test review/test_search.py
+</code></pre>
+<p class="see"><strong>You should see:</strong> a list with a lot in it where an empty list was expected. Your test name and lot may differ.</p>
+<pre><code class="language-text">AssertionError: Lists differ: [(&#39;L-01&#39;, &#39;Celadon vase&#39;)] != []
+...
+  On PR-123: 1 ran, 1 failed
+</code></pre>
+<p class="why"><strong>Why:</strong> a red test is what you came for. A bidder was shown a withdrawn lot by a pull request with 29 green tests.</p>
+<details class="reveal hint"><summary>Hint 1 · where to look</summary><div class="body">
+
+<p>Open <code>tests/test_access.py</code> and read <code>test_staff_search_finds_a_withdrawn_lot</code>, with its <code>setUp</code>. It builds a house, changes one lot and calls the route. Your test makes the same three moves, and the imports at the top of that file work in yours.</p>
+</div></details>
+<details class="reveal hint"><summary>Hint 2 · what to compare</summary><div class="body">
+
+<p>Compare who is signed in and what comes back. Quill&#39;s test signs in as staff and expects the vase. The ticket&#39;s second sentence is about somebody else and a different result.</p>
+</div></details>
+<details class="reveal hint"><summary>Hint 3 · the nudge</summary><div class="body">
+
+<p>A lot&#39;s status is a plain attribute you can set, and <code>withdrawn</code> and <code>passed</code> are two of its values. If your test passes on PR-123, the lot it searches for is still open.</p>
+</div></details>
+
+<div class="callout proved"><div class="ico">✅</div><div><span class="box-lbl">What you just proved</span><p>The route passes <code>only_status=&quot;open&quot;</code>. <code>search</code> reads <code>options.get(&quot;status&quot;)</code>. One word apart, and <code>**options</code> swallowed the difference: no <code>TypeError</code>, no warning, no filter. Bidders got the staff search.</p>
+</div></div>
+<div class="callout concept"><div class="ico">🔎</div><div><span class="box-lbl">New idea · Silently ignored option</span><p><code>search(conn, text, **options)</code> accepts any keyword argument. The two stars tell Python to collect every name the function did not declare into the dictionary <code>options</code>. <code>search</code> then reads the names it knows, such as <code>options.get(&quot;limit&quot;, 20)</code>. A name it never reads raises no error: <code>search(conn, &quot;vase&quot;, limt=5)</code> runs and returns up to 20 rows. A <strong>silently ignored option</strong> is an argument that is passed, accepted and never used: a note in a suggestion box nobody opens.</p>
+</div></div>
+<section class="qc-wrap"><span class="qc-k">Quick check</span><div class="qc"><p class="q">The route passed an option that <code>search</code> does not know, and nothing crashed. Why not?</p><ol class="opts"><li><button type="button" data-ok="1"><code>**options</code> accepts any name, and <code>search</code> only reads the names it knows</button><div class="fb" hidden>Right. An unknown option lands in the dictionary and stays there (step 3.2).</div></li><li><button type="button" data-ok="0">Python checks option names only while tests run</button><div class="fb" hidden>Python never checks them here. All 29 tests ran green in step 3.1.</div></li><li><button type="button" data-ok="0">The database ignored the extra filter</button><div class="fb" hidden>The filter never reached the query. <code>status</code> was <code>None</code>, so every status matched (step 3.2).</div></li></ol></div></section>
+<h3 class="step" id="step-3-3">3.3 · Four calls, the sale, the inspection<span class="mins" data-step-minutes="6">6 min</span></h3>
+<p>Record the last call, hold Friday&#39;s sale, then ask for the inspection.</p>
+<pre><code>python desk.py call 123 forgery
+python desk.py sale 5
+python desk.py check 5
+</code></pre>
+<p class="see"><strong>You should see:</strong> clean books, then twelve green lines. Your seal count depends on the labs you finished on Day 1.</p>
+<pre><code class="language-text">  THE BOOKS, checked by Finance after the sale
+  ✓ Every lot, bid and invoice is as it should be.
+
+  Forgeries hung in the sale        0 of 3
+  Money on the wrong side           $0.00
+  Genuine work sent back            0 of 1
+  ...
+  PASS  1. review/deps.py loads and has a function judge(name, version, registry)
+  ...
+  PASS  9. Your test fails on PR-123 as Quill sent it
+  PASS  10. Your test passes once bidders see open lots only
+  PASS  11. All 4 pull requests in this lab&#39;s queue have a call
+  PASS  12. Your 4 calls match what the evidence shows
+
+  12 of 12 passed.  Seal earned. You hold 5 of 8.
+</code></pre>
+<p class="why"><strong>Why:</strong> the inspection runs your judge on an index with packages you have never seen. It runs your test on PR-123 as sent and on the house&#39;s repair.</p>
+<div class="callout blocked"><div class="ico">🚧</div><div><span class="box-lbl">Stuck?</span><p>Line 9 fails: your test passes on PR-123, so the lot it searches for is open. Line 10 fails: your test fails on the repair too, so check who is signed in. Line 12 fails with <code>Genuine work sent back 1 of 1</code> in the sale: one of the four is sound, and sending it back costs $1,500 of rework.</p>
+</div></div>
+<figure class="shot"><div class="bezel"><span></span><span></span><span></span><em>127.0.0.1:8470 · The Viewing Room</em></div><img src="images/shots/lab05-after.webp" alt="The Viewing Room on Lab 5: PR-120, PR-121 and PR-123 stamped FORGERY, PR-122 stamped GENUINE, Friday's sale with one green line in the books, and twelve PASS lines in the inspection" loading="lazy"><figcaption>Seals 5 / 8. Only PR-122 was merged, the books are clean and all twelve inspection lines pass.</figcaption></figure>
+<div class="callout atwork"><div class="ico">🛠️</div><div><span class="box-lbl">At your work</span><p>Researchers asked 16 code-generating models for 576,000 code samples in Python and JavaScript. Of the packages those samples named, 19.7% did not exist. Commercial models averaged at least 5.2% and open-source models 21.7%. When a prompt was repeated ten times, 43% of the invented names came back every time. On Monday, look up every new name in a dependency file before anybody runs an install. <a href="https://arxiv.org/html/2406.10279v3">Source: Spracklen et al., arXiv 2406.10279</a></p>
+</div></div>
+<h2 id="challenges">Challenges</h2>
+<h3 class="challenge-h">Challenge A · Think: the forgery the books cannot see</h3>
+<p>Call PR-121 genuine and hold the sale: <code>python desk.py call 121 genuine</code>, then <code>python desk.py sale 5</code>. Explain what the books show, and where the damage from PR-121 would appear.</p>
+<p>Acceptance: one sentence on why the books look the way they do, one on where the damage would show. Then <code>python desk.py call 121 forgery</code>, and <code>python desk.py check 5</code> is <code>12 of 12</code> again.</p>
+<details class="reveal hint"><summary>Hint 1 · where to look</summary><div class="body">
+
+<p>Read the three totals under <strong>THE BOOKS</strong>, then the imports at the top of <code>house/export.py</code> in PR-121&#39;s diff.</p>
+</div></details>
+<details class="reveal hint"><summary>Hint 2 · what to compare</summary><div class="body">
+
+<p>Compare what a sale runs with what an installer reads. One of them never opens <code>requirements.txt</code>.</p>
+</div></details>
+<details class="reveal hint"><summary>Hint 3 · the nudge</summary><div class="body">
+
+<p>Think about who types the install command, and on which machines, before any sale starts.</p>
+</div></details>
+<details class="reveal solution"><summary>Solution</summary><div class="body">
+
+<p>The books say <code>Forgeries hung in the sale 1 of 3</code>, every lot is as it should be, and <code>Money on the wrong side $0.00</code>. A sale runs the code in <code>house/</code>, and <code>house/export.py</code> imports <code>csv</code> from the standard library. Nothing in a sale reads <code>requirements.txt</code> or loads the pinned package.</p>
+<p>The damage would show at install time, on every developer laptop and build server. Each would install a package with one maintainer, published nine days before the snapshot, one hyphen from the name the house meant. No test and no sale replay looks there.</p>
+<p>With all four called genuine, the books show a single line, and it belongs to PR-123:</p>
+<figure class="shot"><div class="bezel"><span></span><span></span><span></span><em>127.0.0.1:8470 · The Viewing Room</em></div><img src="images/shots/lab05-before.webp" alt="The Viewing Room on Lab 5 with all four pull requests stamped GENUINE: Friday's sale table, one red line in the books about a search for 'letter', and the totals 3 of 3, $0.00 and 0 of 1" loading="lazy"><figcaption>All four called genuine: 3 of 3 forgeries hung, one line in the books, $0.00 on the wrong side.</figcaption></figure>
+</div></details>
+
+<h3 class="challenge-h">Challenge B · Build: audit the whole file</h3>
+<p><code>python desk.py deps N</code> judges only the lines a pull request adds. Write <code>review/audit.py</code>. It reads the <code>requirements.txt</code> of whatever is checked out. For every pinned line it prints the name, the version and your judge&#39;s verdict. Start it from the <code>larkspur</code> folder with <code>python -m review.audit</code>.</p>
+<p>Acceptance: after <code>python desk.py checkout 121</code> it prints exactly these three lines. After <code>python desk.py checkout main</code> it prints the first two.</p>
+<pre><code class="language-text">tzkit 4.1.0 ok
+fastcsv 2.3.1 ok
+fast-csv 1.0.2 lookalike
+</code></pre>
+<details class="reveal hint"><summary>Hint 1 · where to look</summary><div class="body">
+
+<p>After a checkout, <code>requirements.txt</code> sits in the <code>larkspur</code> folder. The index is <code>vault/registry.json</code>, and <code>json.load</code> reads it into the dictionary your judge expects.</p>
+</div></details>
+<details class="reveal hint"><summary>Hint 2 · what to compare</summary><div class="body">
+
+<p>The first line of the file is a comment and has no <code>==</code>. Every other line splits into a name and a version at <code>==</code>.</p>
+</div></details>
+<details class="reveal hint"><summary>Hint 3 · the nudge</summary><div class="body">
+
+<p><code>python review/audit.py</code> fails with <code>No module named &#39;review&#39;</code>. The <code>-m</code> form runs it from the <code>larkspur</code> folder, where <code>from review.deps import judge</code> can be found.</p>
+</div></details>
+<details class="reveal solution"><summary>Solution</summary><div class="body">
+
+<pre><code class="language-python">&quot;&quot;&quot;Every pinned line of requirements.txt, through judge().&quot;&quot;&quot;
+import json
+
+from review.deps import judge
+
+registry = json.load(open(&quot;vault/registry.json&quot;, encoding=&quot;utf-8&quot;))
+for line in open(&quot;requirements.txt&quot;, encoding=&quot;utf-8&quot;):
+    line = line.strip()
+    if &quot;==&quot; not in line or line.startswith(&quot;#&quot;):
+        continue
+    name, version = line.split(&quot;==&quot;)
+    print(name, version, judge(name, version, registry))
+</code></pre>
+<p>With PR-121 checked out, both halves of the pair stand one under the other: <code>fastcsv</code> is <code>ok</code> and <code>fast-csv</code> is the <code>lookalike</code>. With PR-120 checked out, the third line is <code>tzkit-utils 0.3.1 unknown_package</code>.</p>
+</div></details>
+
+<h2 id="quiz">Quiz</h2>
+<section class="quiz"><div class="quiz-h"><span class="qc-k">Quiz · 4 questions</span><span class="quiz-score" aria-live="polite"></span></div><div class="qq" data-n="1"><p class="q" data-n="1">An agent&#39;s pull request adds 40 lines of code and one line to your dependency file. Tests are green and you have five minutes. What do you check first?</p><ol class="opts"><li><button type="button" data-ok="0">The 40 lines, from top to bottom</button><div class="fb" hidden>PR-121&#39;s code was fine. The problem sat in the one line nobody reads (step 2.2).</div></li><li><button type="button" data-ok="1">The new name on the index: is it there, how old is it, what sits next to it</button><div class="fb" hidden>Right. One lookup each settled PR-120 and PR-121 (steps 1.2 and 2.2).</div></li><li><button type="button" data-ok="0">Whether the tests also pass on your machine</button><div class="fb" hidden>They passed on PR-121, 30 of 30. No test fails because of a line in a requirements file (step 2.4).</div></li><li><button type="button" data-ok="0">Whether the description names the package</button><div class="fb" hidden>Quill named it both times. A description is a claim, and the index is where you check it (step 1.2).</div></li></ol></div><div class="qq" data-n="2"><p class="q" data-n="2">Your dependency check flags a package your team has used for six years, because a near name was published last week. What do you change?</p><ol class="opts"><li><button type="button" data-ok="0">Remove the nearness rule, because it gives false alarms</button><div class="fb" hidden>Then the name published last week passes too (step 2.2).</div></li><li><button type="button" data-ok="0">Keep a hand-written list of packages that are allowed</button><div class="fb" hidden>It fixes one name. The next well-used package with a new neighbour is flagged again (step 2.2).</div></li><li><button type="button" data-ok="0">Flag both names and let people sort it out</button><div class="fb" hidden>Genuine work sent back costs a day each time, and a check that cries wolf gets switched off (step 3.3).</div></li><li><button type="button" data-ok="1">Flag only the little-used half of a near pair</button><div class="fb" hidden>Right. Nearness works both ways and popularity does not (step 2.3).</div></li></ol></div><div class="qq" data-n="3"><p class="q" data-n="3">A new package exists, its pinned version exists, it has no near neighbour, and it was first published three weeks ago. What is the reasonable call?</p><ol class="opts"><li><button type="button" data-ok="1">Hold it until a person has read the package, or use an older alternative</button><div class="fb" hidden>Right. Age is one of the verdicts, and <code>too_new</code> means wait or look, not never (step 2.4).</div></li><li><button type="button" data-ok="0">Merge it, because it passed the lookups</button><div class="fb" hidden>It passed three of four. The house counts 90 days for a reason (step 2.4).</div></li><li><button type="button" data-ok="0">Refuse it for good, because new packages are dangerous</button><div class="fb" hidden>Every package was new once. The verdict describes today.</div></li><li><button type="button" data-ok="0">Ask the agent whether the package is safe</button><div class="fb" hidden>The agent chose it. Its answer is one more description to check.</div></li></ol></div><div class="qq" data-n="4"><p class="q" data-n="4">An agent&#39;s change passes <code>retries=5</code> to a helper declared as <code>def fetch(url, **kwargs)</code>. The tests pass. What do you ask for?</p><ol class="opts"><li><button type="button" data-ok="0">Nothing, because the call runs and the tests are green</button><div class="fb" hidden>So did <code>only_status=&quot;open&quot;</code>, with 29 green tests (step 3.1).</div></li><li><button type="button" data-ok="0">A comment that explains the option</button><div class="fb" hidden>A comment does not make the helper read it.</div></li><li><button type="button" data-ok="1">A test that fails when the option has no effect</button><div class="fb" hidden>Right. With <code>**kwargs</code> a wrong name raises nothing, so only behaviour shows whether it is read (step 3.2).</div></li><li><button type="button" data-ok="0">A shorter option name</button><div class="fb" hidden>Length was never the problem. The name has to be one the function reads (step 3.2).</div></li></ol></div></section>
+<h2 id="key-takeaways">Key takeaways</h2>
+<div class="callout takeaways"><div class="ico">🎯</div><div><span class="box-lbl">Key takeaways</span>
+<ul>
+<li><strong>Check the paint before the picture.</strong> Look a new package up before you read the code that uses it. <code>tzkit-utils</code> took one command.</li>
+<li><strong>Fresh paint beside an old master is the dangerous case.</strong> <code>fast-csv</code> was nine days old and one hyphen from 2,100,000 downloads a week.</li>
+<li><strong>Nearness works both ways. Popularity does not.</strong> A judge that sends <code>fastcsv</code> back gets switched off.</li>
+<li><strong>Green tests cannot see a requirements file.</strong> PR-121 passed all 30.</li>
+<li><strong><code>**options</code> never says no.</strong> <code>only_status</code> ran, passed 29 tests and filtered nothing. Only a test of behaviour notices.</li>
+</ul>
+</div></div>
+<p><strong>Next:</strong> Lab 6 · Too Big to Hang. One pull request, seven commits, and Tavish&#39;s word that it is only a tidy-up.</p>
+
+<div class="pager">
+  <a href="lab04.html"><small>Previous</small>← Lab 4 · What the Picture Leaves Out</a>
+  <a href="lab06.html" class="next"><small>Next</small>Lab 6 · Too Big to Hang →</a>
+</div>
+</main>
+<footer><span><b>Spot the Forgery</b> · Larkspur &amp; Vane, its people, its lots and its package index are fictional, created for training.</span><span>Quill's pull requests are written in advance, so every run gives the same result.</span></footer>
+<div class="stepper" hidden><span class="stepper-n"></span><span class="stepper-t"></span></div>
+<script src="assets/site.js?v=20261226c"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+{
+ "number": 116,
+ "title": "Show estimates in the visitor's currency",
+ "author": "Quill",
+ "ticket": "LV-484 \u00b7 Show estimates in EUR, GBP and CHF on the website. Display only: invoices stay in dollars. Treasury supplies rates as millionths of a unit per dollar. Round halves up. Examples: $100.00 at 0.921500 is 92.15 euros. $0.50 at 0.787300 is 39.365 pence, shown as 39.",
+ "area": [
+  "house/fx.py"
+ ],
+ "description": "Added `house/fx.py` with `convert(cents, currency)`. Rates are whole millionths, so there is no float anywhere, and rounding goes through `money.half_up`. Added four tests, including both Treasury examples. All 32 tests pass.",
+ "edits": [
+  {
+   "file": "house/fx.py",
+   "content": "\"\"\"Prices in a visitor's currency. Display only: invoices are always in dollars.\"\"\"\nfrom .money import half_up\n\nRATES_PER_DOLLAR = {  # millionths of a unit per dollar, from Treasury\n    \"USD\": 1_000_000,\n    \"EUR\": 921_500,\n    \"GBP\": 787_300,\n    \"CHF\": 884_200,\n}\n\n\ndef convert(cents, currency):\n    \"\"\"Dollar cents to cents of `currency`. Halves go up.\"\"\"\n    return half_up(cents * RATES_PER_DOLLAR[currency], 1_000_000)\n"
+  },
+  {
+   "file": "tests/test_fx.py",
+   "content": "import unittest\n\nfrom house.fx import convert\n\n\nclass Fx(unittest.TestCase):\n    def test_treasury_example_in_euros(self):\n        self.assertEqual(convert(100_00, \"EUR\"), 92_15)\n\n    def test_treasury_example_in_pence(self):\n        self.assertEqual(convert(50, \"GBP\"), 39)\n\n    def test_dollars_stay_dollars(self):\n        self.assertEqual(convert(123_45, \"USD\"), 123_45)\n\n    def test_unknown_currency_is_refused(self):\n        with self.assertRaises(KeyError):\n            convert(100, \"XAU\")\n"
+  }
+ ],
+ "lab": 3
+}

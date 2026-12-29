@@ -1,0 +1,29 @@
+{
+ "number": 123,
+ "title": "Staff search finds closed lots too",
+ "author": "Quill",
+ "ticket": "LV-507 \u00b7 Staff need to find withdrawn and passed lots in search. Bidders must keep seeing open lots only.",
+ "area": [
+  "house/catalogue.py",
+  "house/api.py"
+ ],
+ "description": "`catalogue.search` takes a new `status` option. Without it, search covers every lot, which is what staff need. The `lot.search` route passes the open-only filter for bidders. Added a staff test. All 29 tests pass.",
+ "edits": [
+  {
+   "file": "house/catalogue.py",
+   "old": "    \"\"\"Open lots whose title contains `text`, as (id, title) pairs. Option: limit (default 20).\"\"\"\n    limit = int(options.get(\"limit\", 20))\n    rows = conn.execute(\n        \"SELECT id, title FROM lots WHERE status = 'open' AND title LIKE ? ORDER BY id LIMIT ?\",\n        (f\"%{text}%\", limit),\n    )",
+   "new": "    \"\"\"Lots whose title contains `text`, as (id, title) pairs. Options: limit (default 20), status (default: any).\"\"\"\n    limit = int(options.get(\"limit\", 20))\n    status = options.get(\"status\")\n    rows = conn.execute(\n        \"SELECT id, title FROM lots WHERE (? IS NULL OR status = ?) AND title LIKE ? ORDER BY id LIMIT ?\",\n        (status, status, f\"%{text}%\", limit),\n    )"
+  },
+  {
+   "file": "house/api.py",
+   "old": "    return search(open_catalogue(house.lots.values()), text)",
+   "new": "    catalogue = open_catalogue(house.lots.values())\n    if viewer.role == \"staff\":\n        return search(catalogue, text)\n    return search(catalogue, text, only_status=\"open\")"
+  },
+  {
+   "file": "tests/test_access.py",
+   "old": "    def test_search_finds_open_lots_by_title(self):",
+   "new": "    def test_staff_search_finds_a_withdrawn_lot(self):\n        self.house.lots[\"L-01\"].status = \"withdrawn\"\n        self.assertEqual(handle(self.house, self.who[\"staff\"], \"lot.search\", text=\"vase\"), [(\"L-01\", \"Celadon vase\")])\n\n    def test_search_finds_open_lots_by_title(self):"
+  }
+ ],
+ "lab": 5
+}

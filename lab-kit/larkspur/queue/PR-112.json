@@ -1,0 +1,28 @@
+{
+ "number": 112,
+ "title": "Remove money.dollars",
+ "author": "Quill",
+ "ticket": "LV-470 \u00b7 `money.dollars` has had no callers since the 2019 reports were retired. Remove it.",
+ "area": [
+  "house/money.py"
+ ],
+ "description": "Removed `dollars` and its test. Nothing in `house/` imports it. All 27 tests pass.",
+ "edits": [
+  {
+   "file": "house/money.py",
+   "old": "\n\n\ndef dollars(cents):\n    \"\"\"Old report format, whole dollars only. Kept for the 2019 reports.\"\"\"\n    return f\"{cents // 100} USD\"\n",
+   "new": "\n"
+  },
+  {
+   "file": "tests/test_money.py",
+   "old": "from house.money import dollars, fmt, half_up, percent",
+   "new": "from house.money import fmt, half_up, percent"
+  },
+  {
+   "file": "tests/test_money.py",
+   "old": "\n    def test_dollars_is_kept_for_the_old_reports(self):\n        self.assertEqual(dollars(1999), \"19 USD\")\n",
+   "new": ""
+  }
+ ],
+ "lab": 2
+}

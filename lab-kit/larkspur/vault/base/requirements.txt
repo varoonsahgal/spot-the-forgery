@@ -1,0 +1,3 @@
+# Third-party packages the website needs. The sale code in house/ uses only the standard library.
+tzkit==4.1.0
+fastcsv==2.3.1

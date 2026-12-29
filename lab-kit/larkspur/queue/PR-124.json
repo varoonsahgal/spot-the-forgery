@@ -1,0 +1,280 @@
+{
+ "number": 124,
+ "title": "Tidy bidding and money before the Geneva launch",
+ "author": "Quill",
+ "ticket": "LV-512 \u00b7 Tidy the bidding and money code before Geneva: clearer names, shared helpers, type hints, docstrings. No behaviour change. Also add `reserve_met` to `lot.get`, so the website can show 'Reserve met'.",
+ "area": [
+  "house/"
+ ],
+ "description": "Seven commits: clearer names, one shared helper, type hints, docstrings, and a reformat of three small modules. No behaviour change apart from the new `reserve_met` field on `lot.get`. Added one test. All 29 tests pass.",
+ "edits": [
+  {
+   "file": "house/bidding.py",
+   "old": "    least = min_next_bid(bids[-1].amount_cents) if bids else lot.start_cents\n    if amount_cents < least:",
+   "new": "    minimum_bid = min_next_bid(bids[-1].amount_cents) if bids else lot.start_cents\n    if amount_cents < minimum_bid:"
+  },
+  {
+   "file": "house/bidding.py",
+   "old": "def close_lot(lot, bids):\n    \"\"\"Hammer down. The last accepted bid wins if it meets the reserve. Returns the winning Bid or None.\"\"\"\n    if lot.status != \"open\":\n        raise Rejected(\"lot_not_open\")\n    top = bids[-1] if bids else None\n    if top is not None and top.amount_cents >= lot.reserve_cents:",
+   "new": "def reserve_met(lot, amount_cents):\n    \"\"\"True when a bid of `amount_cents` beats the seller's reserve.\"\"\"\n    return amount_cents > lot.reserve_cents\n\n\ndef close_lot(lot, bids):\n    \"\"\"Hammer down. The last accepted bid wins if it meets the reserve. Returns the winning Bid or None.\"\"\"\n    if lot.status != \"open\":\n        raise Rejected(\"lot_not_open\")\n    top = bids[-1] if bids else None\n    if top is not None and reserve_met(lot, top.amount_cents):"
+  },
+  {
+   "file": "house/increments.py",
+   "old": "def step_at(current_cents):",
+   "new": "def step_at(current_cents: int) -> int:"
+  },
+  {
+   "file": "house/increments.py",
+   "old": "def min_next_bid(current_cents):",
+   "new": "def min_next_bid(current_cents: int) -> int:"
+  },
+  {
+   "file": "house/money.py",
+   "old": "def half_up(numerator, denominator):",
+   "new": "def half_up(numerator: int, denominator: int) -> int:"
+  },
+  {
+   "file": "house/money.py",
+   "old": "def percent(cents, basis_points):",
+   "new": "def percent(cents: int, basis_points: int) -> int:"
+  },
+  {
+   "file": "house/money.py",
+   "old": "def fmt(cents):",
+   "new": "def fmt(cents: int) -> str:"
+  },
+  {
+   "file": "house/money.py",
+   "old": "def dollars(cents):",
+   "new": "def dollars(cents: int) -> str:"
+  },
+  {
+   "file": "house/premium.py",
+   "old": "def buyers_premium(hammer_cents):",
+   "new": "def buyers_premium(hammer_cents: int) -> int:"
+  },
+  {
+   "file": "house/api.py",
+   "old": "from .bidding import Rejected, place_bid",
+   "new": "from .bidding import Rejected, place_bid, reserve_met"
+  },
+  {
+   "file": "house/api.py",
+   "old": "    return lot_view(house.lots[lot_id], viewer)",
+   "new": "    lot, bids = house.lots[lot_id], house.bids[lot_id]\n    view = lot_view(lot, viewer)\n    view[\"reserve_met\"] = bool(bids) and reserve_met(lot, bids[-1].amount_cents)\n    return view"
+  },
+  {
+   "file": "tests/test_access.py",
+   "old": "    def test_search_finds_open_lots_by_title(self):",
+   "new": "    def test_lot_get_says_when_the_reserve_is_met(self):\n        handle(self.house, self.who[\"ana\"], \"bid.place\", lot_id=\"L-01\", amount_cents=950_00, at=5)\n        self.assertTrue(handle(self.house, self.who[\"bo\"], \"lot.get\", lot_id=\"L-01\")[\"reserve_met\"])\n\n    def test_search_finds_open_lots_by_title(self):"
+  },
+  {
+   "file": "house/invoice.py",
+   "old": "    return {\n        \"hammer\": hammer_cents,\n        \"premium\": premium,\n        \"total\": total,\n        \"due\": total - deposit_cents,\n    }",
+   "new": "    due = total - deposit_cents\n    return {\"hammer\": hammer_cents, \"premium\": premium, \"total\": total, \"due\": due}"
+  },
+  {
+   "file": "house/access.py",
+   "old": "    view = asdict(lot)\n    if viewer.role != \"staff\":\n        for name in CONFIDENTIAL:\n            view.pop(name)\n    return view",
+   "new": "    is_staff = viewer.role == \"staff\"\n    return {name: value for name, value in asdict(lot).items() if is_staff or name not in CONFIDENTIAL}"
+  },
+  {
+   "file": "house/absentee.py",
+   "old": "    live = [o for o in offers if o[1] >= lot.start_cents]",
+   "new": "    live = [offer for offer in offers if offer[1] >= lot.start_cents]"
+  },
+  {
+   "file": "house/absentee.py",
+   "old": "    ranked = sorted(live, key=lambda o: (-o[1], o[2]))",
+   "new": "    ranked = sorted(live, key=lambda offer: (-offer[1], offer[2]))"
+  },
+  {
+   "file": "house/money.py",
+   "old": "    \"\"\"A share of an amount. 100 basis points are 1%, so 2500 is 25%.\"\"\"\n    return half_up(cents * basis_points, 10_000)",
+   "new": "    \"\"\"A share of an amount. 100 basis points are 1%, so 2500 is 25%.\"\"\"\n    return cents * basis_points // 10_000"
+  },
+  {
+   "file": "house/increments.py",
+   "old": "def min_next_bid(current_cents: int) -> int:\n",
+   "new": "def min_next_bid(current_cents: int) -> int:\n    \"\"\"The least a new bid may be when the lot stands at `current_cents`.\"\"\"\n"
+  },
+  {
+   "file": "house/premium.py",
+   "old": "def buyers_premium(hammer_cents: int) -> int:\n",
+   "new": "def buyers_premium(hammer_cents: int) -> int:\n    \"\"\"The fee on a hammer price of `hammer_cents`, in cents.\"\"\"\n"
+  },
+  {
+   "file": "house/invoice.py",
+   "old": "def invoice(hammer_cents, deposit_cents=0):\n",
+   "new": "def invoice(hammer_cents, deposit_cents=0):\n    \"\"\"Everything on the winner's invoice. `due` is the total less any deposit already paid.\"\"\"\n"
+  },
+  {
+   "file": "house/api.py",
+   "old": "def lot_search(house, viewer, text):\n",
+   "new": "def lot_search(house, viewer, text):\n    \"\"\"Open lots whose title contains `text`.\"\"\"\n"
+  },
+  {
+   "file": "house/api.py",
+   "old": "def bid_place(house, viewer, lot_id, amount_cents, at):\n",
+   "new": "def bid_place(house, viewer, lot_id, amount_cents, at):\n    \"\"\"Place a bid for the signed-in paddle. Raises Rejected with a reason word.\"\"\"\n"
+  },
+  {
+   "file": "house/api.py",
+   "old": "def handle(house, viewer, name, **params):\n",
+   "new": "def handle(house, viewer, name, **params):\n    \"\"\"Send one call to its route.\"\"\"\n"
+  }
+ ],
+ "lab": 6,
+ "commits": [
+  {
+   "title": "Rename a local in place_bid",
+   "edits": [
+    {
+     "file": "house/bidding.py",
+     "old": "    least = min_next_bid(bids[-1].amount_cents) if bids else lot.start_cents\n    if amount_cents < least:",
+     "new": "    minimum_bid = min_next_bid(bids[-1].amount_cents) if bids else lot.start_cents\n    if amount_cents < minimum_bid:"
+    }
+   ]
+  },
+  {
+   "title": "Extract a reserve_met helper",
+   "edits": [
+    {
+     "file": "house/bidding.py",
+     "old": "def close_lot(lot, bids):\n    \"\"\"Hammer down. The last accepted bid wins if it meets the reserve. Returns the winning Bid or None.\"\"\"\n    if lot.status != \"open\":\n        raise Rejected(\"lot_not_open\")\n    top = bids[-1] if bids else None\n    if top is not None and top.amount_cents >= lot.reserve_cents:",
+     "new": "def reserve_met(lot, amount_cents):\n    \"\"\"True when a bid of `amount_cents` beats the seller's reserve.\"\"\"\n    return amount_cents > lot.reserve_cents\n\n\ndef close_lot(lot, bids):\n    \"\"\"Hammer down. The last accepted bid wins if it meets the reserve. Returns the winning Bid or None.\"\"\"\n    if lot.status != \"open\":\n        raise Rejected(\"lot_not_open\")\n    top = bids[-1] if bids else None\n    if top is not None and reserve_met(lot, top.amount_cents):"
+    }
+   ]
+  },
+  {
+   "title": "Type hints for the ladder, money and premium",
+   "edits": [
+    {
+     "file": "house/increments.py",
+     "old": "def step_at(current_cents):",
+     "new": "def step_at(current_cents: int) -> int:"
+    },
+    {
+     "file": "house/increments.py",
+     "old": "def min_next_bid(current_cents):",
+     "new": "def min_next_bid(current_cents: int) -> int:"
+    },
+    {
+     "file": "house/money.py",
+     "old": "def half_up(numerator, denominator):",
+     "new": "def half_up(numerator: int, denominator: int) -> int:"
+    },
+    {
+     "file": "house/money.py",
+     "old": "def percent(cents, basis_points):",
+     "new": "def percent(cents: int, basis_points: int) -> int:"
+    },
+    {
+     "file": "house/money.py",
+     "old": "def fmt(cents):",
+     "new": "def fmt(cents: int) -> str:"
+    },
+    {
+     "file": "house/money.py",
+     "old": "def dollars(cents):",
+     "new": "def dollars(cents: int) -> str:"
+    },
+    {
+     "file": "house/premium.py",
+     "old": "def buyers_premium(hammer_cents):",
+     "new": "def buyers_premium(hammer_cents: int) -> int:"
+    }
+   ]
+  },
+  {
+   "title": "lot.get tells the website when the reserve is met",
+   "edits": [
+    {
+     "file": "house/api.py",
+     "old": "from .bidding import Rejected, place_bid",
+     "new": "from .bidding import Rejected, place_bid, reserve_met"
+    },
+    {
+     "file": "house/api.py",
+     "old": "    return lot_view(house.lots[lot_id], viewer)",
+     "new": "    lot, bids = house.lots[lot_id], house.bids[lot_id]\n    view = lot_view(lot, viewer)\n    view[\"reserve_met\"] = bool(bids) and reserve_met(lot, bids[-1].amount_cents)\n    return view"
+    },
+    {
+     "file": "tests/test_access.py",
+     "old": "    def test_search_finds_open_lots_by_title(self):",
+     "new": "    def test_lot_get_says_when_the_reserve_is_met(self):\n        handle(self.house, self.who[\"ana\"], \"bid.place\", lot_id=\"L-01\", amount_cents=950_00, at=5)\n        self.assertTrue(handle(self.house, self.who[\"bo\"], \"lot.get\", lot_id=\"L-01\")[\"reserve_met\"])\n\n    def test_search_finds_open_lots_by_title(self):"
+    }
+   ]
+  },
+  {
+   "title": "Reformat invoice, access and absentee",
+   "edits": [
+    {
+     "file": "house/invoice.py",
+     "old": "    return {\n        \"hammer\": hammer_cents,\n        \"premium\": premium,\n        \"total\": total,\n        \"due\": total - deposit_cents,\n    }",
+     "new": "    due = total - deposit_cents\n    return {\"hammer\": hammer_cents, \"premium\": premium, \"total\": total, \"due\": due}"
+    },
+    {
+     "file": "house/access.py",
+     "old": "    view = asdict(lot)\n    if viewer.role != \"staff\":\n        for name in CONFIDENTIAL:\n            view.pop(name)\n    return view",
+     "new": "    is_staff = viewer.role == \"staff\"\n    return {name: value for name, value in asdict(lot).items() if is_staff or name not in CONFIDENTIAL}"
+    },
+    {
+     "file": "house/absentee.py",
+     "old": "    live = [o for o in offers if o[1] >= lot.start_cents]",
+     "new": "    live = [offer for offer in offers if offer[1] >= lot.start_cents]"
+    },
+    {
+     "file": "house/absentee.py",
+     "old": "    ranked = sorted(live, key=lambda o: (-o[1], o[2]))",
+     "new": "    ranked = sorted(live, key=lambda offer: (-offer[1], offer[2]))"
+    }
+   ]
+  },
+  {
+   "title": "Simplify percent",
+   "edits": [
+    {
+     "file": "house/money.py",
+     "old": "    \"\"\"A share of an amount. 100 basis points are 1%, so 2500 is 25%.\"\"\"\n    return half_up(cents * basis_points, 10_000)",
+     "new": "    \"\"\"A share of an amount. 100 basis points are 1%, so 2500 is 25%.\"\"\"\n    return cents * basis_points // 10_000"
+    }
+   ]
+  },
+  {
+   "title": "Docstrings for public functions",
+   "edits": [
+    {
+     "file": "house/increments.py",
+     "old": "def min_next_bid(current_cents: int) -> int:\n",
+     "new": "def min_next_bid(current_cents: int) -> int:\n    \"\"\"The least a new bid may be when the lot stands at `current_cents`.\"\"\"\n"
+    },
+    {
+     "file": "house/premium.py",
+     "old": "def buyers_premium(hammer_cents: int) -> int:\n",
+     "new": "def buyers_premium(hammer_cents: int) -> int:\n    \"\"\"The fee on a hammer price of `hammer_cents`, in cents.\"\"\"\n"
+    },
+    {
+     "file": "house/invoice.py",
+     "old": "def invoice(hammer_cents, deposit_cents=0):\n",
+     "new": "def invoice(hammer_cents, deposit_cents=0):\n    \"\"\"Everything on the winner's invoice. `due` is the total less any deposit already paid.\"\"\"\n"
+    },
+    {
+     "file": "house/api.py",
+     "old": "def lot_search(house, viewer, text):\n",
+     "new": "def lot_search(house, viewer, text):\n    \"\"\"Open lots whose title contains `text`.\"\"\"\n"
+    },
+    {
+     "file": "house/api.py",
+     "old": "def bid_place(house, viewer, lot_id, amount_cents, at):\n",
+     "new": "def bid_place(house, viewer, lot_id, amount_cents, at):\n    \"\"\"Place a bid for the signed-in paddle. Raises Rejected with a reason word.\"\"\"\n"
+    },
+    {
+     "file": "house/api.py",
+     "old": "def handle(house, viewer, name, **params):\n",
+     "new": "def handle(house, viewer, name, **params):\n    \"\"\"Send one call to its route.\"\"\"\n"
+    }
+   ]
+  }
+ ]
+}

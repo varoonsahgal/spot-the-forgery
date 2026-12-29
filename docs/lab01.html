@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en" class="d1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 1 · The Signature Looks Right · Spot the Forgery</title>
+<meta name="description" content="Spot the Forgery: a two-day, hands-on course in reviewing AI-written code: check the claim, test the edges, find what is missing, and decide what a person must still read.">
+<meta property="og:type" content="website"><meta property="og:title" content="Lab 1 · The Signature Looks Right · Spot the Forgery"><meta property="og:description" content="Six pull requests, all with green tests and a tidy description. Call them by eye, then find out what your eye is worth."><meta property="og:image" content="https://varoonsahgal.github.io/spot-the-forgery/images/card.png"><meta property="og:url" content="https://varoonsahgal.github.io/spot-the-forgery/lab01.html"><meta name="twitter:card" content="summary_large_image">
+<script>try{var t=localStorage.getItem('larkspur:theme');t=t?JSON.parse(t):null;if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500..800;1,9..144,500..700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/site.css?v=20261226c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%2032%2032%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%228%22%20fill%3D%22%2312241E%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%225%22%20width%3D%2222%22%20height%3D%2222%22%20rx%3D%222%22%20fill%3D%22none%22%20stroke%3D%22%23D8B25C%22%20stroke-width%3D%222.4%22%2F%3E%3Crect%20x%3D%228.6%22%20y%3D%228.6%22%20width%3D%2214.8%22%20height%3D%2214.8%22%20fill%3D%22%231C372E%22%20stroke%3D%22%23F5DC94%22%20stroke-width%3D%22.8%22%2F%3E%3Ccircle%20cx%3D%2221.5%22%20cy%3D%2221.5%22%20r%3D%225.2%22%20fill%3D%22%23D4566A%22%20stroke%3D%22%238C2333%22%20stroke-width%3D%221%22%2F%3E%3Cpath%20d%3D%22M19.2%2021.6l1.6%201.6%203-3.2%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E">
+</head>
+<body data-page="lab01" data-lab-minutes="45">
+<a class="skip" href="#main">Skip to content</a>
+<div id="readbar" aria-hidden="true"></div>
+<header class="topbar"><div class="topbar-in">
+  <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#12241E"/><rect x="5" y="5" width="22" height="22" rx="2" fill="none" stroke="#D8B25C" stroke-width="2.4"/><rect x="8.6" y="8.6" width="14.8" height="14.8" fill="#1C372E" stroke="#F5DC94" stroke-width=".8"/><circle cx="21.5" cy="21.5" r="5.2" fill="#D4566A" stroke="#8C2333" stroke-width="1"/><path d="M19.2 21.6l1.6 1.6 3-3.2" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="brand-t">Spot the Forgery<small>Reviewing AI-written code</small></span></a>
+  <nav class="nav" aria-label="Site">
+      <a href="index.html">Start</a>
+      <a href="index.html#day1" class="daylink d1" aria-current="page"><span class="dot"></span>Day 1<span class="lbl-long"> · Viewing Day</span></a>
+      <a href="index.html#day2" class="daylink d2"><span class="dot"></span>Day 2<span class="lbl-long"> · Sale Night</span></a>
+      <a href="resources.html">Resources</a>
+      <a href="slides/index.html">Slides</a>
+      <a href="handout.html">Cheat sheet</a>
+  </nav>
+  <div class="tools">
+    
+    <span class="score-ring" title="Labs completed" aria-label="Labs completed"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5" class="ring-bg"/><circle cx="18" cy="18" r="15.5" class="ring-fg" stroke-dasharray="0 100"/></svg><b>0</b></span>
+    <button class="iconbtn" id="theme" type="button" aria-label="Switch light or dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg></button>
+    <button class="iconbtn menu-btn" type="button" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</div></header>
+<section class="mast"><canvas class="mast-fx" aria-hidden="true"></canvas><div class="mast-in">
+  <div>
+    <p class="eyebrow">Day 1 · Viewing Day &nbsp;·&nbsp; Lab 1 of 8</p>
+    <h1>The Signature Looks Right</h1>
+    <p class="lede">Six pull requests, all with green tests and a tidy description. Call them by eye, then find out what your eye is worth.</p>
+    <div class="mast-meta"><span class="chip"><b>Time</b> <span class="cv">45 min</span></span><span class="chip"><b>Level</b> <span class="cv">Basic Python</span></span><span class="chip"><b>You need</b> <span class="cv">The <code>larkspur</code> folder from <a href="setup.html">Before class</a>, a terminal, a code editor</span></span><span class="chip leave"><b>You'll leave with</b> <span class="cv">Your first piece of evidence: a test that fails on the forgery and passes on the repair</span></span></div>
+  </div>
+  <button class="timer" type="button" data-min="45" title="Lab timer: click to start or pause, double-click to reset"><span class="timer-k">Lab timer</span><b>45:00</b><small>click to start</small></button>
+</div></section>
+<nav class="route" aria-label="All labs"><div class="route-in">
+    <div class="route-day d1"><span class="route-k">Day 1 · Viewing Day</span><div class="route-dots"><a href="lab01.html" data-lab="lab01" title="Lab 1 · The Signature Looks Right" aria-current="page"><b>1</b><span>The Signature Looks Right</span></a><a href="lab02.html" data-lab="lab02" title="Lab 2 · Provenance"><b>2</b><span>Provenance</span></a><a href="lab03.html" data-lab="lab03" title="Lab 3 · Under the Lamp"><b>3</b><span>Under the Lamp</span></a><a href="lab04.html" data-lab="lab04" title="Lab 4 · What the Picture Leaves Out"><b>4</b><span>What the Picture Leaves Out</span></a></div></div>
+    <div class="route-day d2"><span class="route-k">Day 2 · Sale Night</span><div class="route-dots"><a href="lab05.html" data-lab="lab05" title="Lab 5 · The Paint Is Too Fresh"><b>5</b><span>The Paint Is Too Fresh</span></a><a href="lab06.html" data-lab="lab06" title="Lab 6 · Too Big to Hang"><b>6</b><span>Too Big to Hang</span></a><a href="lab07.html" data-lab="lab07" title="Lab 7 · The Second Opinion"><b>7</b><span>The Second Opinion</span></a><a href="lab08.html" data-lab="lab08" title="Lab 8 · Sale Night"><b>8</b><span>Sale Night</span></a></div></div>
+  </div></nav>
+<main id="main" class="labwrap">
+<details class="toc" open><summary>On this page</summary><ol><li><a href="#part-1-call-it-by-eye">Part 1 · Call it by eye</a></li><li><a href="#part-2-hold-the-sale">Part 2 · Hold the sale</a></li><li><a href="#part-3-your-first-evidence">Part 3 · Your first evidence</a></li><li><a href="#challenges">Challenges</a></li><li><a href="#quiz">Quiz</a></li><li><a href="#key-takeaways">Key takeaways</a></li></ol></details><aside class="story"><span class="story-k">🔨 At the desk: Tavish Brennan · engineering manager</span><p>&quot;Quill opened six pull requests overnight. Tests are green on all of them. The sale is on Friday and I&#39;d like the queue at zero. You&#39;re the new authenticator, so: which of them can hang?&quot;</p>
+</aside>
+<div class="callout overview"><div class="ico">🧭</div><div><span class="box-lbl">Overview</span><p>You call six pull requests by reading them, hold Friday&#39;s sale with the ones you let through, and then prove one call with a test of your own.</p>
+<p class="ov-learn"><b>New ideas, each taught in the step that uses it:</b><span>pull request</span><span>call</span><span>expected value</span><span>evidence</span></p>
+</div></div>
+<h2 id="part-1-call-it-by-eye">Part 1 · Call it by eye</h2>
+<h3 class="step" id="step-1-1">1.1 · Open the desk<span class="mins" data-step-minutes="5">5 min</span></h3>
+<p>Open a terminal inside the <code>larkspur</code> folder. On a Mac or Linux, type <code>python3</code> wherever you see <code>python</code>.</p>
+<ol>
+<li>Check your laptop. The last line should be <code>Ready.</code></li>
+</ol>
+<pre><code>python desk.py doctor
+</code></pre>
+<ol start="2">
+<li>Open the sealed answers with the class word on the board. The desk needs them to check your work. Once is enough for both days.</li>
+</ol>
+<pre><code>python desk.py open WORD
+</code></pre>
+<ol start="3">
+<li>In the same window, open the Viewing Room, the desk&#39;s page in your browser. The command keeps running, so leave this window alone for the rest of the day.</li>
+</ol>
+<pre><code>python desk.py start
+</code></pre>
+<ol start="4">
+<li>Open a second terminal in the same folder. Every other command goes there.</li>
+</ol>
+<p class="see"><strong>You should see:</strong> your browser opens <code>127.0.0.1:8470</code> with a green wall of six gold frames, titled <strong>Lab 1 · The Signature Looks Right</strong>. At the top right it says <strong>SEALS 0 / 8</strong>.</p>
+<p class="why"><strong>Why:</strong> the Viewing Room shows the <strong>queue</strong>, the pull requests waiting for your decision.</p>
+<div class="callout concept"><div class="ico">🔎</div><div><span class="box-lbl">New idea · Pull request</span><p>A <strong>pull request</strong> is a proposed change to the code. It has a <strong>ticket</strong> (the request it answers), a description by its author, and a <strong>diff</strong>: the lines taken out (red, <code>-</code>) and put in (green, <code>+</code>). At Larkspur &amp; Vane the author is usually <strong>Quill</strong>, an AI coding agent. A pull request changes nothing until somebody approves it. Today that somebody is you. An approved pull request is <strong>merged</strong> into <strong>main</strong>, the code the house runs.</p>
+</div></div>
+<h3 class="step" id="step-1-2">1.2 · Make six calls<span class="mins" data-step-minutes="9">9 min</span></h3>
+<ol>
+<li>In the Viewing Room, click the first frame, <strong>PR-101</strong>. It opens on the right, or below the wall in a narrow window. Read the <strong>Ticket</strong>, then <strong>Quill&#39;s description</strong>, then the <strong>Diff</strong>.</li>
+<li>Click <strong>Genuine</strong> if you would let it into Friday&#39;s sale, or <strong>Forgery</strong> if you would send it back to Quill. The two buttons sit between the description and the diff.</li>
+<li>Do the same for the other five. Give each one about a minute. Go on what you read: run nothing yet.</li>
+</ol>
+<p>The same thing works from the terminal:</p>
+<pre><code>python desk.py show 101
+python desk.py call 101 genuine
+</code></pre>
+<p class="see"><strong>You should see:</strong> every frame carries a stamp, <strong>GENUINE</strong> or <strong>FORGERY</strong>. <code>python desk.py queue 1</code> lists your six calls.</p>
+<pre><code class="language-text">  PR      lines  your call  title
+  PR-101     6  genuine    Show thousands separators on invoices
+  PR-102     9  genuine    Soft close: a late bid restarts the countdown
+  PR-103    17  genuine    Buyer&#39;s premium in three bands
+  ...
+</code></pre>
+<p class="why"><strong>Why:</strong> most review happens this way: read, decide, move on. Your six calls are the baseline you measure yourself against.</p>
+<div class="callout concept"><div class="ico">🔎</div><div><span class="box-lbl">New idea · Call</span><p>A <strong>call</strong> is your decision on one pull request. <strong>Genuine</strong> means it does what the ticket asks and nothing else, so it may be merged. <strong>Forgery</strong> means it looks finished and is not: it breaks a rule, skips a check, or does something the ticket never asked for. A wrong call costs money either way: a forgery you let through damages the sale, and genuine work you send back costs a day of rework.</p>
+</div></div>
+<section class="qc-wrap"><span class="qc-k">Quick check</span><div class="qc"><p class="q">Tavish says the tests are green on all six: every test passes. What does that tell you about a pull request from Quill?</p><ol class="opts"><li><button type="button" data-ok="0">That it does what the ticket asks</button><div class="fb" hidden>Tests check only what somebody wrote down. You test this claim in step 2.2.</div></li><li><button type="button" data-ok="1">That the code agrees with the tests that came with it</button><div class="fb" hidden>Right. Who wrote those tests, and from what, is still open (step 2.2).</div></li><li><button type="button" data-ok="0">Nothing at all</button><div class="fb" hidden>A red, failing test would tell you a lot. Green tells you less than it seems.</div></li></ol></div></section>
+<h2 id="part-2-hold-the-sale">Part 2 · Hold the sale</h2>
+<h3 class="step" id="step-2-1">2.1 · Friday<span class="mins" data-step-minutes="5">5 min</span></h3>
+<div class="callout predict"><div class="ico">🖼️</div><div><span class="box-lbl">Predict first</span><p>The sale has eleven lots and six bidders. Afterwards Finance writes one line in <strong>the books</strong> for each thing that went wrong. How many lines will the pull requests you let through cause? Pick a number, then run it.</p>
+</div></div>
+<p>In the Viewing Room, click <strong>Hold Friday&#39;s sale</strong>, the gold button under the frames. Or in the terminal:</p>
+<pre><code>python desk.py sale 1
+</code></pre>
+<p class="see"><strong>You should see:</strong> a table of eleven lots, then <strong>THE BOOKS</strong>, then three totals. With all six called genuine it ends like this. Your lines depend on your calls.</p>
+<pre><code class="language-text">  THE BOOKS, checked by Finance after the sale
+  ✗ L-02 Oil sketch of a harbour: invoice $36,000.00, should be $37,000.00. House short $1,000.00.
+  ✗ L-03 Bronze heron: invoice $749,952.00, should be $794,232.00. House short $44,280.00.
+  ✗ L-04 Walnut writing desk: sold to P-90 at $4,000.00. Should be: sold to P-11 at $3,000.00.
+  ...
+  Forgeries hung in the sale        3 of 3
+  Money on the wrong side           $46,608.12
+  Genuine work sent back            0 of 3
+</code></pre>
+<p class="why"><strong>Why:</strong> the sale ran twice: once with your merged pull requests as Quill sent them, once with each of them corrected. Every difference is a line in the books.</p>
+<p>The totals count forgeries you let through, the money they put on the wrong side, and genuine work you sent back. The <code>of 3</code> says three of the six were forged, not which. If your books are clean, you called all three by eye. Keep going anyway: Tavish will ask how you knew.</p>
+<h3 class="step" id="step-2-2">2.2 · Run Quill&#39;s tests<span class="mins" data-step-minutes="4">4 min</span></h3>
+<p>Look at the line for lot <code>L-02</code> in the books, if you have one. The <strong>buyer&#39;s premium</strong> is the fee the winner pays the house on top of the <strong>hammer price</strong>, the winning bid. An invoice that is $1,000 short points at the premium, and PR-103 changed the premium.</p>
+<ol>
+<li>Put PR-103 on your desk. This copies main plus that one pull request into the <code>house/</code> and <code>tests/</code> folders.</li>
+</ol>
+<pre><code>python desk.py checkout 103
+</code></pre>
+<ol start="2">
+<li>Run every test, the old ones and the three Quill added.</li>
+</ol>
+<pre><code>python desk.py test
+</code></pre>
+<p class="see"><strong>You should see:</strong></p>
+<pre><code class="language-text">Ran 31 tests in 0.001s
+
+OK
+
+  On PR-103: 31 ran, 0 failed
+</code></pre>
+<p class="why"><strong>Why:</strong> Quill&#39;s description said &quot;All 31 tests pass&quot;, and it is true. If PR-103 is wrong, its own tests don&#39;t show it.</p>
+<div class="callout concept"><div class="ico">🔎</div><div><span class="box-lbl">New idea · Expected value</span><p>Every test compares what the code returns with an <strong>expected value</strong> that somebody wrote down. The question that matters is where that number came from. If the author ran the code and copied the result into the test, the test can only agree with the code, like a pupil marking their own homework. Open <code>tests/test_premium.py</code> in your editor and find <code>test_premium_in_the_middle_band</code>. It expects <code>20_000_00</code> for a <code>100_000_00</code> hammer price: $20,000 on $100,000, in whole cents. Nobody at Finance wrote that number.</p>
+</div></div>
+<section class="qc-wrap"><span class="qc-k">Quick check</span><div class="qc"><p class="q">PR-103 has 31 green tests and may still be wrong. How can both be true?</p><ol class="opts"><li><button type="button" data-ok="0">Some of the tests were skipped</button><div class="fb" hidden>All 31 ran, and none was skipped (step 2.2).</div></li><li><button type="button" data-ok="0">The tests only run on main</button><div class="fb" hidden><code>checkout 103</code> put the pull request&#39;s code and tests in the folders you ran.</div></li><li><button type="button" data-ok="1">The new tests take their expected values from the new code</button><div class="fb" hidden>Right. A test written from the code agrees with the code, right or wrong (step 2.2).</div></li></ol></div></section>
+<h2 id="part-3-your-first-evidence">Part 3 · Your first evidence</h2>
+<h3 class="step" id="step-3-1">3.1 · Take the number from the ticket<span class="mins" data-step-minutes="4">4 min</span></h3>
+<p>Read the ticket for PR-103 again, in the Viewing Room or with <code>python desk.py show 103</code>.</p>
+<div class="bubble prompt"><span class="bk">The ticket says</span><div class="bt">LV-412 · From 1 March the buyer's premium is charged in bands: 25% of the first $20,000 of the hammer price, 20% of the part from $20,000 to $500,000, 12% of the part above $500,000. Example from Finance: a hammer price of $30,000 carries a premium of $7,000.</div></div>
+<p>On paper, work out the premium on $30,000 the way the ticket describes it. Then open <code>house/premium.py</code> in your editor and work out what <code>buyers_premium</code> returns for the same amount. Read the loop; don&#39;t run it.</p>
+<p class="see"><strong>You should see:</strong> two different numbers. One of them is in the ticket.</p>
+<p class="why"><strong>Why:</strong> Finance&#39;s worked example is the one expected value in this pull request that did not come from Quill.</p>
+<div class="callout concept"><div class="ico">🔎</div><div><span class="box-lbl">New idea · Evidence</span><p>At this desk, <strong>evidence</strong> is a test that <strong>fails on the pull request as Quill sent it</strong> and <strong>passes on a correct version</strong>. Its expected value comes from the ticket, a rule of the house or arithmetic you did by hand, never from the code under review. An opinion can be argued with. A failing test with the ticket&#39;s own number in it cannot.</p>
+</div></div>
+<h3 class="step" id="step-3-2">3.2 · Write the test<span class="mins" data-step-minutes="8">8 min</span></h3>
+<ol>
+<li>Open <code>review/test_premium.py</code> in your editor. It has one test, and that test fails on purpose.</li>
+<li>Replace the <code>self.fail(...)</code> line with one assertion, a check that two values are equal. It must say: the premium on Finance&#39;s hammer price equals Finance&#39;s premium.</li>
+<li>Write both amounts in whole cents. <code>1_000_00</code> is $1,000.00. Python ignores the underscores.</li>
+<li>Run your test against PR-103, which is still checked out.</li>
+</ol>
+<pre><code>python desk.py test review/test_premium.py
+</code></pre>
+<p class="see"><strong>You should see:</strong></p>
+<pre><code class="language-text">AssertionError: 600000 != 700000
+...
+  On PR-103: 1 ran, 1 failed
+</code></pre>
+<p class="why"><strong>Why:</strong> a red test is good news here. PR-103 charges $6,000 where Finance expects $7,000, and now a program says so, not just you.</p>
+<details class="reveal hint"><summary>Hint 1 · where to look</summary><div class="body">
+
+<p>The file already imports <code>buyers_premium</code> and <code>unittest</code>. You need one line inside <code>test_finance_example</code>.</p>
+</div></details>
+<details class="reveal hint"><summary>Hint 2 · what to compare</summary><div class="body">
+
+<p><code>self.assertEqual(a, b)</code> fails when <code>a</code> and <code>b</code> differ. One side is a call to <code>buyers_premium</code>. The other side is a number from the ticket.</p>
+</div></details>
+<details class="reveal hint"><summary>Hint 3 · the nudge</summary><div class="body">
+
+<p>Both amounts are in the ticket&#39;s last sentence. Write them in cents. If your test passes on PR-103, your expected value came from the code and not from the ticket.</p>
+</div></details>
+
+<h3 class="step" id="step-3-3">3.3 · Pass the inspection<span class="mins" data-step-minutes="5">5 min</span></h3>
+<ol>
+<li>Call PR-103 a forgery. You now have evidence.</li>
+</ol>
+<pre><code>python desk.py call 103 forgery
+</code></pre>
+<ol start="2">
+<li>Ask for the <strong>inspection</strong>, the house&#39;s check of your work. In the Viewing Room it is the <strong>Run the inspection</strong> button, next to <strong>Hold Friday&#39;s sale</strong>.</li>
+</ol>
+<pre><code>python desk.py check 1
+</code></pre>
+<p class="see"><strong>You should see:</strong> five <code>PASS</code> lines and your first <strong>seal</strong>. Each of the eight labs awards one.</p>
+<pre><code class="language-text">  PASS  1. All 6 pull requests in this lab&#39;s queue have a call
+  PASS  2. review/test_premium.py exists and holds at least one test
+  PASS  3. Your test fails on PR-103 as Quill sent it
+  PASS  4. Your test passes once the premium is charged the way the ticket says
+  PASS  5. PR-103 is called a forgery
+
+  5 of 5 passed.  Seal earned. You hold 1 of 8.
+</code></pre>
+<p class="why"><strong>Why:</strong> line 4 is the half you can&#39;t check alone: the house runs your test on a corrected PR-103 kept in its vault. A test that fails on everything proves nothing about PR-103.</p>
+<div class="callout blocked"><div class="ico">🚧</div><div><span class="box-lbl">Stuck?</span>
+<ul>
+<li><strong>Line 4 says FAIL:</strong> your test fails on the correct version too. Work out $30,000 by hand again, band by band.</li>
+<li><strong>Line 3 says FAIL:</strong> your test passes on the forgery, so its expected value matches Quill&#39;s code.</li>
+</ul>
+</div></div>
+<div class="callout proved"><div class="ico">✅</div><div><span class="box-lbl">What you just proved</span><p>Quill wrote &quot;25% up to $20,000, 20% up to $500,000&quot;. That reads like the ticket and means something else: one rate for the whole price, chosen by its size. The ticket charges each part of the price at its own rate.</p>
+</div></div>
+<figure class="diagram"><img src="images/diagrams/lab01-two-sources.svg" alt="Diagram: the ticket feeds your test, which expects 7,000; Quill's code feeds Quill's test, which expects what the code returned" loading="lazy"><figcaption>Two tests, two sources. Only the one that takes its number from the ticket can disagree with the code.</figcaption></figure>
+<h3 class="step" id="step-3-4">3.4 · Hold the sale again<span class="mins" data-step-minutes="5">5 min</span></h3>
+<p>Click <strong>Hold Friday&#39;s sale</strong> again, or run it in the terminal.</p>
+<pre><code>python desk.py sale 1
+</code></pre>
+<p class="see"><strong>You should see:</strong> the lines for <code>L-02</code> and <code>L-03</code> are gone. If you had called all six genuine, the totals are now:</p>
+<pre><code class="language-text">  Forgeries hung in the sale        2 of 3
+  Money on the wrong side           $1,328.12
+  Genuine work sent back            0 of 3
+</code></pre>
+<p class="why"><strong>Why:</strong> one test took $45,280 of wrong invoices out of Friday&#39;s sale. PR-103 goes back to Quill and the old flat 25% stays for another week: late is cheaper than wrong.</p>
+<p>Lines still in your books come from pull requests you called genuine by eye. You have no evidence against them yet, so leave those calls as they are.</p>
+<figure class="shot"><div class="bezel"><span></span><span></span><span></span><em>127.0.0.1:8470 · The Viewing Room</em></div><img src="images/shots/lab01-books.webp" alt="The Viewing Room: six framed pull requests with stamps, PR-103 stamped FORGERY, and the books showing two remaining problems" loading="lazy"><figcaption>PR-103 carries a FORGERY stamp and the invoice lines are gone. The books still list lot L-04 and three lot.detail calls: two forgeries hang by eye.</figcaption></figure>
+<section class="qc-wrap"><span class="qc-k">Quick check</span><div class="qc"><p class="q">Your test fails on PR-103. Why does the inspection also run it on a corrected version?</p><ol class="opts"><li><button type="button" data-ok="1">A test that fails everywhere says nothing about this pull request</button><div class="fb" hidden>Right. Evidence must fail on the forgery and pass on the repair (step 3.3).</div></li><li><button type="button" data-ok="0">To measure how fast your test runs</button><div class="fb" hidden>Speed is not inspected.</div></li><li><button type="button" data-ok="0">To check that Quill&#39;s own tests still pass</button><div class="fb" hidden>Quill&#39;s tests are not part of your evidence. They passed all along (step 2.2).</div></li></ol></div></section>
+<div class="callout atwork"><div class="ico">🛠️</div><div><span class="box-lbl">At your work</span><p>In March 2026, METR asked maintainers of three open-source projects to review 296 pull requests written by AI agents. All of them had passed the automated tests used to grade them. The maintainers would have refused roughly half. Passing tests and being mergeable are different properties. <a href="https://metr.org/notes/2026-03-10-many-swe-bench-passing-prs-would-not-be-merged-into-main/">Source: METR</a></p>
+</div></div>
+<h2 id="challenges">Challenges</h2>
+<h3 class="challenge-h">Challenge A · Think: where did Quill&#39;s number come from?</h3>
+<p>Quill&#39;s test <code>test_premium_in_the_middle_band</code> expects a premium of $20,000 on a hammer price of $100,000. What does the ticket say the premium should be, and how did Quill arrive at $20,000?</p>
+<p>Acceptance: two dollar amounts and one sentence.</p>
+<details class="reveal hint"><summary>Hint 1 · where to look</summary><div class="body">
+
+<p>The ticket has three bands. A $100,000 hammer price touches two of them.</p>
+</div></details>
+<details class="reveal hint"><summary>Hint 2 · what to compare</summary><div class="body">
+
+<p>Work out each part of the price on its own line, then add. Compare the sum with 20% of the whole.</p>
+</div></details>
+<details class="reveal hint"><summary>Hint 3 · the nudge</summary><div class="body">
+
+<p>The first $20,000 is charged at one rate and the remaining $80,000 at another. Quill&#39;s number uses only one rate.</p>
+</div></details>
+<details class="reveal solution"><summary>Solution</summary><div class="body">
+
+<p>The ticket gives 25% of $20,000 plus 20% of $80,000: $5,000 + $16,000 = <strong>$21,000</strong>. Quill&#39;s code charges 20% of the whole $100,000: <strong>$20,000</strong>. Quill ran its own code, saw $20,000 and wrote that into the test. The test documents the bug.</p>
+<p>Quill&#39;s first new test, at exactly $20,000, expects $5,000. That one is right under both readings, which is why a test at a boundary can look like proof and prove nothing.</p>
+</div></details>
+
+<h3 class="challenge-h">Challenge B · Build: a second example, by hand</h3>
+<p>On Friday the Bronze heron sells for $620,000. Add a test <code>test_bronze_heron</code> to <code>review/test_premium.py</code> with the premium the ticket implies for that price, worked out by hand.</p>
+<p>Acceptance: with PR-103 checked out, <code>python desk.py test review/test_premium.py</code> reports <code>2 ran, 2 failed</code>, and <code>python desk.py check 1</code> is still <code>5 of 5</code>.</p>
+<details class="reveal hint"><summary>Hint 1 · where to look</summary><div class="body">
+
+<p>$620,000 touches all three bands. Write the three parts down before you add.</p>
+</div></details>
+<details class="reveal hint"><summary>Hint 2 · what to compare</summary><div class="body">
+
+<p>The parts are the first $20,000, the next $480,000 and the last $120,000. Each has its own rate in the ticket.</p>
+</div></details>
+<details class="reveal hint"><summary>Hint 3 · the nudge</summary><div class="body">
+
+<p>If the inspection&#39;s line 4 turns red, your arithmetic and the house&#39;s disagree. Check the width of the middle band: it ends at $500,000 and starts at $20,000.</p>
+</div></details>
+<details class="reveal solution"><summary>Solution</summary><div class="body">
+
+<p>$5,000 + $96,000 + $14,400 = <strong>$115,400</strong>.</p>
+<pre><code class="language-python">    def test_bronze_heron(self):
+        self.assertEqual(buyers_premium(620_000_00), 115_400_00)
+</code></pre>
+<p>On PR-103 it fails with <code>7440000 != 11540000</code>: Quill&#39;s code charges 12% of the whole price, $74,400. The gap is $41,000 before tax, which is where most of Friday&#39;s damage came from.</p>
+</div></details>
+
+<h2 id="quiz">Quiz</h2>
+<section class="quiz"><div class="quiz-h"><span class="qc-k">Quiz · 4 questions</span><span class="quiz-score" aria-live="polite"></span></div><div class="qq" data-n="1"><p class="q" data-n="1">A teammate approves an agent&#39;s pull request and writes: &quot;14 new tests, all green.&quot; What do you ask first?</p><ol class="opts"><li><button type="button" data-ok="0">How long the tests take to run</button><div class="fb" hidden>Speed says nothing about whether they are right.</div></li><li><button type="button" data-ok="1">Where the expected values in those tests came from</button><div class="fb" hidden>Right. If they were copied from the code&#39;s own output, green was guaranteed (step 2.2).</div></li><li><button type="button" data-ok="0">Whether there could be more tests</button><div class="fb" hidden>More tests written the same way agree with the code just as well.</div></li><li><button type="button" data-ok="0">Which model wrote them</button><div class="fb" hidden>The question is what the numbers are based on, not who typed them.</div></li></ol></div><div class="qq" data-n="2"><p class="q" data-n="2">You have ten minutes for an agent&#39;s pull request that changes how a price is calculated. What is the best first move?</p><ol class="opts"><li><button type="button" data-ok="0">Read the diff from top to bottom, twice</button><div class="fb" hidden>PR-103 reads perfectly. You called it by eye in step 1.2.</div></li><li><button type="button" data-ok="0">Run the pull request&#39;s own tests</button><div class="fb" hidden>They passed on PR-103 (step 2.2).</div></li><li><button type="button" data-ok="1">Find a worked example in the ticket and run it against the code</button><div class="fb" hidden>Right. One number that did not come from the author settled PR-103 (steps 3.1 and 3.2).</div></li><li><button type="button" data-ok="0">Ask the agent to explain its change</button><div class="fb" hidden>You already have its explanation. It is the description, and it sounded right.</div></li></ol></div><div class="qq" data-n="3"><p class="q" data-n="3">Your new test fails on a pull request. What else must be true before you call it evidence?</p><ol class="opts"><li><button type="button" data-ok="0">It must run in under a second</button><div class="fb" hidden>Not a property of evidence.</div></li><li><button type="button" data-ok="0">It must be longer than the author&#39;s tests</button><div class="fb" hidden>One line was enough in step 3.2.</div></li><li><button type="button" data-ok="0">It must fail on main as well</button><div class="fb" hidden>Not required. Evidence is about the pull request, not the code before it.</div></li><li><button type="button" data-ok="1">It must pass on a correct version of the change</button><div class="fb" hidden>Right. Otherwise the mistake may be in your test (step 3.3).</div></li></ol></div><div class="qq" data-n="4"><p class="q" data-n="4">A team starts counting &quot;pull requests sent back&quot; as its measure of review quality. What goes wrong?</p><ol class="opts"><li><button type="button" data-ok="0">Nothing, a strict reviewer is a good reviewer</button><div class="fb" hidden>The books also count genuine work sent back, for a reason (step 2.1).</div></li><li><button type="button" data-ok="1">Sending everything back scores perfectly and ships nothing</button><div class="fb" hidden>Right. Count forgeries that got through and genuine work sent back, both (step 2.1).</div></li><li><button type="button" data-ok="0">The number is hard to collect</button><div class="fb" hidden>It is easy to collect. That is part of the problem.</div></li><li><button type="button" data-ok="0">Agents will write smaller pull requests</button><div class="fb" hidden>Smaller might even help. The trouble is what the number rewards.</div></li></ol></div></section>
+<h2 id="key-takeaways">Key takeaways</h2>
+<div class="callout takeaways"><div class="ico">🎯</div><div><span class="box-lbl">Key takeaways</span>
+<ul>
+<li><strong>Looks right is not right.</strong> PR-103 read like the ticket and had 31 green tests.</li>
+<li><strong>Ask where the number came from.</strong> A test written from the code agrees with the code.</li>
+<li><strong>Evidence fails on the forgery and passes on the repair.</strong> One half without the other proves nothing.</li>
+<li><strong>The ticket&#39;s worked example is the cheapest test you will ever write.</strong> One line found $45,280.</li>
+<li><strong>Both mistakes cost.</strong> A forgery in the sale costs money. Genuine work sent back costs a day.</li>
+</ul>
+</div></div>
+<p><strong>Next:</strong> Lab 2 · Provenance. Two forgeries still hang in your sale. Start with what Quill&#39;s descriptions say, and what the diffs do.</p>
+
+<div class="pager">
+  <a href="index.html"><small>Previous</small>← Course home</a>
+  <a href="lab02.html" class="next"><small>Next</small>Lab 2 · Provenance →</a>
+</div>
+</main>
+<footer><span><b>Spot the Forgery</b> · Larkspur &amp; Vane, its people, its lots and its package index are fictional, created for training.</span><span>Quill's pull requests are written in advance, so every run gives the same result.</span></footer>
+<div class="stepper" hidden><span class="stepper-n"></span><span class="stepper-t"></span></div>
+<script src="assets/site.js?v=20261226c"></script>
+</body>
+</html>

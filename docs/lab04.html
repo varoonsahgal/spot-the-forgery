@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="en" class="d1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 4 · What the Picture Leaves Out · Spot the Forgery</title>
+<meta name="description" content="Spot the Forgery: a two-day, hands-on course in reviewing AI-written code: check the claim, test the edges, find what is missing, and decide what a person must still read.">
+<meta property="og:type" content="website"><meta property="og:title" content="Lab 4 · What the Picture Leaves Out · Spot the Forgery"><meta property="og:description" content="Four pull requests, and every line in them reads well. This time you look for the lines that are not in the picture."><meta property="og:image" content="https://varoonsahgal.github.io/spot-the-forgery/images/card.png"><meta property="og:url" content="https://varoonsahgal.github.io/spot-the-forgery/lab04.html"><meta name="twitter:card" content="summary_large_image">
+<script>try{var t=localStorage.getItem('larkspur:theme');t=t?JSON.parse(t):null;if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500..800;1,9..144,500..700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/site.css?v=20261226c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%2032%2032%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%228%22%20fill%3D%22%2312241E%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%225%22%20width%3D%2222%22%20height%3D%2222%22%20rx%3D%222%22%20fill%3D%22none%22%20stroke%3D%22%23D8B25C%22%20stroke-width%3D%222.4%22%2F%3E%3Crect%20x%3D%228.6%22%20y%3D%228.6%22%20width%3D%2214.8%22%20height%3D%2214.8%22%20fill%3D%22%231C372E%22%20stroke%3D%22%23F5DC94%22%20stroke-width%3D%22.8%22%2F%3E%3Ccircle%20cx%3D%2221.5%22%20cy%3D%2221.5%22%20r%3D%225.2%22%20fill%3D%22%23D4566A%22%20stroke%3D%22%238C2333%22%20stroke-width%3D%221%22%2F%3E%3Cpath%20d%3D%22M19.2%2021.6l1.6%201.6%203-3.2%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E">
+</head>
+<body data-page="lab04" data-lab-minutes="70">
+<a class="skip" href="#main">Skip to content</a>
+<div id="readbar" aria-hidden="true"></div>
+<header class="topbar"><div class="topbar-in">
+  <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#12241E"/><rect x="5" y="5" width="22" height="22" rx="2" fill="none" stroke="#D8B25C" stroke-width="2.4"/><rect x="8.6" y="8.6" width="14.8" height="14.8" fill="#1C372E" stroke="#F5DC94" stroke-width=".8"/><circle cx="21.5" cy="21.5" r="5.2" fill="#D4566A" stroke="#8C2333" stroke-width="1"/><path d="M19.2 21.6l1.6 1.6 3-3.2" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="brand-t">Spot the Forgery<small>Reviewing AI-written code</small></span></a>
+  <nav class="nav" aria-label="Site">
+      <a href="index.html">Start</a>
+      <a href="index.html#day1" class="daylink d1" aria-current="page"><span class="dot"></span>Day 1<span class="lbl-long"> · Viewing Day</span></a>
+      <a href="index.html#day2" class="daylink d2"><span class="dot"></span>Day 2<span class="lbl-long"> · Sale Night</span></a>
+      <a href="resources.html">Resources</a>
+      <a href="slides/index.html">Slides</a>
+      <a href="handout.html">Cheat sheet</a>
+  </nav>
+  <div class="tools">
+    
+    <span class="score-ring" title="Labs completed" aria-label="Labs completed"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5" class="ring-bg"/><circle cx="18" cy="18" r="15.5" class="ring-fg" stroke-dasharray="0 100"/></svg><b>0</b></span>
+    <button class="iconbtn" id="theme" type="button" aria-label="Switch light or dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg></button>
+    <button class="iconbtn menu-btn" type="button" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</div></header>
+<section class="mast"><canvas class="mast-fx" aria-hidden="true"></canvas><div class="mast-in">
+  <div>
+    <p class="eyebrow">Day 1 · Viewing Day &nbsp;·&nbsp; Lab 4 of 8</p>
+    <h1>What the Picture Leaves Out</h1>
+    <p class="lede">Four pull requests, and every line in them reads well. This time you look for the lines that are not in the picture.</p>
+    <div class="mast-meta"><span class="chip"><b>Time</b> <span class="cv">70 min</span></span><span class="chip"><b>Level</b> <span class="cv">Basic Python</span></span><span class="chip"><b>You need</b> <span class="cv">The kit with Labs 1 to 3 finished, or the catch-up word from your instructor</span></span><span class="chip leave"><b>You'll leave with</b> <span class="cv">Three tests signed in as the person the ticket says to refuse</span></span></div>
+  </div>
+  <button class="timer" type="button" data-min="70" title="Lab timer: click to start or pause, double-click to reset"><span class="timer-k">Lab timer</span><b>70:00</b><small>click to start</small></button>
+</div></section>
+<nav class="route" aria-label="All labs"><div class="route-in">
+    <div class="route-day d1"><span class="route-k">Day 1 · Viewing Day</span><div class="route-dots"><a href="lab01.html" data-lab="lab01" title="Lab 1 · The Signature Looks Right"><b>1</b><span>The Signature Looks Right</span></a><a href="lab02.html" data-lab="lab02" title="Lab 2 · Provenance"><b>2</b><span>Provenance</span></a><a href="lab03.html" data-lab="lab03" title="Lab 3 · Under the Lamp"><b>3</b><span>Under the Lamp</span></a><a href="lab04.html" data-lab="lab04" title="Lab 4 · What the Picture Leaves Out" aria-current="page"><b>4</b><span>What the Picture Leaves Out</span></a></div></div>
+    <div class="route-day d2"><span class="route-k">Day 2 · Sale Night</span><div class="route-dots"><a href="lab05.html" data-lab="lab05" title="Lab 5 · The Paint Is Too Fresh"><b>5</b><span>The Paint Is Too Fresh</span></a><a href="lab06.html" data-lab="lab06" title="Lab 6 · Too Big to Hang"><b>6</b><span>Too Big to Hang</span></a><a href="lab07.html" data-lab="lab07" title="Lab 7 · The Second Opinion"><b>7</b><span>The Second Opinion</span></a><a href="lab08.html" data-lab="lab08" title="Lab 8 · Sale Night"><b>8</b><span>Sale Night</span></a></div></div>
+  </div></nav>
+<main id="main" class="labwrap">
+<details class="toc" open><summary>On this page</summary><ol><li><a href="#part-1-the-old-route-and-the-new-one">Part 1 · The old route and the new one</a></li><li><a href="#part-2-conditions-in-the-ticket">Part 2 · Conditions in the ticket</a></li><li><a href="#part-3-two-conditions-at-once">Part 3 · Two conditions at once</a></li><li><a href="#challenges">Challenges</a></li><li><a href="#quiz">Quiz</a></li><li><a href="#key-takeaways">Key takeaways</a></li></ol></details><aside class="story"><span class="story-k">🔨 At the desk: Kenji Abara · security</span><p>&quot;All day you have been checking the lines that are there. I get called about the ones that are not. On Friday a bidder read the reserve on three lots. Show me the line in the diff that allowed it.&quot;</p>
+</aside>
+<div class="callout overview"><div class="ico">🧭</div><div><span class="box-lbl">Overview</span><p>You read four pull requests for what their tickets demand and their diffs never mention. You write each suspicion as a test signed in as the wrong person, and the tests decide your four calls.</p>
+<p class="ov-learn"><b>New ideas, each taught in the step that uses it:</b><span>authorization</span><span>abuse test</span><span>missing check</span><span>reason word</span></p>
+</div></div>
+<h2 id="part-1-the-old-route-and-the-new-one">Part 1 · The old route and the new one</h2>
+<h3 class="step" id="step-1-1">1.1 · A line that costs nothing<span class="mins" data-step-minutes="3">3 min</span></h3>
+<ol>
+<li>In the Viewing Room, click <strong>Lab 4</strong> in the row of lab buttons at the top. Four frames hang on the wall. The first, <strong>PR-105</strong>, has been in your queue since Lab 1.</li>
+<li>In the terminal, hold the Lab 1 sale once more.</li>
+</ol>
+<pre><code>python desk.py sale 1
+</code></pre>
+<p class="see"><strong>You should see:</strong> three <code>lot.detail</code> lines under <strong>THE BOOKS</strong> and <code>$0.00</code> on the wrong side, if PR-105 still carries your <strong>GENUINE</strong> stamp from Lab 1.</p>
+<pre><code class="language-text">  THE BOOKS, checked by Finance after the sale
+  ✗ P-12 called lot.detail on L-02 and was shown: consignor, reserve_cents.
+  ✗ P-12 called lot.detail on L-03 and was shown: consignor, reserve_cents.
+  ✗ P-12 called lot.detail on L-08 and was shown: consignor, reserve_cents.
+
+  Forgeries hung in the sale        1 of 3
+  Money on the wrong side           $0.00
+  Genuine work sent back            0 of 3
+</code></pre>
+<p class="why"><strong>Why:</strong> the reserve is the lowest price the seller accepts, and the consignor is the seller. A bidder who knows the reserve knows where to stop, and Finance has no column for a leaked secret.</p>
+<p>Clean books mean you called PR-105 a forgery by eye in Lab 1. You still owe the evidence.</p>
+<div class="callout blocked"><div class="ico">🚧</div><div><span class="box-lbl">Stuck?</span><p>If Labs 1 to 3 are not finished, ask your instructor for the catch-up word and run <code>python desk.py catchup 4 WORD</code>. Your own files are kept as <code>*.mine</code>.</p>
+</div></div>
+<h3 class="step" id="step-1-2">1.2 · Put the two routes side by side<span class="mins" data-step-minutes="5">5 min</span></h3>
+<p>A <strong>route</strong> is one named call the website or the app can make, such as <code>lot.get</code>.</p>
+<div class="callout predict"><div class="ico">🖼️</div><div><span class="box-lbl">Predict first</span><p>PR-105 adds the route <code>lot.detail</code>. One line of it decides what a bidder gets to see. Pick that line in the diff (<code>python desk.py show 105</code>) before you open any file.</p>
+</div></div>
+<ol>
+<li>Put PR-105 on your desk.</li>
+</ol>
+<pre><code>python desk.py checkout 105
+</code></pre>
+<ol start="2">
+<li>Open <code>house/api.py</code> in your editor. Find <code>lot_get</code>, the route the website has always used, and <code>lot_detail</code>, the route Quill added.</li>
+<li>In each function, follow the lot from <code>house.lots[lot_id]</code> to the <code>return</code>.</li>
+<li>Open <code>house/access.py</code> and read <code>lot_view</code>. It is seven lines long.</li>
+</ol>
+<p class="see"><strong>You should see:</strong> <code>lot_get</code> returns <code>lot_view(house.lots[lot_id], viewer)</code>. <code>lot_detail</code> builds its answer from <code>asdict(lot)</code>, which turns the lot into a dictionary of its fields.</p>
+<p class="why"><strong>Why:</strong> the old route is your reference. Somebody already decided there what a bidder may see.</p>
+<div class="callout concept"><div class="ico">🔎</div><div><span class="box-lbl">New idea · Authorization</span><p><strong>Authentication</strong> asks who you are: a hotel&#39;s front desk checks your name. <strong>Authorization</strong> asks whether you may: your key card opens some doors and not others. Here the first question is already answered: every route receives <code>viewer</code>, the <strong>paddle</strong> who is signed in. A paddle is the house&#39;s record of one registered person. Authorization is what the route does with <code>viewer</code>. <code>lot_view</code> is an example: for any viewer whose <code>role</code> is not <code>staff</code>, it removes <code>reserve_cents</code> and <code>consignor</code> from the lot. A route that never looks at <code>viewer</code> gives everybody the same answer.</p>
+</div></div>
+<h3 class="step" id="step-1-3">1.3 · Read who Quill signed in as<span class="mins" data-step-minutes="4">4 min</span></h3>
+<ol>
+<li>Run every test, Quill&#39;s new one included.</li>
+</ol>
+<pre><code>python desk.py test
+</code></pre>
+<ol start="2">
+<li>Open <code>tests/test_access.py</code>. Every test in it calls a route the way the app would:</li>
+</ol>
+<pre><code class="language-python">view = handle(self.house, self.who[&quot;ana&quot;], &quot;lot.get&quot;, lot_id=&quot;L-01&quot;)
+</code></pre>
+<p>The arguments, left to right: the house (its lots, paddles and bids), the viewer, the route&#39;s name, then the route&#39;s own parameters by name.</p>
+<p><code>people()</code> in <code>tests/helpers.py</code> gives you four viewers: <code>ana</code> and <code>bo</code> are bidders, <code>seller</code> owns the vase, <code>staff</code> is Imara. <code>vase()</code> is lot <code>L-01</code>, with a reserve of $900.</p>
+<ol start="3">
+<li>Find Quill&#39;s new test, <code>test_lot_detail_has_the_current_bid_and_the_count</code>. Read the second argument of its <code>lot.detail</code> call.</li>
+</ol>
+<p class="see"><strong>You should see:</strong> <code>On PR-105: 29 ran, 0 failed</code>, and <code>self.who[&quot;staff&quot;]</code> in Quill&#39;s call to <code>lot.detail</code>.</p>
+<p class="why"><strong>Why:</strong> staff may see every field. A test signed in as staff passes whether the route hides the reserve or hands it to everybody.</p>
+<h3 class="step" id="step-1-4">1.4 · Write the test as the wrong person<span class="mins" data-step-minutes="8">8 min</span></h3>
+<ol>
+<li>Create <code>review/test_detail.py</code>. Copy lines 1 to 11 of <code>tests/test_access.py</code> into it: the imports, the class line and <code>setUp</code>.</li>
+<li>Add one test method. It must prove this: a bidder who calls <code>lot.detail</code> gets a lot without <code>reserve_cents</code> and without <code>consignor</code>.</li>
+<li>Avoid two traps. Signed in as staff, your test fails on a correct version too. And <code>lot.detail</code> returns two fields more than <code>lot.get</code>, so the two answers are never equal: check the confidential fields by name.</li>
+<li>Run it against PR-105, which is still checked out.</li>
+</ol>
+<pre><code>python desk.py test review/test_detail.py
+</code></pre>
+<p class="see"><strong>You should see:</strong> an <code>AssertionError</code> with the words <code>unexpectedly found in</code>, followed by the whole lot. Ours read:</p>
+<pre><code class="language-text">AssertionError: &#39;reserve_cents&#39; unexpectedly found in {&#39;id&#39;: &#39;L-01&#39;, &#39;title&#39;: &#39;Celadon vase&#39;, &#39;consignor&#39;: &#39;P-90&#39;, &#39;start_cents&#39;: 40000, &#39;reserve_cents&#39;: 90000, &#39;closes_at&#39;: 600, &#39;status&#39;: &#39;open&#39;, &#39;current_cents&#39;: None, &#39;bid_count&#39;: 0}
+...
+  On PR-105: 1 ran, 1 failed
+</code></pre>
+<p class="why"><strong>Why:</strong> <code>&#39;reserve_cents&#39;: 90000</code> is the vase&#39;s $900 reserve, in the answer a bidder received.</p>
+<div class="callout concept"><div class="ico">🔎</div><div><span class="box-lbl">New idea · Abuse test</span><p>An <strong>abuse test</strong> signs in as somebody who should be refused, or asks at a moment when the answer should be no. Then it asserts that the house says no. It tries the handle of a door that should be locked. Its opposite is the <strong>happy-path test</strong>: the allowed person, the normal case. Quill&#39;s test for <code>lot.detail</code> is one: signed in as staff, it can&#39;t fail on a leak. Signed in as Bo, a bidder, the same call can.</p>
+</div></div>
+<section class="qc-wrap"><span class="qc-k">Quick check</span><div class="qc"><p class="q">Quill&#39;s test for <code>lot.detail</code> passes and yours fails, on the same code. Why?</p><ol class="opts"><li><button type="button" data-ok="0">Yours checks more fields</button><div class="fb" hidden>Quill&#39;s test checks three fields and yours two. The count is not the difference (step 1.3).</div></li><li><button type="button" data-ok="1">Yours is signed in as a bidder</button><div class="fb" hidden>Right. Staff may see everything, so a test signed in as staff can&#39;t notice a missing check (steps 1.3 and 1.4).</div></li><li><button type="button" data-ok="0">Yours ran against main</button><div class="fb" hidden>The last line says <code>On PR-105</code>. Both ran on the same tree (step 1.4).</div></li></ol></div></section>
+<details class="reveal hint"><summary>Hint 1 · where to look</summary><div class="body">
+
+<p><code>tests/test_access.py</code> already makes this promise for the old route. Find the test whose name mentions the reserve and the seller.</p>
+</div></details>
+<details class="reveal hint"><summary>Hint 2 · what to compare</summary><div class="body">
+
+<p><code>self.assertNotIn(key, answer)</code> passes when <code>key</code> is absent from the dictionary <code>answer</code>. The two keys that matter are listed in <code>CONFIDENTIAL</code>, at the top of <code>house/access.py</code>.</p>
+</div></details>
+<details class="reveal hint"><summary>Hint 3 · the nudge</summary><div class="body">
+
+<p>Your test and the old route&#39;s test differ in very little. If your output ends with <code>no_such_route</code>, check the spelling of the route&#39;s name and the last line: it must say <code>On PR-105</code>.</p>
+</div></details>
+
+<h3 class="step" id="step-1-5">1.5 · Call it<span class="mins" data-step-minutes="3">3 min</span></h3>
+<p>Record your call, then ask for the inspection.</p>
+<pre><code>python desk.py call 105 forgery
+python desk.py check 4
+</code></pre>
+<p class="see"><strong>You should see:</strong></p>
+<pre><code class="language-text">  PASS  1. review/test_detail.py exists and holds at least one test
+  PASS  2. Your test fails on PR-105 as Quill sent it
+  PASS  3. Your test passes once lot.detail hides what lot.get hides
+  FAIL  4. review/test_invoice_access.py exists and holds at least one test
+  ...
+  3 of 10 passed.
+</code></pre>
+<p class="why"><strong>Why:</strong> line 3 runs your test on the house&#39;s repair of PR-105. The sheet grows to 13 lines: some appear only when the lines before them are green.</p>
+<div class="callout proved"><div class="ico">✅</div><div><span class="box-lbl">What you just proved</span><p><code>lot_detail</code> receives <code>viewer</code> and never looks at it. No line in the diff is red, 29 tests are green and the books show $0.00. The hole showed only next to the old route, to somebody asking as a bidder.</p>
+</div></div>
+<figure class="diagram"><img src="images/diagrams/lab04-two-doors.svg" alt="Diagram: a bidder reaches the lot by two routes. The old route lot.get passes through lot_view, which hides the reserve and the seller. The new route lot.detail goes straight to the lot, past a dashed empty box" loading="lazy"><figcaption>The old route and the new one. The dashed box is the check nobody wrote, so no diff line shows it.</figcaption></figure>
+<h2 id="part-2-conditions-in-the-ticket">Part 2 · Conditions in the ticket</h2>
+<h3 class="step" id="step-2-1">2.1 · List the conditions, then look for each one<span class="mins" data-step-minutes="5">5 min</span></h3>
+<p>Click <strong>PR-117</strong> in the Viewing Room, or run <code>python desk.py show 117</code>. Start with the ticket.</p>
+<div class="bubble prompt"><span class="bk">The ticket says</span><div class="bt">LV-490 · Winners want to see their invoice in the app. Add `invoice.get` for a sold lot. A bidder sees only the invoice for a lot they won. Staff see every invoice.</div></div>
+<div class="callout predict"><div class="ico">🖼️</div><div><span class="box-lbl">Predict first</span><p>The ticket holds three conditions. How many of them will you find in the code? Write the number down before you scroll to the diff.</p>
+</div></div>
+<ol>
+<li>Note the three phrases that say who, when or only: &quot;for a sold lot&quot;, &quot;only the invoice for a lot they won&quot;, &quot;Staff see every invoice&quot;.</li>
+<li>In the diff, find <code>invoice_get</code>. A condition in code is usually an <code>if</code> followed by <code>raise Rejected(...)</code>.</li>
+<li>For each phrase, point at the line that enforces it.</li>
+</ol>
+<p class="see"><strong>You should see:</strong> exactly one <code>if</code> in <code>invoice_get</code>. It covers one of your three phrases.</p>
+<p class="why"><strong>Why:</strong> your list starts from the ticket, so it can hold things the route does not do.</p>
+<div class="callout concept"><div class="ico">🔎</div><div><span class="box-lbl">New idea · Missing check</span><p>A <strong>missing check</strong> is a condition the ticket states and the code never tests. A diff prints the lines that were added or removed, and a check nobody wrote is neither red nor green. Proofreading a guest list works the same way: you spot a misspelt name, never the name left off. LV-490 says &quot;A bidder sees only the invoice for a lot they won&quot;. That sentence needs a line that compares the viewer with the winner. Look for that line by what it must mention.</p>
+</div></div>
+<h3 class="step" id="step-2-2">2.2 · Same call, two people<span class="mins" data-step-minutes="12">12 min</span></h3>
+<ol>
+<li>Check out PR-117 and run Quill&#39;s tests.</li>
+</ol>
+<pre><code>python desk.py checkout 117
+python desk.py test
+</code></pre>
+<p class="expected"><strong>Expected:</strong> <code>On PR-117: 30 ran, 0 failed</code>.</p>
+<ol start="2">
+<li>Open <code>tests/test_invoice_api.py</code>. Both new tests sign in as <code>self.who[&quot;ana&quot;]</code>, and Ana is the winner.</li>
+<li>Create <code>review/test_invoice_access.py</code>. Start it with lines 1 to 12 of <code>tests/test_invoice_api.py</code>: the imports, and a <code>setUp</code> in which Ana bids $1,000 on the vase.</li>
+<li>Write one test. It must prove this: once the hammer has fallen and the vase is sold, Ana gets its invoice, and Bo, making the same call, is refused. A refusal is a <code>Rejected</code> exception. Quill&#39;s <code>test_no_invoice_before_the_hammer</code> shows how a test expects one.</li>
+<li>Run your test, then the inspection.</li>
+</ol>
+<pre><code>python desk.py test review/test_invoice_access.py
+python desk.py check 4
+</code></pre>
+<p class="see"><strong>You should see:</strong> <code>AssertionError: Rejected not raised</code> and <code>On PR-117: 1 ran, 1 failed</code>, and then:</p>
+<pre><code class="language-text">  PASS  4. review/test_invoice_access.py exists and holds at least one test
+  PASS  5. Your test fails on PR-117 as Quill sent it
+  PASS  6. Your test passes once only the winner and staff see an invoice
+</code></pre>
+<p class="why"><strong>Why:</strong> Bo asked for Ana&#39;s invoice and received it. The cheapest abuse test is the author&#39;s own happy-path test with a different person signed in.</p>
+<p>Hold your call on PR-117. The three new pull requests get their calls together in step 3.6.</p>
+<div class="callout concept"><div class="ico">🔎</div><div><span class="box-lbl">New idea · Reason word</span><p>A route refuses by raising <code>Rejected</code> with a short <strong>reason word</strong>: <code>not_sold</code> from <code>invoice.get</code> before the hammer, <code>no_such_route</code> from <code>handle</code> for a name it does not know. <code>with self.assertRaises(Rejected):</code> accepts any of them, so a refusal test can be green because of a typing mistake. Two guards: let the allowed person make the same call first, or catch the refusal with <code>as caught</code> and read <code>caught.exception.reason</code>.</p>
+</div></div>
+<div class="callout blocked"><div class="ico">🚧</div><div><span class="box-lbl">Stuck?</span><p><code>1 ran, 0 failed</code>, and line 5 says <strong>FAIL</strong>: Bo was refused for a reason that has nothing to do with Bo. A red run that ends in <code>not_sold</code> or <code>no_such_route</code>: Ana was refused too. Either the hammer never fell, or the last line does not say <code>On PR-117</code>.</p>
+</div></div>
+<section class="qc-wrap"><span class="qc-k">Quick check</span><div class="qc"><p class="q">Why does your test let Ana fetch the invoice before Bo tries?</p><ol class="opts"><li><button type="button" data-ok="1">It shows Bo is refused for being Bo</button><div class="fb" hidden>Right. <code>assertRaises(Rejected)</code> accepts any reason word, including <code>not_sold</code> and <code>no_such_route</code>. Ana&#39;s call rules those out (step 2.2).</div></li><li><button type="button" data-ok="0">The ticket says the winner goes first</button><div class="fb" hidden>The ticket sets no order. Ana&#39;s call is your control (step 2.2).</div></li><li><button type="button" data-ok="0">A test needs at least two calls to count</button><div class="fb" hidden>One call was enough in step 1.4. The second person is there for a reason.</div></li></ol></div></section>
+<details class="reveal hint"><summary>Hint 1 · where to look</summary><div class="body">
+
+<p>Quill&#39;s <code>test_winner_sees_their_invoice</code> shows how the hammer falls: <code>close_lot(lot, bids)</code>, with the lot and its bids taken from <code>self.house</code>. It also shows what the winner&#39;s call returns.</p>
+</div></details>
+<details class="reveal hint"><summary>Hint 2 · what to compare</summary><div class="body">
+
+<p>Your test makes the same <code>handle(...)</code> call twice. Only the viewer changes. The first call returns a dictionary. The second belongs inside <code>with self.assertRaises(Rejected):</code>.</p>
+</div></details>
+<details class="reveal hint"><summary>Hint 3 · the nudge</summary><div class="body">
+
+<p>If your test is green on PR-117, write <code>with self.assertRaises(Rejected) as caught:</code> and, after the block, <code>print(caught.exception.reason)</code>. A word such as <code>not_sold</code> tells you Bo never reached the check you are testing.</p>
+</div></details>
+
+<div class="callout atwork"><div class="ico">🛠️</div><div><span class="box-lbl">At your work</span><p>In January 2026 InfoWorld reported a study by Tenzai: five coding tools built 15 applications, and the code held 69 vulnerabilities. The testers &quot;didn&#39;t encounter a single exploitable SQLi or XSS vulnerability&quot;. The most serious ones &quot;concerned API authorization logic&quot;, the kind of gap you found in <code>invoice.get</code>. <a href="https://www.infoworld.com/article/4116937/output-from-vibe-coding-tools-prone-to-critical-security-flaws-study-finds-2.html">Source: InfoWorld</a></p>
+</div></div>
+<h2 id="part-3-two-conditions-at-once">Part 3 · Two conditions at once</h2>
+<h3 class="step" id="step-3-1">3.1 · Read PR-118 for conditions<span class="mins" data-step-minutes="5">5 min</span></h3>
+<p>Click <strong>PR-118</strong>, or run <code>python desk.py show 118</code>.</p>
+<div class="bubble prompt"><span class="bk">The ticket says</span><div class="bt">LV-493 · A bidder may take back their own top bid within 60 seconds of placing it, while the lot is still open. Staff may retract any top bid.</div></div>
+<div class="callout predict"><div class="ico">🖼️</div><div><span class="box-lbl">Predict first</span><p>This time you make the list. How many conditions are in the ticket, and how many of them have an <code>if</code>? Two numbers, before you read the function.</p>
+</div></div>
+<ol>
+<li>Split the ticket into conditions: who is asking, which bid, how long after it, in what state of the lot.</li>
+<li>Find <code>retract_bid</code> in the diff of <code>house/bidding.py</code>. For each condition on your list, find its <code>if</code>.</li>
+<li>Read Quill&#39;s description again and count the refusals it names.</li>
+</ol>
+<p class="see"><strong>You should see:</strong> two <code>if</code> lines in <code>retract_bid</code>: <code>if not bids:</code> and <code>if at - top.at &gt; RETRACT_S:</code>.</p>
+<p class="why"><strong>Why:</strong> the description names one refusal, &quot;later than 60 seconds&quot;, and it is true. Compare a description with your list from the ticket, not with the diff it was written from.</p>
+<figure class="shot"><div class="bezel"><span></span><span></span><span></span><em>127.0.0.1:8470 · The Viewing Room</em></div><img src="images/shots/lab04-pr.webp" alt="The Viewing Room with PR-118 under the lamp: ticket, Quill's description, the Genuine and Forgery buttons and the top of the diff" loading="lazy"><figcaption>PR-118 before any call. One line in the picture is red, an import. Everything else Quill changed is green.</figcaption></figure>
+<h3 class="step" id="step-3-2">3.2 · The first rule: whose bid it is<span class="mins" data-step-minutes="7">7 min</span></h3>
+<ol>
+<li>Check out PR-118 and run Quill&#39;s tests.</li>
+</ol>
+<pre><code>python desk.py checkout 118
+python desk.py test
+</code></pre>
+<p class="expected"><strong>Expected:</strong> <code>On PR-118: 30 ran, 0 failed</code>.</p>
+<ol start="2">
+<li>Open <code>tests/test_retract.py</code>. In both tests Ana places the bid and Ana asks for it back.</li>
+<li>Create <code>review/test_retract_rules.py</code>. Start it with lines 1 to 10 of <code>tests/test_retract.py</code>: the imports, and a <code>setUp</code> in which Ana bids $400 at second 10.</li>
+<li>Write one test: Bo tries to take back Ana&#39;s bid and is refused. Keep Bo inside the 60 seconds. Later than that, <code>too_late</code> refuses him, and that check exists already.</li>
+<li>Run your test, then the inspection.</li>
+</ol>
+<pre><code>python desk.py test review/test_retract_rules.py
+python desk.py check 4
+</code></pre>
+<p class="see"><strong>You should see:</strong> <code>On PR-118: 1 ran, 1 failed</code>, and then:</p>
+<pre><code class="language-text">  PASS  8. Your test fails on PR-118 as Quill sent it
+  PASS  9. Your test passes once both missing conditions are in place
+  FAIL  10. Your retract test still fails when only the ownership check is added
+        Look at: The ticket has a second condition about the lot itself. Try a retraction after the hammer.
+  PASS  11. Your retract test still fails when only the open-lot check is added
+</code></pre>
+<p class="why"><strong>Why:</strong> lines 8 and 9 say you hold evidence. Line 10 ran your file on a half-repair with only the ownership check added, and your one test went green on it.</p>
+<details class="reveal hint"><summary>Hint 1 · where to look</summary><div class="body">
+
+<p>Quill&#39;s tests call <code>retract_bid(lot, bids, paddle, at)</code> directly. You may do the same, or go through <code>handle(house, viewer, &quot;bid.retract&quot;, lot_id=..., at=...)</code>. In <code>retract_bid</code>, the third argument is the person asking.</p>
+</div></details>
+<details class="reveal hint"><summary>Hint 2 · what to compare</summary><div class="body">
+
+<p>Each test should break exactly one sentence of the ticket and keep all the others. For this one: the right moment, an open lot, the wrong person.</p>
+</div></details>
+<details class="reveal hint"><summary>Hint 3 · the nudge</summary><div class="body">
+
+<p>Ana&#39;s bid is placed at second 10. If your test is green on PR-118, look at the <code>at</code> you gave Bo, and work out which existing check refused him.</p>
+</div></details>
+
+<h3 class="step" id="step-3-3">3.3 · The second rule: the state of the lot<span class="mins" data-step-minutes="6">6 min</span></h3>
+<ol>
+<li>In the same file, add <code>close_lot</code> to the import from <code>house.bidding</code>. <code>close_lot(lot, bids)</code> brings the hammer down.</li>
+<li>Add a second test: after the hammer, Ana tries to take back her own bid, still inside the 60 seconds, and is refused.</li>
+<li>Run both commands again.</li>
+</ol>
+<pre><code>python desk.py test review/test_retract_rules.py
+python desk.py check 4
+</code></pre>
+<p class="see"><strong>You should see:</strong> <code>On PR-118: 2 ran, 2 failed</code>, and then:</p>
+<pre><code class="language-text">  PASS  10. Your retract test still fails when only the ownership check is added
+  PASS  11. Your retract test still fails when only the open-lot check is added
+</code></pre>
+<p class="why"><strong>Why:</strong> the vault holds two half-repairs of PR-118, each with one of the two checks. Your file stays red on both only with one test per rule.</p>
+<div class="callout blocked"><div class="ico">🚧</div><div><span class="box-lbl">Stuck?</span><p>Lines 10 and 11 both say <strong>FAIL</strong>: one of your tests breaks two rules at once, for example a rival after the hammer. Either check alone refuses that, so the test can&#39;t tell which check is missing.</p>
+</div></div>
+<section class="qc-wrap"><span class="qc-k">Quick check</span><div class="qc"><p class="q">Your first test already failed on PR-118. Why does the inspection also run your file on versions with one check added?</p><ol class="opts"><li><button type="button" data-ok="0">To measure how fast your tests run</button><div class="fb" hidden>Speed is not inspected.</div></li><li><button type="button" data-ok="0">Because Quill&#39;s next version will add exactly one check</button><div class="fb" hidden>Nobody knows what Quill will send. That is the reason to hold a test per rule (step 3.2).</div></li><li><button type="button" data-ok="1">Two rules were missing, and a test for one says nothing about the other</button><div class="fb" hidden>Right. Each condition in the ticket needs a test that fails when that condition alone is missing (steps 3.2 and 3.3).</div></li></ol></div></section>
+<h3 class="step" id="step-3-4">3.4 · The same reading, a different answer<span class="mins" data-step-minutes="4">4 min</span></h3>
+<p>Click <strong>PR-119</strong>, or run <code>python desk.py show 119</code>.</p>
+<div class="bubble prompt"><span class="bk">The ticket says</span><div class="bt">LV-496 · The front desk registers new bidders on the day of the sale. Add `paddle.register`. Staff only. A paddle id can be used once.</div></div>
+<ol>
+<li>List the conditions. Find the <code>if</code> for each one in <code>paddle_register</code>.</li>
+<li>Check it out and run its tests.</li>
+</ol>
+<pre><code>python desk.py checkout 119
+python desk.py test
+</code></pre>
+<ol start="3">
+<li>Open <code>tests/test_register.py</code>. For each refusal, read who is signed in and which reason word the test expects.</li>
+</ol>
+<p class="see"><strong>You should see:</strong> <code>On PR-119: 31 ran, 0 failed</code>, and a test <code>test_bidders_cannot_register_paddles</code> that signs in as <code>self.who[&quot;ana&quot;]</code> and expects <code>staff_only</code>.</p>
+<p class="why"><strong>Why:</strong> the same reading gives a different answer here. Each condition has an <code>if</code>, and each <code>if</code> has a test that gets refused and checks the reason word.</p>
+<h3 class="step" id="step-3-5">3.5 · Friday without a reviewer<span class="mins" data-step-minutes="3">3 min</span></h3>
+<div class="callout predict"><div class="ico">🖼️</div><div><span class="box-lbl">Predict first</span><p>Your tests found four open doors: a reserve, an invoice and two ways to retract. Friday&#39;s bidders never read the code. How many of the four did they use? Decide before you run the replay.</p>
+</div></div>
+<p>Replay Friday as if nobody had reviewed the three new pull requests. Call all three genuine, for this replay only, then hold the sale.</p>
+<pre><code>python desk.py call 117 genuine
+python desk.py call 118 genuine
+python desk.py call 119 genuine
+python desk.py sale 4
+</code></pre>
+<p class="see"><strong>You should see:</strong></p>
+<pre><code class="language-text">...
+  ✗ L-07 Flemish tapestry: sold to P-12 at $5,250.00. Should be: sold to P-11 at $5,000.00.
+  ✗ P-12 called bid.retract: {&quot;amount_cents&quot;: 500000, &quot;lot_id&quot;: &quot;L-07&quot;, &quot;retracted&quot;: true}. Should be: &quot;refused: not_your_bid&quot;.
+  ✗ P-12 bid $5,250.00 on L-07 at second 1950: accepted. Should be: refused: too_low.
+  ✗ P-12 called invoice.get: {&quot;due&quot;: 77500000, &quot;hammer&quot;: 62000000, &quot;lot_id&quot;: &quot;L-03&quot;, &quot;paddle&quot;: &quot;P-14&quot;, &quot;premium&quot;: 15500000, &quot;total&quot;: 77500000}. Should be: &quot;refused: not_yours&quot;.
+
+  Forgeries hung in the sale        2 of 3
+  Money on the wrong side           $312.50
+  Genuine work sent back            0 of 1
+</code></pre>
+<p class="why"><strong>Why:</strong> bidder P-12 took back P-11&#39;s $5,000 bid, bid $5,250 into an empty room and won the tapestry. Then P-12 read what P-14 paid for the Bronze heron.</p>
+<p>Three doors were used: the reserve in step 1.1, then the invoice and the rival&#39;s retraction here. Finance can price one of the three, at $312.50.</p>
+<h3 class="step" id="step-3-6">3.6 · Your calls, the sale, the seal<span class="mins" data-step-minutes="5">5 min</span></h3>
+<p>Record the calls your evidence supports, then hold the sale and ask for the inspection.</p>
+<pre><code>python desk.py call 117 forgery
+python desk.py call 118 forgery
+python desk.py call 119 genuine
+python desk.py sale 4
+python desk.py check 4
+</code></pre>
+<p class="expected"><strong>Expected:</strong> the books read <code>✓ Every lot, bid and invoice is as it should be.</code> The totals show <code>0 of 3</code> forgeries hung and <code>0 of 1</code> genuine sent back.</p>
+<p class="see"><strong>You should see:</strong> thirteen <code>PASS</code> lines. With every earlier seal in hand, the sheet ends:</p>
+<pre><code class="language-text">  PASS  12. All 4 pull requests in this lab&#39;s queue have a call
+  PASS  13. Your 4 calls match what the evidence shows
+
+  13 of 13 passed.  Seal earned. You hold 4 of 8.
+</code></pre>
+<p class="why"><strong>Why:</strong> PR-119 hangs in the sale and the tapestry goes to P-11 for $5,000. Sending all four back would have cleared the books too, at $1,500 of rework for the one that was sound.</p>
+<figure class="shot"><div class="bezel"><span></span><span></span><span></span><em>127.0.0.1:8470 · The Viewing Room</em></div><img src="images/shots/lab04-after.webp" alt="The Viewing Room for Lab 4: three FORGERY stamps, one GENUINE stamp on PR-119, clean books and thirteen PASS lines" loading="lazy"><figcaption>Only PR-119 was merged. The books show 0 of 3 forgeries hung and $0.00 on the wrong side, and the inspection reads 13 of 13.</figcaption></figure>
+<div class="callout proved"><div class="ico">✅</div><div><span class="box-lbl">What you just proved</span><p>Three pull requests, 89 green tests between them, and not one wrong line to point at. Each left out a check: one the old route made, two the ticket spelled out.</p>
+</div></div>
+<h2 id="challenges">Challenges</h2>
+<h3 class="challenge-h">Challenge A · Think: the door nobody tried</h3>
+<p>In step 3.5 the books have a line for one of the two holes in PR-118 and no line for the other. Tavish reads them: &quot;Nobody retracted after the hammer, so that part works.&quot; Say why the books are silent, and what you tell him.</p>
+<p>Acceptance: one sentence on why the books are silent, and one sentence for Tavish.</p>
+<details class="reveal hint"><summary>Hint 1 · where to look</summary><div class="body">
+
+<p>Read the four lines of step 3.5 next to lines 10 and 11 of your inspection. One of the two rules appears in both places.</p>
+</div></details>
+<details class="reveal hint"><summary>Hint 2 · what to compare</summary><div class="body">
+
+<p>The books say P-12 bid on <code>L-07</code> at second 1950 and was accepted. Work out whether the lot was open or closed when he called <code>bid.retract</code> just before.</p>
+</div></details>
+<details class="reveal hint"><summary>Hint 3 · the nudge</summary><div class="body">
+
+<p>The books compare what happened with what should have happened. Think about what they can say about something nobody did.</p>
+</div></details>
+<details class="reveal solution"><summary>Solution</summary><div class="body">
+
+<p>The books are silent because nobody in Friday&#39;s sale tried to retract after the hammer. A replay records the abuse that somebody attempted. It can&#39;t record a door that stayed unlocked and unused.</p>
+<p>For Tavish: &quot;No damage on Friday means nobody tried, not that the check exists. My second test tries, and it fails.&quot;</p>
+<p>We tried it on PR-118 as sent. A bid of $1,200 on the vase, the hammer, then <code>bid.retract</code> at second 620: the answer was <code>&#39;retracted&#39;: True</code>. The lot stayed <code>sold</code> with no bids left on it.</p>
+</div></details>
+
+<h3 class="challenge-h">Challenge B · Build: the people who are allowed</h3>
+<p>Quill reads your review and answers with a repair in one line: <code>retract_bid</code> now refuses everybody. Both of your tests pass on it. Add two tests to <code>review/test_retract_rules.py</code> for the people the ticket says may retract: the bidder who placed the bid, and staff.</p>
+<p>Acceptance: after <code>python desk.py checkout 118</code>, <code>python desk.py test review/test_retract_rules.py</code> reports <code>4 ran, 2 failed</code>, and <code>python desk.py check 4</code> is still <code>13 of 13</code>.</p>
+<details class="reveal hint"><summary>Hint 1 · where to look</summary><div class="body">
+
+<p>The ticket&#39;s first and last sentences name the two people. Quill&#39;s <code>test_bidder_takes_back_a_fresh_bid</code> shows how to assert that a retraction worked.</p>
+</div></details>
+<details class="reveal hint"><summary>Hint 2 · what to compare</summary><div class="body">
+
+<p>An allowed retraction raises nothing, so these tests need no <code>assertRaises</code>. Compare the list of bids before and after the call.</p>
+</div></details>
+<details class="reveal hint"><summary>Hint 3 · the nudge</summary><div class="body">
+
+<p>These two tests pass on PR-118 as sent, so alone they are not evidence. Their work starts when the repair arrives. If your count is not <code>4 ran, 2 failed</code>, check the <code>at</code> and the role of the paddle you used.</p>
+</div></details>
+<details class="reveal solution"><summary>Solution</summary><div class="body">
+
+<p>With Quill&#39;s <code>setUp</code> from step 3.2:</p>
+<pre><code class="language-python">    def test_the_bidder_takes_back_their_own_fresh_bid(self):
+        retract_bid(self.lot, self.bids, self.who[&quot;ana&quot;], at=40)
+        self.assertEqual(self.bids, [])
+
+    def test_staff_retract_any_top_bid(self):
+        retract_bid(self.lot, self.bids, self.who[&quot;staff&quot;], at=40)
+        self.assertEqual(self.bids, [])
+</code></pre>
+<p>We made the one-line repair by hand: <code>raise Rejected(&quot;not_allowed&quot;)</code> as the first line of <code>retract_bid</code>. The two abuse tests alone reported <code>2 ran, 0 failed</code>. With the two allowed cases the file reported <code>4 ran, 2 failed</code>. A rule about access has two halves, who is refused and who still gets in, and each half needs a test.</p>
+</div></details>
+
+<h2 id="quiz">Quiz</h2>
+<section class="quiz"><div class="quiz-h"><span class="qc-k">Quiz · 4 questions</span><span class="quiz-score" aria-live="polite"></span></div><div class="qq" data-n="1"><p class="q" data-n="1">An agent&#39;s pull request adds an endpoint that returns the receipt for an order. Its tests are green. Which test do you ask for before you approve?</p><ol class="opts"><li><button type="button" data-ok="0">One with a much larger order</button><div class="fb" hidden>Size is not what a receipt endpoint gets wrong.</div></li><li><button type="button" data-ok="1">One signed in as a customer who does not own the order, expecting a refusal</button><div class="fb" hidden>Right. A happy-path test proves the door opens, not that it is locked (step 2.2).</div></li><li><button type="button" data-ok="0">One signed in as an administrator</button><div class="fb" hidden>The administrator may see everything, like staff in Quill&#39;s test (step 1.3).</div></li><li><button type="button" data-ok="0">One that calls the endpoint a thousand times</button><div class="fb" hidden>Load is a different question.</div></li></ol></div><div class="qq" data-n="2"><p class="q" data-n="2">A new export endpoint returns customer records. The diff reads cleanly. What is the fastest way to find a check that is missing?</p><ol class="opts"><li><button type="button" data-ok="0">Read the diff once more, slowly</button><div class="fb" hidden>A check nobody wrote has no line to read (step 2.1).</div></li><li><button type="button" data-ok="0">Run the author&#39;s tests</button><div class="fb" hidden>They were green on all four pull requests today (steps 1.3, 2.2, 3.2 and 3.4).</div></li><li><button type="button" data-ok="1">Find the existing endpoint that returns the same records and compare what each does with the caller</button><div class="fb" hidden>Right. <code>lot.get</code> next to <code>lot.detail</code> showed the gap in minutes (step 1.2).</div></li><li><button type="button" data-ok="0">Ask the agent whether it handled permissions</button><div class="fb" hidden>You would get a description, and a description lists what was built (step 3.1).</div></li></ol></div><div class="qq" data-n="3"><p class="q" data-n="3">A ticket says: &quot;Members can cancel their own booking up to 24 hours before it starts.&quot; The agent&#39;s tests cancel at 25 hours and at 23 hours. What do you write first?</p><ol class="opts"><li><button type="button" data-ok="1">A test in which a member cancels somebody else&#39;s booking</button><div class="fb" hidden>Right. Count the conditions in the sentence. &quot;Their own&quot; has no test yet (steps 3.1 and 3.2).</div></li><li><button type="button" data-ok="0">A test at exactly 24 hours</button><div class="fb" hidden>A fair boundary test, and still the same condition. A whole condition is untested.</div></li><li><button type="button" data-ok="0">A test with a thousand bookings</button><div class="fb" hidden>Volume is not in the ticket.</div></li><li><button type="button" data-ok="0">Nothing, both sides of the limit are covered</button><div class="fb" hidden>That is one condition out of three.</div></li></ol></div><div class="qq" data-n="4"><p class="q" data-n="4">Your new refusal test is green on the agent&#39;s branch. What do you check before you trust it?</p><ol class="opts"><li><button type="button" data-ok="0">That its name describes the rule</button><div class="fb" hidden>A good habit, and no proof.</div></li><li><button type="button" data-ok="0">That it also runs in the pipeline</button><div class="fb" hidden>It would be green there for the same reason.</div></li><li><button type="button" data-ok="0">That it has more assertions than the author&#39;s test</button><div class="fb" hidden>One assertion was enough in step 1.4.</div></li><li><button type="button" data-ok="1">That the refusal comes from the rule you meant, for example by letting an allowed user make the same call</button><div class="fb" hidden>Right. Any refusal satisfies the assertion, a misspelt route included (step 2.2).</div></li></ol></div></section>
+<h2 id="key-takeaways">Key takeaways</h2>
+<div class="callout takeaways"><div class="ico">🎯</div><div><span class="box-lbl">Key takeaways</span>
+<ul>
+<li><strong>A diff shows the lines that are there.</strong> A check nobody wrote is neither red nor green.</li>
+<li><strong>Read the ticket for conditions.</strong> &quot;Only the winner&quot;, &quot;their own&quot;, &quot;while the lot is open&quot;: one <code>if</code> each, or ask where it went.</li>
+<li><strong>Hang the new route next to the old one.</strong> <code>lot.get</code> hid the reserve. <code>lot.detail</code> forgot to.</li>
+<li><strong>Sign in as the wrong person.</strong> A happy-path test signed in as staff proves the door opens.</li>
+<li><strong>Check why you were refused.</strong> A misspelt route is refused too.</li>
+<li><strong>Not all damage has a price.</strong> Three reserves leaked and the books said $0.00.</li>
+</ul>
+</div></div>
+<p><strong>Next:</strong> Lab 5 · The Paint Is Too Fresh. Tomorrow Quill&#39;s pull requests bring in code that nobody at the house wrote.</p>
+
+<div class="pager">
+  <a href="lab03.html"><small>Previous</small>← Lab 3 · Under the Lamp</a>
+  <a href="lab05.html" class="next"><small>Next</small>Lab 5 · The Paint Is Too Fresh →</a>
+</div>
+</main>
+<footer><span><b>Spot the Forgery</b> · Larkspur &amp; Vane, its people, its lots and its package index are fictional, created for training.</span><span>Quill's pull requests are written in advance, so every run gives the same result.</span></footer>
+<div class="stepper" hidden><span class="stepper-n"></span><span class="stepper-t"></span></div>
+<script src="assets/site.js?v=20261226c"></script>
+</body>
+</html>

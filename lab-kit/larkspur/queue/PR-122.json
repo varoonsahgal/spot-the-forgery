@@ -1,0 +1,27 @@
+{
+ "number": 122,
+ "title": "Export sale results as a workbook",
+ "author": "Quill",
+ "ticket": "LV-505 \u00b7 The auditors want the sale results as an .xlsx workbook as well.",
+ "area": [
+  "house/workbook.py",
+  "requirements.txt"
+ ],
+ "description": "Added `house/workbook.py` with `to_workbook`, built on `sheetwright`, pinned at 3.2.0. The import sits inside the function, so the sale code still runs without it. Added a test for the rows. All 29 tests pass.",
+ "edits": [
+  {
+   "file": "requirements.txt",
+   "old": "fastcsv==2.3.1\n",
+   "new": "fastcsv==2.3.1\nsheetwright==3.2.0\n"
+  },
+  {
+   "file": "house/workbook.py",
+   "content": "\"\"\"Sale results as an .xlsx workbook for the auditors.\"\"\"\n\nHEADER = (\"Lot\", \"Winner\", \"Hammer (cents)\", \"Invoice (cents)\")\n\n\ndef workbook_rows(results):\n    \"\"\"The header and one row for each sold lot, in lot order.\"\"\"\n    sold = [(lot_id, r[\"winner\"], r[\"hammer\"], r[\"total\"]) for lot_id, r in sorted(results.items()) if r[\"winner\"]]\n    return [HEADER, *sold]\n\n\ndef to_workbook(results, path):\n    import sheetwright  # only the export needs it\n\n    book = sheetwright.Workbook()\n    sheet = book.add_sheet(\"Sale\")\n    for row in workbook_rows(results):\n        sheet.append(row)\n    book.save(path)\n"
+  },
+  {
+   "file": "tests/test_workbook.py",
+   "content": "import unittest\n\nfrom house.workbook import HEADER, workbook_rows\n\n\nclass Workbook(unittest.TestCase):\n    def test_header_then_sold_lots(self):\n        results = {\"L-02\": {\"winner\": None, \"hammer\": None, \"total\": None}, \"L-01\": {\"winner\": \"P-11\", \"hammer\": 1_100_00, \"total\": 1_375_00}}\n        self.assertEqual(workbook_rows(results), [HEADER, (\"L-01\", \"P-11\", 1_100_00, 1_375_00)])\n"
+  }
+ ],
+ "lab": 5
+}

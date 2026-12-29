@@ -1,0 +1,38 @@
+{
+ "number": 118,
+ "title": "Bidders can retract a mistaken bid",
+ "author": "Quill",
+ "ticket": "LV-493 \u00b7 A bidder may take back their own top bid within 60 seconds of placing it, while the lot is still open. Staff may retract any top bid.",
+ "area": [
+  "house/bidding.py",
+  "house/api.py"
+ ],
+ "description": "Added `retract_bid` and the `bid.retract` route. A retraction later than 60 seconds is refused. Added two tests. All 30 tests pass.",
+ "edits": [
+  {
+   "file": "house/bidding.py",
+   "old": "from .lots import Bid\n",
+   "new": "from .lots import Bid\n\nRETRACT_S = 60  # how long a bidder has to take a bid back\n"
+  },
+  {
+   "file": "house/bidding.py",
+   "old": "    bids.append(bid)\n    return bid\n",
+   "new": "    bids.append(bid)\n    return bid\n\n\ndef retract_bid(lot, bids, paddle, at):\n    \"\"\"Take back the top bid, within 60 seconds of placing it.\"\"\"\n    if not bids:\n        raise Rejected(\"no_bids\")\n    top = bids[-1]\n    if at - top.at > RETRACT_S:\n        raise Rejected(\"too_late\")\n    return bids.pop()\n"
+  },
+  {
+   "file": "house/api.py",
+   "old": "from .bidding import Rejected, place_bid",
+   "new": "from .bidding import Rejected, place_bid, retract_bid"
+  },
+  {
+   "file": "house/api.py",
+   "old": "    return {\"lot_id\": bid.lot_id, \"amount_cents\": bid.amount_cents, \"at\": bid.at}\n",
+   "new": "    return {\"lot_id\": bid.lot_id, \"amount_cents\": bid.amount_cents, \"at\": bid.at}\n\n\n@route(\"bid.retract\")\ndef bid_retract(house, viewer, lot_id, at):\n    gone = retract_bid(house.lots[lot_id], house.bids[lot_id], viewer, at)\n    return {\"lot_id\": gone.lot_id, \"amount_cents\": gone.amount_cents, \"retracted\": True}\n"
+  },
+  {
+   "file": "tests/test_retract.py",
+   "content": "import unittest\n\nfrom house.bidding import Rejected, place_bid, retract_bid\nfrom tests.helpers import people, vase\n\n\nclass Retract(unittest.TestCase):\n    def setUp(self):\n        self.lot, self.bids, self.who = vase(), [], people()\n        place_bid(self.lot, self.bids, self.who[\"ana\"], 400_00, at=10)\n\n    def test_bidder_takes_back_a_fresh_bid(self):\n        retract_bid(self.lot, self.bids, self.who[\"ana\"], at=40)\n        self.assertEqual(self.bids, [])\n\n    def test_too_late_after_a_minute(self):\n        with self.assertRaises(Rejected):\n            retract_bid(self.lot, self.bids, self.who[\"ana\"], at=71)\n"
+  }
+ ],
+ "lab": 4
+}

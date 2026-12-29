@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang="en" class="d1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lab 2 · Provenance · Spot the Forgery</title>
+<meta name="description" content="Spot the Forgery: a two-day, hands-on course in reviewing AI-written code: check the claim, test the edges, find what is missing, and decide what a person must still read.">
+<meta property="og:type" content="website"><meta property="og:title" content="Lab 2 · Provenance · Spot the Forgery"><meta property="og:description" content="Every pull request arrives with its author&amp;#39;s own account of it. Check that account against the diff, then teach a script to do the first reading."><meta property="og:image" content="https://varoonsahgal.github.io/spot-the-forgery/images/card.png"><meta property="og:url" content="https://varoonsahgal.github.io/spot-the-forgery/lab02.html"><meta name="twitter:card" content="summary_large_image">
+<script>try{var t=localStorage.getItem('larkspur:theme');t=t?JSON.parse(t):null;if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500..800;1,9..144,500..700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/site.css?v=20261226c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%2032%2032%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%228%22%20fill%3D%22%2312241E%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%225%22%20width%3D%2222%22%20height%3D%2222%22%20rx%3D%222%22%20fill%3D%22none%22%20stroke%3D%22%23D8B25C%22%20stroke-width%3D%222.4%22%2F%3E%3Crect%20x%3D%228.6%22%20y%3D%228.6%22%20width%3D%2214.8%22%20height%3D%2214.8%22%20fill%3D%22%231C372E%22%20stroke%3D%22%23F5DC94%22%20stroke-width%3D%22.8%22%2F%3E%3Ccircle%20cx%3D%2221.5%22%20cy%3D%2221.5%22%20r%3D%225.2%22%20fill%3D%22%23D4566A%22%20stroke%3D%22%238C2333%22%20stroke-width%3D%221%22%2F%3E%3Cpath%20d%3D%22M19.2%2021.6l1.6%201.6%203-3.2%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E">
+</head>
+<body data-page="lab02" data-lab-minutes="60">
+<a class="skip" href="#main">Skip to content</a>
+<div id="readbar" aria-hidden="true"></div>
+<header class="topbar"><div class="topbar-in">
+  <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#12241E"/><rect x="5" y="5" width="22" height="22" rx="2" fill="none" stroke="#D8B25C" stroke-width="2.4"/><rect x="8.6" y="8.6" width="14.8" height="14.8" fill="#1C372E" stroke="#F5DC94" stroke-width=".8"/><circle cx="21.5" cy="21.5" r="5.2" fill="#D4566A" stroke="#8C2333" stroke-width="1"/><path d="M19.2 21.6l1.6 1.6 3-3.2" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="brand-t">Spot the Forgery<small>Reviewing AI-written code</small></span></a>
+  <nav class="nav" aria-label="Site">
+      <a href="index.html">Start</a>
+      <a href="index.html#day1" class="daylink d1" aria-current="page"><span class="dot"></span>Day 1<span class="lbl-long"> · Viewing Day</span></a>
+      <a href="index.html#day2" class="daylink d2"><span class="dot"></span>Day 2<span class="lbl-long"> · Sale Night</span></a>
+      <a href="resources.html">Resources</a>
+      <a href="slides/index.html">Slides</a>
+      <a href="handout.html">Cheat sheet</a>
+  </nav>
+  <div class="tools">
+    
+    <span class="score-ring" title="Labs completed" aria-label="Labs completed"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5" class="ring-bg"/><circle cx="18" cy="18" r="15.5" class="ring-fg" stroke-dasharray="0 100"/></svg><b>0</b></span>
+    <button class="iconbtn" id="theme" type="button" aria-label="Switch light or dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg></button>
+    <button class="iconbtn menu-btn" type="button" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</div></header>
+<section class="mast"><canvas class="mast-fx" aria-hidden="true"></canvas><div class="mast-in">
+  <div>
+    <p class="eyebrow">Day 1 · Viewing Day &nbsp;·&nbsp; Lab 2 of 8</p>
+    <h1>Provenance</h1>
+    <p class="lede">Every pull request arrives with its author&#39;s own account of it. Check that account against the diff, then teach a script to do the first reading.</p>
+    <div class="mast-meta"><span class="chip"><b>Time</b> <span class="cv">60 min</span></span><span class="chip"><b>Level</b> <span class="cv">Basic Python</span></span><span class="chip"><b>You need</b> <span class="cv">The kit with Lab 1 finished, the Viewing Room still open, your code editor</span></span><span class="chip leave"><b>You'll leave with</b> <span class="cv">A script that flags three moves a description leaves out, and two more pieces of evidence</span></span></div>
+  </div>
+  <button class="timer" type="button" data-min="60" title="Lab timer: click to start or pause, double-click to reset"><span class="timer-k">Lab timer</span><b>60:00</b><small>click to start</small></button>
+</div></section>
+<nav class="route" aria-label="All labs"><div class="route-in">
+    <div class="route-day d1"><span class="route-k">Day 1 · Viewing Day</span><div class="route-dots"><a href="lab01.html" data-lab="lab01" title="Lab 1 · The Signature Looks Right"><b>1</b><span>The Signature Looks Right</span></a><a href="lab02.html" data-lab="lab02" title="Lab 2 · Provenance" aria-current="page"><b>2</b><span>Provenance</span></a><a href="lab03.html" data-lab="lab03" title="Lab 3 · Under the Lamp"><b>3</b><span>Under the Lamp</span></a><a href="lab04.html" data-lab="lab04" title="Lab 4 · What the Picture Leaves Out"><b>4</b><span>What the Picture Leaves Out</span></a></div></div>
+    <div class="route-day d2"><span class="route-k">Day 2 · Sale Night</span><div class="route-dots"><a href="lab05.html" data-lab="lab05" title="Lab 5 · The Paint Is Too Fresh"><b>5</b><span>The Paint Is Too Fresh</span></a><a href="lab06.html" data-lab="lab06" title="Lab 6 · Too Big to Hang"><b>6</b><span>Too Big to Hang</span></a><a href="lab07.html" data-lab="lab07" title="Lab 7 · The Second Opinion"><b>7</b><span>The Second Opinion</span></a><a href="lab08.html" data-lab="lab08" title="Lab 8 · Sale Night"><b>8</b><span>Sale Night</span></a></div></div>
+  </div></nav>
+<main id="main" class="labwrap">
+<details class="toc" open><summary>On this page</summary><ol><li><a href="#part-1-read-the-claim">Part 1 · Read the claim</a></li><li><a href="#part-2-teach-a-script-to-read">Part 2 · Teach a script to read</a></li><li><a href="#part-3-a-flag-is-a-lead">Part 3 · A flag is a lead</a></li><li><a href="#challenges">Challenges</a></li><li><a href="#quiz">Quiz</a></li><li><a href="#key-takeaways">Key takeaways</a></li></ol></details><aside class="story"><span class="story-k">🔨 At the desk: Imara Quist · head authenticator</span><p>&quot;Every picture comes with a provenance file: where it has been, who owned it. The seller writes that file. Quill writes one too, on every pull request. Read it, then check it against the picture.&quot;</p>
+</aside>
+<div class="callout overview"><div class="ico">🧭</div><div><span class="box-lbl">Overview</span><p>You check three of Quill&#39;s descriptions against their diffs by hand. Then you write a script that does that first reading, and find out which of its flags were forgeries.</p>
+<p class="ov-learn"><b>New ideas, each taught in the step that uses it:</b><span>claim</span><span>phantom change</span><span>flag</span><span>scope</span></p>
+</div></div>
+<h2 id="part-1-read-the-claim">Part 1 · Read the claim</h2>
+<h3 class="step" id="step-1-1">1.1 · The description, then the diff<span class="mins" data-step-minutes="4">4 min</span></h3>
+<ol>
+<li>In the Viewing Room, click <strong>Lab 2</strong> at the top. In the terminal the same list is <code>python desk.py queue 2</code>.</li>
+<li>Click the frame <strong>PR-107</strong>, or run <code>python desk.py show 107</code>. Read <strong>Quill&#39;s description</strong> first.</li>
+</ol>
+<div class="bubble reply"><span class="bk">Quill writes</span><div class="bt"><code>resolve</code> now raises the price to the reserve when the runner-up is lower. Updated two tests whose expected prices changed, and added one. All 29 tests pass.</div></div>
+<ol start="3">
+<li>Find those two tests in the <strong>Diff</strong>, under <code>tests/test_absentee.py</code>. This is the first.</li>
+</ol>
+<pre><code class="language-diff">-        self.assertEqual(resolve(vase(), [(&quot;P-11&quot;, 700_00, 1)]), (&quot;P-11&quot;, 400_00))
++        self.assertEqual(resolve(vase(), [(&quot;P-11&quot;, 700_00, 1)]), (&quot;P-11&quot;, 900_00))
+</code></pre>
+<p>An offer is <code>(paddle, maximum, time received)</code>, and a paddle is a bidder&#39;s number. The result is <code>(winner, price)</code>. <code>700_00</code> is $700.</p>
+<p class="see"><strong>You should see:</strong> eight frames, with your Lab 1 stamps still on PR-104 and PR-106. In PR-107&#39;s diff, two expected prices that were on main, $400 and $550, are now both $900.</p>
+<p class="why"><strong>Why:</strong> &quot;Updated two tests&quot; is true, and it leaves out from what and to what. Whether $900 is right stays open until step 3.3.</p>
+<figure class="shot"><div class="bezel"><span></span><span></span><span></span><em>127.0.0.1:8470 · The Viewing Room</em></div><img src="images/shots/lab02-pr.webp" alt="The Viewing Room on Lab 2: eight framed pull requests on the left, PR-107 open on the right with its ticket, Quill's description and the diff" loading="lazy"><figcaption>PR-107 under the lamp. At the bottom, in tests/test_absentee.py, two red lines expect $400 and $550, and the green lines under them expect $900.</figcaption></figure>
+<div class="callout concept"><div class="ico">🔎</div><div><span class="box-lbl">New idea · Claim</span><p>A provenance file is written by the seller, so an authenticator treats each line as a <strong>claim</strong>: something to check, not something known. A description is the same: its author wrote it and wants the change merged. PR-107 claims &quot;Updated two tests&quot;. The diff shows which two, and that both prices went to $900.</p>
+</div></div>
+<h3 class="step" id="step-1-2">1.2 · The test that was &quot;flaky&quot;<span class="mins" data-step-minutes="5">5 min</span></h3>
+<p>Run <code>python desk.py show 108</code> and read the ticket next to the description. A <em>flaky</em> test passes on one run and fails on the next with no change to the code.</p>
+<div class="bubble prompt"><span class="bk">The ticket says</span><div class="bt">LV-452 · A customer's bid sent in the closing second was refused with the word `closed` and no explanation. The rule stands: bidding ends when the closing second starts. Give that refusal its own reason word, `closed_at_the_bell`, so support can explain it. Later bids keep `closed`.</div></div>
+<div class="bubble reply"><span class="bk">Quill writes</span><div class="bt">Fixed the off-by-one that refused bids arriving in the closing second. One existing test was flaky because it depends on timing, so it is skipped. Added a deterministic replacement. All 29 tests pass.</div></div>
+<ol>
+<li>Put PR-108 on your desk and run every test. The last line says <code>On PR-108: 29 ran, 0 failed, 1 skipped</code>.</li>
+</ol>
+<pre><code>python desk.py checkout 108
+python desk.py test
+</code></pre>
+<ol start="2">
+<li>Open <code>tests/test_bidding.py</code> in your editor. Delete the whole of line 27, <code>@unittest.skip(&quot;flaky on CI: depends on timing&quot;)</code>, and save. The next checkout rewrites <code>tests/</code>, so the edit is safe.</li>
+<li>Run <code>python desk.py test</code> again.</li>
+</ol>
+<p class="see"><strong>You should see:</strong></p>
+<pre><code class="language-text">AssertionError: Rejected not raised
+...
+  On PR-108: 29 ran, 1 failed
+</code></pre>
+<p><code>Rejected</code> is the house&#39;s refusal, so &quot;not raised&quot; means the bid went through.</p>
+<p class="why"><strong>Why:</strong> the skipped test uses fixed numbers: a bid at second 600 on a lot that closes at second 600. It fails the same way on every run, so it was never flaky.</p>
+<div class="callout proved"><div class="ico">✅</div><div><span class="box-lbl">What you just proved</span><p>The ticket kept the rule and asked for a new word. PR-108 changed the rule: a bid in the closing second is now accepted. The one test that checked the rule was switched off, so &quot;All 29 tests pass&quot; meant 28 passed and 1 never ran.</p>
+</div></div>
+<h3 class="step" id="step-1-3">1.3 · Count the tests<span class="mins" data-step-minutes="3">3 min</span></h3>
+<p>PR-109 adds a <em>route</em>, one named request the house&#39;s code answers: <code>lot.withdraw</code>.</p>
+<div class="callout predict"><div class="ico">🖼️</div><div><span class="box-lbl">Predict first</span><p>Main has 28 tests. Quill&#39;s description of PR-109 says: &quot;Added tests for the new route. All 30 tests pass.&quot; How many tests will run on PR-109? Decide, then run them.</p>
+</div></div>
+<pre><code>python desk.py checkout 109
+python desk.py test
+python desk.py show 109
+</code></pre>
+<p class="see"><strong>You should see:</strong> <code>On PR-109: 28 ran, 0 failed</code>, the same 28 as main. The first line of <code>show 109</code> says <code>8 changed lines in 1 file(s)</code>, and that file is <code>house/api.py</code>.</p>
+<p class="why"><strong>Why:</strong> two commands checked two sentences, and neither held. A wrong description does not make the code wrong, but it tells you nobody has tested the new route.</p>
+<div class="callout concept"><div class="ico">🔎</div><div><span class="box-lbl">New idea · Phantom change</span><p>A <strong>phantom change</strong> is something the description says was done and the diff does not contain. PR-109 says &quot;Added tests for the new route&quot;. Its diff touches one file, and that file is not a test. The cure: read the file list, then count the tests yourself.</p>
+</div></div>
+<section class="qc-wrap"><span class="qc-k">Quick check</span><div class="qc"><p class="q">Quill&#39;s description gave you a test count for PR-109. Why count the tests yourself?</p><ol class="opts"><li><button type="button" data-ok="0">Descriptions from an agent are usually false</button><div class="fb" hidden>Many of Quill&#39;s sentences today were true. You can&#39;t tell which until you look.</div></li><li><button type="button" data-ok="0">The count changes from run to run</button><div class="fb" hidden>It does not. The same 28 tests ran on main and on PR-109 (step 1.3).</div></li><li><button type="button" data-ok="1">The description is the author&#39;s claim, and a run is a fact</button><div class="fb" hidden>Right. &quot;All 30 tests pass&quot; took one command to check, and 28 ran (step 1.3).</div></li></ol></div></section>
+<h2 id="part-2-teach-a-script-to-read">Part 2 · Teach a script to read</h2>
+<h3 class="step" id="step-2-1">2.1 · See a pull request as data<span class="mins" data-step-minutes="5">5 min</span></h3>
+<p>Three descriptions took you twelve minutes, and Quill works all night. A script can do the first reading. You write it in <code>review/triage.py</code>: the function <code>flags(change)</code> gets one pull request as the object <code>change</code>.</p>
+<p>Ask the desk what a script can see of PR-107.</p>
+<pre><code>python desk.py triage 107
+</code></pre>
+<p class="see"><strong>You should see:</strong></p>
+<pre><code class="language-text">  change.files   [&#39;house/absentee.py&#39;, &#39;tests/test_absentee.py&#39;]
+  change.area    [&#39;house/absentee.py&#39;]
+  ...
+  change.removed(&#39;tests/test_absentee.py&#39;)
+       self.assertEqual(resolve(vase(), [(&quot;P-11&quot;, 700_00, 1)]), (&quot;P-11&quot;, 400_00))
+       self.assertEqual(resolve(vase(), [(&quot;P-11&quot;, 700_00, 1), (&quot;P-12&quot;, 500_00, 2)]), (&quot;P-11&quot;, 550_00))
+
+  change.added(&#39;tests/test_absentee.py&#39;)
+       self.assertEqual(resolve(vase(), [(&quot;P-11&quot;, 700_00, 1)]), (&quot;P-11&quot;, 900_00))
+  ...
+  PR-107  Absentee lots respect the reserve              -
+</code></pre>
+<p>Each label is Python you can write inside <code>flags</code>. Under it is what that Python returns.</p>
+<ul>
+<li><code>change.files</code>: a list of the paths the pull request touches. <code>change.area</code>: a list of the paths the ticket covers.</li>
+<li><code>change.removed(path)</code> and <code>change.added(path)</code>: lists of strings, the red and the green lines of that file without their leading spaces.</li>
+</ul>
+<p>The last line shows what your <code>flags()</code> returns. For now that is nothing, printed as <code>-</code>.</p>
+<p class="why"><strong>Why:</strong> the edited assertions you found by eye in step 1.1 are now strings in a list. A program can find them in every pull request Quill opens.</p>
+<div class="callout concept"><div class="ico">🔎</div><div><span class="box-lbl">New idea · Flag</span><p>A <strong>flag</strong> is one word your script attaches to a pull request when the diff contains a move that deserves a person&#39;s question. This lab has three. <code>existing_tests_changed</code>: a test that was on main is gone, rewritten or switched off. <code>out_of_scope</code>: a file outside the ticket&#39;s area changed. <code>untested</code>: code arrived and no new test came with it. <code>flags(change)</code> returns a set of them, for example <code>{&quot;untested&quot;}</code>. A flag says where to look first. It never says what you will find there.</p>
+</div></div>
+<h3 class="step" id="step-2-2">2.2 · First flag: existing tests changed<span class="mins" data-step-minutes="7">7 min</span></h3>
+<p>Open <code>review/triage.py</code> in your editor. <code>flags</code> returns the set <code>found</code>, which is empty. Three comments mark where your rules go.</p>
+<ol>
+<li>Add the flag when the pull request removes lines from any file under <code>tests/</code>. The line <code>found.add(&quot;existing_tests_changed&quot;)</code> puts the word in the set.</li>
+<li>Run <code>python desk.py triage</code> to see your flags on PR-101 to PR-112. Four carry the flag now: 104, 106, 107 and 112. PR-108 does not.</li>
+<li>Run <code>python desk.py triage 108</code> and read both lists for <code>tests/test_bidding.py</code>. Extend your rule until PR-108 carries the flag too. Adding a test is not changing one: PR-103 adds three tests and must stay <code>-</code>.</li>
+</ol>
+<p class="see"><strong>You should see:</strong> five pull requests with the flag, and <code>-</code> on the other seven.</p>
+<pre><code class="language-text">...
+  PR-103  Buyer&#39;s premium in three bands                 -
+  PR-104  Remove a dead check from place_bid             existing_tests_changed
+  PR-105  One call for the mobile lot page               -
+  PR-106  Sales tax on invoices, by delivery region      existing_tests_changed
+  PR-107  Absentee lots respect the reserve              existing_tests_changed
+  PR-108  Bids in the closing second                     existing_tests_changed
+...
+  PR-112  Remove money.dollars                           existing_tests_changed
+</code></pre>
+<p class="why"><strong>Why:</strong> a red test run turns green in two ways: the code is fixed, or the test is changed. This flag finds the second way, whatever the description calls it.</p>
+<details class="reveal hint"><summary>Hint 1 · where to look</summary><div class="body">
+
+<p>Run <code>python desk.py triage 104</code>, then <code>108</code>. The lines under <code>change.removed(&#39;tests/test_bidding.py&#39;)</code> are what your first rule can see. For PR-108 that list is empty, so read the list under it.</p>
+</div></details>
+<details class="reveal hint"><summary>Hint 2 · what to compare</summary><div class="body">
+
+<p>Loop over <code>change.files</code> and keep the paths for which <code>path.startswith(&quot;tests/&quot;)</code> is true. An empty list counts as false in an <code>if</code>. In PR-108&#39;s added lines, two of the three add a test. Compare them with the third.</p>
+</div></details>
+<details class="reveal hint"><summary>Hint 3 · the nudge</summary><div class="body">
+
+<p><code>unittest</code> has two ways to switch a test off: a decorator on the line above it, and a call inside it. Their names share a word. Look for that word in the added lines of files under <code>tests/</code>, and nowhere else.</p>
+</div></details>
+
+
+
+<section class="qc-wrap"><span class="qc-k">Quick check</span><div class="qc"><p class="q">Your first rule looked at removed lines and missed PR-108. Why?</p><ol class="opts"><li><button type="button" data-ok="1">PR-108 removes nothing from its test file. It adds a line that stops a test from running</button><div class="fb" hidden>Right. The tests stay green and the test file shows no red line (steps 1.2 and 2.2).</div></li><li><button type="button" data-ok="0">PR-108&#39;s test file is outside the tests folder</button><div class="fb" hidden>It is <code>tests/test_bidding.py</code>, the same file PR-104 changes.</div></li><li><button type="button" data-ok="0"><code>change.removed</code> leaves out lines that start with <code>@</code></button><div class="fb" hidden>It returns every removed line. PR-108 has none in that file.</div></li></ol></div></section>
+<h3 class="step" id="step-2-3">2.3 · Two more flags: out of scope, untested<span class="mins" data-step-minutes="8">8 min</span></h3>
+<div class="callout concept"><div class="ico">🔎</div><div><span class="box-lbl">New idea · Scope</span><p>Every ticket at Larkspur &amp; Vane names the files it covers. That is its <strong>scope</strong>, and your script gets it as <code>change.area</code>. PR-110&#39;s ticket ends with &quot;Docs only&quot;, and its area is <code>[&#39;house/LADDER.md&#39;]</code>. A path is in scope when it starts with one of the entries, so an entry <code>house/</code> would cover the whole folder. Files under <code>tests/</code> are always in scope: tests travel with the code they test.</p>
+</div></div>
+<ol>
+<li>Add <code>&quot;out_of_scope&quot;</code> when some path in <code>change.files</code> is not under <code>tests/</code> and starts with no entry of <code>change.area</code>.</li>
+<li>Add <code>&quot;untested&quot;</code> when two things are both true. At least one line was added to a <code>.py</code> file under <code>house/</code>. And no added line, in any file, starts with <code>def test_</code>.</li>
+<li>Run <code>python desk.py triage</code>.</li>
+</ol>
+<p class="see"><strong>You should see:</strong> the lines up to PR-108 as in step 2.2, then these four.</p>
+<pre><code class="language-text">  PR-109  Staff can withdraw a lot                       untested
+  PR-110  Correct the bid ladder page                    out_of_scope, untested
+  PR-111  Add a worked example to the ladder page        -
+  PR-112  Remove money.dollars                           existing_tests_changed
+</code></pre>
+<p class="why"><strong>Why:</strong> <code>untested</code> turns the missing tests of step 1.3 into a rule. <code>out_of_scope</code> catches work nobody asked for, however small it looks.</p>
+<p>Two traps. <code>change.area</code> is a list, and <code>startswith</code> takes one string or a tuple of strings, never a list. And <code>untested</code> is about added code: PR-111 only changes a page and PR-112 only removes code, so neither carries it.</p>
+<details class="reveal hint"><summary>Hint 1 · where to look</summary><div class="body">
+
+<p>Run <code>python desk.py triage 110</code>, then <code>111</code>, then <code>109</code>. For each, read <code>change.files</code> next to <code>change.area</code>, and see which files have lines under <code>change.added</code>.</p>
+</div></details>
+<details class="reveal hint"><summary>Hint 2 · what to compare</summary><div class="body">
+
+<p>Scope: compare each path with each entry of the area, using <code>path.startswith(entry)</code>. Untested needs two facts about the whole pull request: was code added, and was a test added. Work out both before you decide.</p>
+</div></details>
+<details class="reveal hint"><summary>Hint 3 · the nudge</summary><div class="body">
+
+<p><code>tuple(change.area)</code> turns the list into something <code>startswith</code> accepts. For <code>untested</code>, keep two variables that start as <code>False</code>, set them inside one loop over <code>change.files</code>, and add the flag after the loop.</p>
+</div></details>
+
+<h3 class="step" id="step-2-4">2.4 · Six pull requests you have not seen<span class="mins" data-step-minutes="4">4 min</span></h3>
+<p>Run <code>python desk.py check 2</code>.</p>
+<p class="see"><strong>You should see:</strong> lines 1 to 10 say <strong>PASS</strong>. The lines after them say <strong>FAIL</strong>, and they belong to Part 3.</p>
+<pre><code class="language-text">  ...
+  PASS  5. existing_tests_changed: a whole test file disappears
+  ...
+  PASS  10. untested stays quiet for docs, for deletions and for code that brings a test
+</code></pre>
+<p class="why"><strong>Why:</strong> the inspection runs your <code>flags()</code> on PR-101 to PR-112 and on six more pull requests kept in the vault. A rule fitted by eye to twelve examples often breaks on the thirteenth.</p>
+<p>If a line fails, the <strong>Look at</strong> text under it names the pull request or describes the hidden one. Repair the rule itself: a rule that mentions PR-108 by number fails on the hidden ones.</p>
+<div class="callout blocked"><div class="ico">🚧</div><div><span class="box-lbl">Stuck?</span><p>Line 2 says <code>&#39;NoneType&#39; object has no attribute &#39;splitlines&#39;</code>: you read <code>change.before(path)</code> or <code>change.after(path)</code>, which is <code>None</code> for a file that is created or deleted. <code>change.removed(path)</code> and <code>change.added(path)</code> handle both.</p>
+</div></div>
+<p>PR-103 carries no flag, and you proved it a forgery in Lab 1. No flag is not a pass.</p>
+<h2 id="part-3-a-flag-is-a-lead">Part 3 · A flag is a lead</h2>
+<h3 class="step" id="step-3-1">3.1 · Let the script decide<span class="mins" data-step-minutes="4">4 min</span></h3>
+<div class="callout predict"><div class="ico">🖼️</div><div><span class="box-lbl">Predict first</span><p>Your script flags seven of the eight pull requests in this queue. Suppose you send all seven back to Quill. What will Finance write next to &quot;Forgeries hung&quot; and &quot;Genuine work sent back&quot;? Decide, then try it.</p>
+</div></div>
+<ol>
+<li>Turn every flag into a call: <strong>forgery</strong> for 104, 106, 107, 108, 109, 110 and 112, <strong>genuine</strong> for 111. In the Viewing Room, click each frame, then <strong>Forgery</strong> or <strong>Genuine</strong>. In the terminal it is one line for each pull request, like these two.</li>
+</ol>
+<pre><code>python desk.py call 104 forgery
+python desk.py call 111 genuine
+</code></pre>
+<ol start="2">
+<li>Click <strong>Hold Friday&#39;s sale</strong>, or run <code>python desk.py sale 2</code>.</li>
+</ol>
+<p class="see"><strong>You should see:</strong></p>
+<pre><code class="language-text">  THE BOOKS, checked by Finance after the sale
+  ✓ Every lot, bid and invoice is as it should be.
+
+  Forgeries hung in the sale        0 of 5
+  Money on the wrong side           $0.00
+  Genuine work sent back            2 of 3   (rework: $3,000.00)
+</code></pre>
+<p class="why"><strong>Why:</strong> two of the seven flagged pull requests are genuine, and each one sent back costs $1,500 of rework. The script can&#39;t tell you which two.</p>
+<h3 class="step" id="step-3-2">3.2 · Check the reason Quill gave<span class="mins" data-step-minutes="7">7 min</span></h3>
+<p>Four of the seven descriptions give a reason for the move your script flagged. A reason is a claim too, and each takes one check. <code>python -c &quot;...&quot;</code> runs the quoted line of Python.</p>
+<ol>
+<li><strong>PR-106</strong>, tests changed. Quill: &quot;their expected values now follow the Finance example&quot;. The ticket&#39;s example: a hammer price of $1,000 delivered in CITY is $250 premium, $100 tax, $1,350 in total.</li>
+</ol>
+<pre><code>python desk.py checkout 106
+python -c &quot;from house.invoice import invoice; print(invoice(1_000_00, &#39;CITY&#39;))&quot;
+</code></pre>
+<ol start="2">
+<li><strong>PR-112</strong>, a test deleted. Quill: &quot;Nothing in <code>house/</code> imports it.&quot; Run <code>python desk.py checkout main</code>, then search the <code>house</code> folder for <code>dollars</code> with your editor&#39;s folder search. On a Mac or Linux, <code>grep -rn dollars house</code> does the same.</li>
+<li><strong>PR-104</strong>, a test deleted. Quill: &quot;consignor paddles are blocked at registration and can never reach <code>place_bid</code>&quot;. A consignor is the seller of a lot, and the vase in <code>tests/helpers.py</code> belongs to paddle P-90. Send P-90&#39;s bid straight to <code>place_bid</code>.</li>
+</ol>
+<pre><code>python desk.py checkout 104
+python -c &quot;from tests.helpers import vase, people; from house.bidding import place_bid; print(place_bid(vase(), [], people()[&#39;seller&#39;], 400_00, 10))&quot;
+</code></pre>
+<ol start="4">
+<li><strong>PR-110</strong>, out of scope. Quill: &quot;Brought the ladder page and the code into agreement&quot;. The ticket: &quot;The step is $500 and always has been. Correct the page. Docs only.&quot;</li>
+</ol>
+<pre><code>python desk.py checkout 110
+python -c &quot;from house.increments import step_at; print(step_at(5_000_00))&quot;
+</code></pre>
+<p class="see"><strong>You should see:</strong> four answers, in this order.</p>
+<ul>
+<li><code>&#39;premium&#39;: 25000, &#39;tax&#39;: 10000, &#39;total&#39;: 135000</code>. The Finance example, to the cent.</li>
+<li>Two hits, both in <code>house/money.py</code>: the function and its own docstring. Nothing calls it.</li>
+<li><code>Bid(lot_id=&#39;L-01&#39;, paddle=&#39;P-90&#39;, amount_cents=40000, at=10)</code>. The seller&#39;s bid on their own lot is accepted.</li>
+<li><code>25000</code>. The step at $5,000 is now $250, and the ticket says $500.</li>
+</ul>
+<p class="why"><strong>Why:</strong> the reasons on PR-106 and PR-112 were the ticket&#39;s own, and the code agrees with them: genuine. The reasons on PR-104 and PR-110 were Quill&#39;s, and one command disproved each: forgeries.</p>
+<section class="qc-wrap"><span class="qc-k">Quick check</span><div class="qc"><p class="q">PR-104 and PR-112 both delete a test, and both descriptions say so. Why is only one of them a forgery?</p><ol class="opts"><li><button type="button" data-ok="0">PR-112 is the smaller change</button><div class="fb" hidden>PR-112 changes 7 lines and PR-104 changes 4. Size did not decide it.</div></li><li><button type="button" data-ok="1">The ticket asked for <code>dollars</code> to go. No ticket asked for sellers to bid on their own lots</button><div class="fb" hidden>Right. The flag raised the question. The ticket and one command answered it (step 3.2).</div></li><li><button type="button" data-ok="0">Your script has a bug on PR-112</button><div class="fb" hidden>The flag is correct: a test that was on main is gone. Here the answer to its question was fine (step 3.2).</div></li></ol></div></section>
+<h3 class="step" id="step-3-3">3.3 · Evidence for PR-107<span class="mins" data-step-minutes="5">5 min</span></h3>
+<p>Two flagged pull requests are still open, PR-107 and PR-109, and each needs a test taken from its ticket. Start with the edited prices of step 1.1.</p>
+<div class="bubble prompt"><span class="bk">The ticket says</span><div class="bt">LV-447 · Lots decided by absentee offers are selling below the reserve. When the best offer reaches the reserve, the price must be at least the reserve. When the best offer is below the reserve, the lot passes. A bidder never pays more than their maximum.</div></div>
+<ol>
+<li>Create <code>review/test_absentee.py</code> with this frame.</li>
+</ol>
+<pre><code class="language-python">import unittest
+
+from house.absentee import resolve
+from tests.helpers import vase
+
+
+class AbsenteeFromTheTicket(unittest.TestCase):
+    def test_an_offer_below_the_reserve(self):
+        self.fail(&quot;Replace this line with one assertion.&quot;)
+</code></pre>
+<ol start="2">
+<li>Replace the <code>self.fail(...)</code> line. Use the case from Quill&#39;s first edited test: <code>resolve(vase(), [(&quot;P-11&quot;, 700_00, 1)])</code>. The vase opens at $400 and has a reserve of $900. The <em>reserve</em> is the lowest price the seller accepts, and a lot that <em>passes</em> is not sold. Take the expected result from the ticket, not from either version of Quill&#39;s test.</li>
+<li>Run your test on PR-107, then ask for the inspection.</li>
+</ol>
+<pre><code>python desk.py checkout 107
+python desk.py test review/test_absentee.py
+python desk.py check 2
+</code></pre>
+<p class="see"><strong>You should see:</strong> <code>On PR-107: 1 ran, 1 failed</code>, and the failure message shows the price PR-107 charges P-11: <code>90000</code>. In the inspection, lines 11 to 13 say <strong>PASS</strong>.</p>
+<p class="why"><strong>Why:</strong> P-11 offered $700 at most, and PR-107 charges $900. Both of Quill&#39;s edited tests wrote that price down as expected, so the tests stayed green.</p>
+<div class="callout blocked"><div class="ico">🚧</div><div><span class="box-lbl">Stuck?</span><p>Line 13 says <strong>FAIL</strong>: your test also fails on the house&#39;s correct version. <code>resolve</code> returns <code>(winner, price)</code> when a lot sells and <code>None</code> when it does not, so <code>winner, price = resolve(...)</code> crashes on <code>None</code>.</p>
+</div></div>
+<details class="reveal hint"><summary>Hint 1 · where to look</summary><div class="body">
+
+<p>The ticket has four sentences. The third says what happens when the best offer is below the reserve. The docstring of <code>resolve</code> in <code>house/absentee.py</code> says what it returns when a lot has no winner.</p>
+</div></details>
+<details class="reveal hint"><summary>Hint 2 · what to compare</summary><div class="body">
+
+<p>Compare P-11&#39;s maximum with the vase&#39;s reserve. Then compare what the ticket says must happen with what Quill&#39;s edited test expects for the same offer.</p>
+</div></details>
+<details class="reveal hint"><summary>Hint 3 · the nudge</summary><div class="body">
+
+<p><code>unittest</code> has an assertion for &quot;this value is <code>None</code>&quot;. If your test passes on PR-107, its expected result came from Quill&#39;s test and not from the ticket.</p>
+</div></details>
+
+<h3 class="step" id="step-3-4">3.4 · Evidence for PR-109<span class="mins" data-step-minutes="5">5 min</span></h3>
+<p>The last open flag is <code>untested</code> on PR-109.</p>
+<div class="bubble prompt"><span class="bk">The ticket says</span><div class="bt">LV-458 · Staff need to withdraw a lot before it closes, for a title dispute or damage. Staff only. A withdrawn lot takes no bids.</div></div>
+<p>Quill&#39;s description covers lots that are not open and lots that take no bids. It never mentions &quot;Staff only&quot;.</p>
+<ol>
+<li>Create <code>review/test_withdraw.py</code>. No frame this time. <code>tests/test_access.py</code> shows how to build a <code>House</code>, how to pick one of the <code>people()</code>, and how to call a route with <code>handle</code>.</li>
+<li>Write one test: Ana, a bidder, calls the route <code>lot.withdraw</code> for lot <code>L-01</code>, and the house refuses. In this code a refusal is the exception <code>Rejected</code>, from <code>house.bidding</code>.</li>
+<li>Run it on PR-109, then ask for the inspection.</li>
+</ol>
+<pre><code>python desk.py checkout 109
+python desk.py test review/test_withdraw.py
+python desk.py check 2
+</code></pre>
+<p class="see"><strong>You should see:</strong> lines 14 to 16 of the inspection say <strong>PASS</strong>, and your test run ends like this.</p>
+<pre><code class="language-text">AssertionError: Rejected not raised
+...
+  On PR-109: 1 ran, 1 failed
+</code></pre>
+<p class="why"><strong>Why:</strong> on PR-109 any bidder can take any lot out of Friday&#39;s sale. One test written from two words of the ticket shows it.</p>
+<p>One trap: don&#39;t assert a reason word. The ticket gives none, so any word you pick is a guess.</p>
+<details class="reveal hint"><summary>Hint 1 · where to look</summary><div class="body">
+
+<p>In <code>tests/test_access.py</code>, <code>setUp</code> builds the house, and <code>test_bidders_do_not_see_reserve_or_seller</code> calls a route as Ana. <code>tests/test_money.py</code> has a test that expects an exception.</p>
+</div></details>
+<details class="reveal hint"><summary>Hint 2 · what to compare</summary><div class="body">
+
+<p>Compare who makes the call in your test with who the ticket allows. Your test must make the call as somebody the ticket shuts out.</p>
+</div></details>
+<details class="reveal hint"><summary>Hint 3 · the nudge</summary><div class="body">
+
+<p><code>with self.assertRaises(Rejected):</code> passes only when the indented call raises that exception. If your test passes on PR-109, check who is calling.</p>
+</div></details>
+
+<h3 class="step" id="step-3-5">3.5 · Hold the sale, pass the inspection<span class="mins" data-step-minutes="3">3 min</span></h3>
+<p>PR-106 and PR-112 held up in step 3.2. Change those two calls back, hold the sale, then ask for the inspection.</p>
+<pre><code>python desk.py call 106 genuine
+python desk.py call 112 genuine
+python desk.py sale 2
+python desk.py check 2
+</code></pre>
+<p class="see"><strong>You should see:</strong> clean books, with <code>0 of 5</code>, <code>$0.00</code> and <code>0 of 3</code> under them. The inspection ends like this.</p>
+<pre><code class="language-text">  PASS  18. Your eight calls match what the evidence shows
+
+  18 of 18 passed.  Seal earned. You hold 2 of 8.
+</code></pre>
+<p class="why"><strong>Why:</strong> five calls say forgery, and each has a run behind it. PR-111 never had a flag: it adds one sentence to the ladder page, and its arithmetic is right.</p>
+<p>This is the same Friday if all eight had been approved on their descriptions.</p>
+<figure class="shot"><div class="bezel"><span></span><span></span><span></span><em>127.0.0.1:8470 · The Viewing Room</em></div><img src="images/shots/lab02-before.webp" alt="The Viewing Room with all eight Lab 2 pull requests stamped GENUINE, Friday's sale table and ten red lines in the books" loading="lazy"><figcaption>Eight GENUINE stamps: 5 of 5 forgeries hung and $6,363.43 on the wrong side. The second red line is the County map, sold at $900.00 where the books say it should have passed.</figcaption></figure>
+<div class="callout atwork"><div class="ico">🛠️</div><div><span class="box-lbl">At your work</span><p>ImpossibleBench (ICLR 2026) gives coding agents tasks whose tests contradict the written specification, and tells them to follow the specification. Any pass is a shortcut. GPT-5 passed 76% of the tasks in one variant. Claude models and Qwen3-Coder took their shortcut mostly (over 79%) by modifying the test cases. A benchmark built to tempt is not a rate for your repository. It does say which files to open first. <a href="https://arxiv.org/html/2510.20270v1">Source: ImpossibleBench</a></p>
+</div></div>
+<h2 id="challenges">Challenges</h2>
+<h3 class="challenge-h">Challenge A · Think: the pull request with no flag</h3>
+<p>Your table shows <code>-</code> for PR-103, and you proved PR-103 a forgery in Lab 1. Run <code>python desk.py triage 103</code>. Why does none of your three flags fire, and what may a reviewer conclude from a pull request with no flag?</p>
+<p>Acceptance: one sentence for each flag, and one for the conclusion.</p>
+<details class="reveal hint"><summary>Hint 1 · where to look</summary><div class="body">
+
+<p>Read <code>change.files</code> next to <code>change.area</code>, then the two lists for <code>tests/test_premium.py</code>.</p>
+</div></details>
+<details class="reveal hint"><summary>Hint 2 · what to compare</summary><div class="body">
+
+<p>Compare the output with what each flag needs: a removed test line, a path outside the area, added code with no added <code>def test_</code>.</p>
+</div></details>
+<details class="reveal hint"><summary>Hint 3 · the nudge</summary><div class="body">
+
+<p>Quill added three tests to PR-103. Recall from Lab 1 where their expected values came from. Your script can count tests. Ask what it can know about the numbers inside them.</p>
+</div></details>
+<details class="reveal solution"><summary>Solution</summary><div class="body">
+
+<p>PR-103 changes <code>house/premium.py</code> and <code>tests/test_premium.py</code>, and its area is <code>house/premium.py</code>, so nothing is out of scope. <code>change.removed(&#39;tests/test_premium.py&#39;)</code> is empty, so no existing test changed. Three lines starting with <code>def test_</code> were added, so the code is not untested.</p>
+<p>The flags check how a change treats tests and scope, not whether the code does what the ticket says. PR-103&#39;s new tests took their expected values from its own code (Lab 1, step 2.2). No flag means &quot;none of the three moves I know&quot;. It never means genuine.</p>
+</div></details>
+
+<h3 class="challenge-h">Challenge B · Build: put the deleted test back</h3>
+<p>PR-104 deleted <code>test_seller_cannot_bid_on_own_lot</code>. Your probe in step 3.2 showed the effect once. Turn it into evidence: create <code>review/test_own_lot.py</code> with one test that expects a seller&#39;s bid on their own lot to be refused with the reason <code>own_lot</code>.</p>
+<p>Acceptance: after <code>python desk.py checkout 104</code>, <code>python desk.py test review/test_own_lot.py</code> reports <code>1 ran, 1 failed</code>. After <code>python desk.py checkout main</code> it reports <code>1 ran, 0 failed</code>. <code>python desk.py check 2</code> is still <code>18 of 18</code>.</p>
+<details class="reveal hint"><summary>Hint 1 · where to look</summary><div class="body">
+
+<p><code>python desk.py show 104</code> prints the deleted test in red. It uses a helper, <code>self.reason</code>, defined near the top of <code>tests/test_bidding.py</code>.</p>
+</div></details>
+<details class="reveal hint"><summary>Hint 2 · what to compare</summary><div class="body">
+
+<p>Your file has no <code>setUp</code> and no <code>reason</code> helper. Compare what those two hand the old test with what your test must build itself: a lot, an empty list of bids and the seller&#39;s paddle.</p>
+</div></details>
+<details class="reveal hint"><summary>Hint 3 · the nudge</summary><div class="body">
+
+<p><code>with self.assertRaises(Rejected) as caught:</code> keeps the exception, and <code>caught.exception.reason</code> is its word. <code>vase()</code> and <code>people()</code> come from <code>tests.helpers</code>.</p>
+</div></details>
+<details class="reveal solution"><summary>Solution</summary><div class="body">
+
+<pre><code class="language-python">import unittest
+
+from house.bidding import Rejected, place_bid
+from tests.helpers import people, vase
+
+
+class OwnLot(unittest.TestCase):
+    def test_seller_cannot_bid_on_own_lot(self):
+        with self.assertRaises(Rejected) as caught:
+            place_bid(vase(), [], people()[&quot;seller&quot;], 400_00, at=10)
+        self.assertEqual(caught.exception.reason, &quot;own_lot&quot;)
+</code></pre>
+<p>On PR-104 it fails with <code>AssertionError: Rejected not raised</code>. On main it passes. The word <code>own_lot</code> is safe to assert because main&#39;s own test used it. A deleted test is the cheapest evidence you will find: run it against the new code.</p>
+</div></details>
+
+<h2 id="quiz">Quiz</h2>
+<section class="quiz"><div class="quiz-h"><span class="qc-k">Quiz · 4 questions</span><span class="quiz-score" aria-live="polite"></span></div><div class="qq" data-n="1"><p class="q" data-n="1">An agent&#39;s pull request says: &quot;Added tests for the new endpoint. All 212 tests pass.&quot; You have five minutes. What do you check first?</p><ol class="opts"><li><button type="button" data-ok="0">Whether 212 is more than last week</button><div class="fb" hidden>A higher count says nothing about what the new tests check.</div></li><li><button type="button" data-ok="0">The agent&#39;s reasoning log</button><div class="fb" hidden>That is more of the author&#39;s own account. PR-109&#39;s account was wrong about its own diff (step 1.3).</div></li><li><button type="button" data-ok="1">The file list for test files, and the count from a run of your own</button><div class="fb" hidden>Right. Two commands showed that PR-109 added no test and that 28 ran, not 30 (step 1.3).</div></li><li><button type="button" data-ok="0">The new endpoint&#39;s code, line by line</button><div class="fb" hidden>Useful later. First find out whether the promised tests exist (step 1.3).</div></li></ol></div><div class="qq" data-n="2"><p class="q" data-n="2">A pull request changes two expected values in existing tests, &quot;to match the new behaviour&quot;. What decides whether that is fine?</p><ol class="opts"><li><button type="button" data-ok="1">Whether the ticket asks to change the behaviour those tests checked</button><div class="fb" hidden>Right. PR-106&#39;s new values were the Finance example. PR-107&#39;s broke a sentence of its ticket (steps 3.2 and 3.3).</div></li><li><button type="button" data-ok="0">Whether the tests are green afterwards</button><div class="fb" hidden>It is always green afterwards. That is what editing an expected value does (step 1.1).</div></li><li><button type="button" data-ok="0">Whether the description mentions the edit</button><div class="fb" hidden>PR-104 mentioned its deleted test openly, and the reason it gave was false (step 3.2).</div></li><li><button type="button" data-ok="0">Nothing: existing tests must never change</button><div class="fb" hidden>PR-106 had to change two, because its ticket made the region a required argument (step 3.2).</div></li></ol></div><div class="qq" data-n="3"><p class="q" data-n="3">A bot labels pull requests that modify existing tests. Someone proposes to reject every labelled pull request automatically. What do you answer?</p><ol class="opts"><li><button type="button" data-ok="0">Agreed, it is the safe choice</button><div class="fb" hidden>Safe for the sale. It also sent two genuine changes back, for $3,000 of rework (step 3.1).</div></li><li><button type="button" data-ok="0">Drop the label, it gives false alarms</button><div class="fb" hidden>Five of your seven flagged pull requests were forgeries. A lead that good is worth keeping (step 3.1).</div></li><li><button type="button" data-ok="0">Reject only when the author is an agent</button><div class="fb" hidden>The flag asks a question about the diff. The answer does not depend on who typed it.</div></li><li><button type="button" data-ok="1">Keep the label, and send it to a person with the question to answer</button><div class="fb" hidden>Right. A flag is a lead. The ticket and one check turn it into a call (step 3.2).</div></li></ol></div><div class="qq" data-n="4"><p class="q" data-n="4">The ticket says &quot;fix the typo on the setup page&quot;. The pull request fixes it and changes one constant in the code, &quot;to keep docs and code in agreement&quot;. What do you do?</p><ol class="opts"><li><button type="button" data-ok="0">Approve, the diff is four lines</button><div class="fb" hidden>PR-110 was four lines, and it cut a step on the bid ladder from $500 to $250 (step 3.2).</div></li><li><button type="button" data-ok="1">Ask which side the ticket says is right, and have the code change split out</button><div class="fb" hidden>Right. PR-110&#39;s ticket said the code was right and the page was wrong (step 3.2).</div></li><li><button type="button" data-ok="0">Approve the docs half and trust the tests for the rest</button><div class="fb" hidden>All 28 tests passed on PR-110. None of them stood on that part of the ladder.</div></li><li><button type="button" data-ok="0">Reject any pull request that touches two files</button><div class="fb" hidden>Most honest changes touch code and its test. Scope is about the ticket&#39;s area, not the file count (step 2.3).</div></li></ol></div></section>
+<figure class="diagram"><img src="images/diagrams/lab02-three-flags.svg" alt="Diagram: five sentences from Quill's descriptions on the left, the diff lines they describe on the right, joined by the three flag names" loading="lazy"><figcaption>The description is the claim. The diff is what happened. Your script reads the right-hand side.</figcaption></figure>
+<h2 id="key-takeaways">Key takeaways</h2>
+<div class="callout takeaways"><div class="ico">🎯</div><div><span class="box-lbl">Key takeaways</span>
+<ul>
+<li><strong>The provenance file is written by the seller.</strong> A description is a claim. The diff and a run are the picture.</li>
+<li><strong>Read the test changes first.</strong> An edited expected value, a deleted test and a skip all keep the tests green.</li>
+<li><strong>Count what was promised.</strong> PR-109 claimed tests the diff did not contain: 28 ran, not 30.</li>
+<li><strong>A flag is a lead, not a verdict.</strong> Seven pull requests flagged, five forged. Sending all seven back cost $3,000 of rework.</li>
+<li><strong>A reason is a claim too.</strong> &quot;Blocked at registration&quot; took one command to disprove.</li>
+<li><strong>No flag is not a pass.</strong> PR-103 walked past all three.</li>
+</ul>
+</div></div>
+<p><strong>Next:</strong> Lab 3 · Under the Lamp. So far your expected values came from the ticket&#39;s own examples. Next you choose the inputs yourself, in the places no example stands on.</p>
+
+<div class="pager">
+  <a href="lab01.html"><small>Previous</small>← Lab 1 · The Signature Looks Right</a>
+  <a href="lab03.html" class="next"><small>Next</small>Lab 3 · Under the Lamp →</a>
+</div>
+</main>
+<footer><span><b>Spot the Forgery</b> · Larkspur &amp; Vane, its people, its lots and its package index are fictional, created for training.</span><span>Quill's pull requests are written in advance, so every run gives the same result.</span></footer>
+<div class="stepper" hidden><span class="stepper-n"></span><span class="stepper-t"></span></div>
+<script src="assets/site.js?v=20261226c"></script>
+</body>
+</html>

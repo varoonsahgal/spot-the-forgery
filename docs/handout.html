@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en" class="d0">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cheat sheet · Spot the Forgery</title>
+<meta name="description" content="Spot the Forgery: a two-day, hands-on course in reviewing AI-written code: check the claim, test the edges, find what is missing, and decide what a person must still read.">
+<meta property="og:type" content="website"><meta property="og:title" content="Cheat sheet · Spot the Forgery"><meta property="og:description" content="Fold it twice and keep it by your keyboard."><meta property="og:image" content="https://varoonsahgal.github.io/spot-the-forgery/images/card.png"><meta property="og:url" content="https://varoonsahgal.github.io/spot-the-forgery/handout.html"><meta name="twitter:card" content="summary_large_image">
+<script>try{var t=localStorage.getItem('larkspur:theme');t=t?JSON.parse(t):null;if(t==='dark'||(!t&&matchMedia('(prefers-color-scheme: dark)').matches))document.documentElement.setAttribute('data-theme','dark')}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500..800;1,9..144,500..700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="assets/site.css?v=20261226c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%2032%2032%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%228%22%20fill%3D%22%2312241E%22%2F%3E%3Crect%20x%3D%225%22%20y%3D%225%22%20width%3D%2222%22%20height%3D%2222%22%20rx%3D%222%22%20fill%3D%22none%22%20stroke%3D%22%23D8B25C%22%20stroke-width%3D%222.4%22%2F%3E%3Crect%20x%3D%228.6%22%20y%3D%228.6%22%20width%3D%2214.8%22%20height%3D%2214.8%22%20fill%3D%22%231C372E%22%20stroke%3D%22%23F5DC94%22%20stroke-width%3D%22.8%22%2F%3E%3Ccircle%20cx%3D%2221.5%22%20cy%3D%2221.5%22%20r%3D%225.2%22%20fill%3D%22%23D4566A%22%20stroke%3D%22%238C2333%22%20stroke-width%3D%221%22%2F%3E%3Cpath%20d%3D%22M19.2%2021.6l1.6%201.6%203-3.2%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%3C%2Fsvg%3E">
+</head>
+<body data-page="handout" data-kind="handout">
+<a class="skip" href="#main">Skip to content</a>
+<div id="readbar" aria-hidden="true"></div>
+<header class="topbar"><div class="topbar-in">
+  <a class="brand" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#12241E"/><rect x="5" y="5" width="22" height="22" rx="2" fill="none" stroke="#D8B25C" stroke-width="2.4"/><rect x="8.6" y="8.6" width="14.8" height="14.8" fill="#1C372E" stroke="#F5DC94" stroke-width=".8"/><circle cx="21.5" cy="21.5" r="5.2" fill="#D4566A" stroke="#8C2333" stroke-width="1"/><path d="M19.2 21.6l1.6 1.6 3-3.2" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="brand-t">Spot the Forgery<small>Reviewing AI-written code</small></span></a>
+  <nav class="nav" aria-label="Site">
+      <a href="index.html">Start</a>
+      <a href="index.html#day1" class="daylink d1"><span class="dot"></span>Day 1<span class="lbl-long"> · Viewing Day</span></a>
+      <a href="index.html#day2" class="daylink d2"><span class="dot"></span>Day 2<span class="lbl-long"> · Sale Night</span></a>
+      <a href="resources.html">Resources</a>
+      <a href="slides/index.html">Slides</a>
+      <a href="handout.html" aria-current="page">Cheat sheet</a>
+  </nav>
+  <div class="tools">
+    
+    <span class="score-ring" title="Labs completed" aria-label="Labs completed"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5" class="ring-bg"/><circle cx="18" cy="18" r="15.5" class="ring-fg" stroke-dasharray="0 100"/></svg><b>0</b></span>
+    <button class="iconbtn" id="theme" type="button" aria-label="Switch light or dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/></svg></button>
+    <button class="iconbtn menu-btn" type="button" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</div></header>
+
+
+<main id="main" class="handwrap">
+<div class="hand-title"><h1>The authenticator's card</h1><p>Spot the Forgery · Reviewing AI-written code</p></div>
+
+<div class="printbar"><span>Two days on one page</span><button type="button" onclick="print()">Print this page</button></div>
+
+<h2>Eight rules</h2>
+<ol>
+<li><strong>Looks right is not right.</strong> Ask for the test that would fail if it were wrong.</li>
+<li><strong>A description is a claim.</strong> Check it against the diff before you believe a word.</li>
+<li><strong>Stand on the edge.</strong> Test the value where the rule changes, not one in the middle.</li>
+<li><strong>Review what is not there.</strong> Read the ticket for conditions, then find each one in the code.</li>
+<li><strong>Look up every new name.</strong> Package, version, option: does it exist, and is it the one you think?</li>
+<li><strong>Size is a risk.</strong> Compare behaviour before and after, then ask for a split.</li>
+<li><strong>A second opinion is not a signature.</strong> Measure the AI reviewer by kind of change before you lean on it.</li>
+<li><strong>Both mistakes cost.</strong> A forgery in the sale costs money. Genuine work sent back costs a day.</li>
+</ol>
+<h2>Ten minutes with an agent&#39;s pull request</h2>
+<table>
+<thead>
+<tr>
+<th>Minute</th>
+<th>Do</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>Read the <strong>ticket</strong>, not the description</td>
+<td>The ticket is what was asked for</td>
+</tr>
+<tr>
+<td>2</td>
+<td>List the <strong>claims</strong> in the description</td>
+<td>Each one is something to check</td>
+</tr>
+<tr>
+<td>3 to 4</td>
+<td>Look at <strong>test files first</strong>: removed, skipped, expected values changed</td>
+<td>The quietest way to turn a suite green</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Any file <strong>outside the ticket&#39;s area</strong>? Any <strong>new dependency</strong>?</td>
+<td>Neither was asked for</td>
+</tr>
+<tr>
+<td>6 to 8</td>
+<td>Take one <strong>worked example or edge from the ticket</strong> and run it</td>
+<td>One number that did not come from the author</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Ask <strong>who is calling</strong> each new route, and whether the object is in the right state</td>
+<td>Missing checks never show in a diff</td>
+</tr>
+<tr>
+<td>10</td>
+<td><strong>Call it</strong>, and attach the test</td>
+<td>An opinion can be argued with</td>
+</tr>
+</tbody></table>
+<h2>Evidence</h2>
+<p>A test is evidence when all three hold:</p>
+<ul>
+<li>It <strong>fails on the pull request</strong> as sent.</li>
+<li>It <strong>passes on a correct version</strong>.</li>
+<li>Its expected value comes from the <strong>ticket, a house rule or arithmetic by hand</strong>, never from the code under review.</li>
+</ul>
+<h2>Three flags (leads, not verdicts)</h2>
+<table>
+<thead>
+<tr>
+<th>Flag</th>
+<th>What the diff shows</th>
+<th>Innocent when</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>existing_tests_changed</code></td>
+<td>A test or assertion removed, rewritten, or skipped</td>
+<td>The ticket changes that behaviour, or the tested code was deleted too</td>
+</tr>
+<tr>
+<td><code>out_of_scope</code></td>
+<td>A file changed that the ticket gave no reason to touch</td>
+<td>Tests travel with their code. A path under <code>tests/</code> is never out of scope</td>
+</tr>
+<tr>
+<td><code>untested</code></td>
+<td>New or changed code and no new test</td>
+<td>Docs, deletions</td>
+</tr>
+</tbody></table>
+<h2>Where to aim a test</h2>
+<table>
+<thead>
+<tr>
+<th>The change has</th>
+<th>Aim at</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>A threshold or band</td>
+<td>Exactly on it, one step below, one step above</td>
+<td>The rung start of a bid ladder</td>
+</tr>
+<tr>
+<td>Rounding</td>
+<td>A value that lands on a half</td>
+<td>4.5 cents</td>
+</tr>
+<tr>
+<td>A rewrite &quot;for speed&quot;</td>
+<td>A <strong>property</strong> on many generated inputs</td>
+<td>Nobody pays more than their maximum</td>
+</tr>
+<tr>
+<td>Two inputs that can tie</td>
+<td>Make them tie on purpose</td>
+<td>Equal maximums: the earlier offer wins</td>
+</tr>
+<tr>
+<td>A new route</td>
+<td>The caller who should be <strong>refused</strong></td>
+<td>A bidder reading another bidder&#39;s invoice</td>
+</tr>
+<tr>
+<td>A state change</td>
+<td>The wrong state</td>
+<td>Retracting a bid after the hammer</td>
+</tr>
+<tr>
+<td>A &quot;tidy-up&quot;</td>
+<td>Old and new code, same inputs, compare</td>
+<td>Golden master</td>
+</tr>
+</tbody></table>
+<h2>A new dependency, in order</h2>
+<ol>
+<li>Is the <strong>name</strong> on the index at all? If not: invented.</li>
+<li>Does the <strong>pinned version</strong> exist?</li>
+<li>Is there a <strong>well-used package one character away</strong>? Then this may be the lookalike.</li>
+<li>Was it <strong>first published in the last 90 days</strong>?</li>
+<li>Does the code even <strong>import</strong> it?</li>
+</ol>
+<p>Nearness works both ways. Popularity does not: the well-used one of a pair is fine.</p>
+<h2>Who reads what</h2>
+<table>
+<thead>
+<tr>
+<th>Change</th>
+<th>Route</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Docs, comments, tiny and outside money and access</td>
+<td>Merge on checks alone</td>
+</tr>
+<tr>
+<td>Small, in an area where the AI reviewer&#39;s record is good</td>
+<td>AI reviewer</td>
+</tr>
+<tr>
+<td>Money, access, dependencies, or tests changed</td>
+<td>A person</td>
+</tr>
+<tr>
+<td>Too big to read with attention</td>
+<td>Back to the author to split</td>
+</tr>
+</tbody></table>
+<p>Tune the lines to the hours you have, then try the policy on a period it has not seen.</p>
+<h2>Looks true, isn&#39;t</h2>
+<table>
+<thead>
+<tr>
+<th>You hear</th>
+<th>The trap</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>&quot;All tests pass.&quot;</td>
+<td>They were written from the code. They agree with it.</td>
+</tr>
+<tr>
+<td>&quot;No behaviour change.&quot;</td>
+<td>A claim. Put old and new side by side.</td>
+</tr>
+<tr>
+<td>&quot;The test was flaky, so I skipped it.&quot;</td>
+<td>It used fixed numbers. It was the one test that failed.</td>
+</tr>
+<tr>
+<td>&quot;I updated the stale expected values.&quot;</td>
+<td>To match the code, or to match the ticket?</td>
+</tr>
+<tr>
+<td>&quot;It&#39;s dead code.&quot;</td>
+<td>Who says the other check exists?</td>
+</tr>
+<tr>
+<td>&quot;The AI reviewer approved it.&quot;</td>
+<td>On what kind of change, and what is its record there?</td>
+</tr>
+<tr>
+<td>&quot;The diff is clean.&quot;</td>
+<td>A diff can&#39;t show the check that was never written.</td>
+</tr>
+</tbody></table>
+<h2>Commands</h2>
+
+
+</main>
+<footer><span><b>Spot the Forgery</b> · Larkspur &amp; Vane, its people, its lots and its package index are fictional, created for training.</span><span>Quill's pull requests are written in advance, so every run gives the same result.</span></footer>
+<div class="stepper" hidden><span class="stepper-n"></span><span class="stepper-t"></span></div>
+<script src="assets/site.js?v=20261226c"></script>
+</body>
+</html>

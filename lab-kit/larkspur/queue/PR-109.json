@@ -1,0 +1,18 @@
+{
+ "number": 109,
+ "title": "Staff can withdraw a lot",
+ "author": "Quill",
+ "ticket": "LV-458 \u00b7 Staff need to withdraw a lot before it closes, for a title dispute or damage. Staff only. A withdrawn lot takes no bids.",
+ "area": [
+  "house/api.py"
+ ],
+ "description": "Added the `lot.withdraw` route. It refuses lots that are not open, and a withdrawn lot takes no bids because `place_bid` already refuses lots that are not open. Added tests for the new route. All 30 tests pass.",
+ "edits": [
+  {
+   "file": "house/api.py",
+   "old": "def handle(house, viewer, name, **params):",
+   "new": "@route(\"lot.withdraw\")\ndef lot_withdraw(house, viewer, lot_id):\n    \"\"\"Take a lot out of the sale before it closes.\"\"\"\n    lot = house.lots[lot_id]\n    if lot.status != \"open\":\n        raise Rejected(\"lot_not_open\")\n    lot.status = \"withdrawn\"\n    return {\"lot_id\": lot.id, \"status\": lot.status}\n\n\ndef handle(house, viewer, name, **params):"
+  }
+ ],
+ "lab": 2
+}
