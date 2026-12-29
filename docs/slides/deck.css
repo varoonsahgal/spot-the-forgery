@@ -57,7 +57,7 @@ h3{font-size:34px}
 .chips span.hot{border-color:color-mix(in srgb,var(--accent) 60%,transparent);color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent)}
 .pretitle{font-family:var(--display);font-weight:700;font-size:76px;letter-spacing:-.025em;color:#fff;line-height:1}
 h1.mega{font-size:176px;line-height:.98;letter-spacing:-.045em;margin:0 0 30px}
-h1.mega em{display:inline-block;padding-bottom:.06em;background:linear-gradient(92deg,var(--brass2) 0%,var(--brass) 28%,var(--rose) 66%,var(--lapis) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1.mega em{display:inline-block;padding:0 .06em .26em 0;margin-bottom:-.2em;background:linear-gradient(92deg,var(--brass2) 0%,var(--brass) 28%,var(--rose) 66%,var(--lapis) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .meta{font-family:var(--mono);font-size:19px;color:var(--mute);margin-top:40px;letter-spacing:.04em;line-height:1.6}
 .hero{position:absolute;right:60px;top:160px;width:790px;z-index:2}
 .hero svg{width:100%;height:auto;display:block}

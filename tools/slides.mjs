@@ -2,7 +2,7 @@
 // Notes: cue = clock time and minutes. Everything on a slide must fit; open slides/index.html?check to test.
 import fs from 'node:fs';
 import { DAYS, LABS } from './build.mjs';
-const V = '20261226b', out = []; let day = 1, sec = 'Welcome';
+const V = '20261229a', out = []; let day = 1, sec = 'Welcome';
 const md = s => s.replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>').replace(/_([^_]+)_/g, '<em>$1</em>');
 const notes = (cue, ...p) => `<aside class="notes"><p class="cue">${cue}</p>${p.map(x => `<p>${md(x)}</p>`).join('')}</aside>`;
 const add = (title, cls, inner, n) => out.push(`<!-- ${String(out.length + 1).padStart(2, '0')} -->\n<section class="slide d${day} ${cls}" data-title="${title.replace(/[_*]/g, "").replace(/"/g, "&quot;")}" data-sec="${sec}">\n${inner}\n${notes(...n)}\n</section>\n`);
